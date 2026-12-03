@@ -421,3 +421,53 @@ a:focus-visible, .btn:focus-visible, .hero-cta:focus-visible { outline: 2px soli
   .calculator { padding: 24px 18px; }
   .result-box.highlight .value { font-size: 32px; }
 }
+
+/* Tool-vs-article separation (Dec 2026) — the calculator must read as a
+   TOOL at first glance, not as more prose. Separation comes from framing,
+   spacing and contrast: a warm parchment panel in a gold frame on the white
+   article, a visible CALCULATOR label, and the results as a white inner card.
+   No loud colours, no heavy boxes. */
+
+/* The tool panel: parchment ground + gold frame, standing apart from the
+   white article sheet around it. */
+.calculator { background: #f7f2e6; border: 1px solid #c9a86a; box-shadow: 0 2px 12px rgba(20, 40, 30, 0.08); }
+.calculator::before {
+  content: "Calculator";
+  display: block;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--gold);
+  padding-bottom: 12px; margin-bottom: 20px;
+  border-bottom: 1px solid #d8c9a3;
+}
+.calc-title { color: var(--green) !important; }
+
+/* Results: a white inner card inside the parchment tool panel, so the
+   outputs read as a separate thing from the inputs. Only styled once the
+   calculator has filled it (empty until JS runs). */
+.results:not(:empty) {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 22px;
+  margin-top: 28px;
+  box-shadow: 0 1px 4px rgba(20, 40, 30, 0.05);
+}
+.results { border-top: none; padding-top: 0; }
+.results:not(:empty) h3 { margin-top: 0; }
+
+/* Key tables: article-level .working boxes get a pale warm ground + frame
+   so they read as distinct tables, not prose; inside the tool they stay
+   white so they stand out from the parchment panel. */
+.working { background: #fbf9f3; border: 1px solid #d8cdb2; box-shadow: 0 1px 3px rgba(20, 40, 30, 0.04); }
+.calculator .working { background: #ffffff; border-color: var(--hairline); }
+
+/* Charts + infographics: a hairline frame so each visual is its own object. */
+.figure-chart { border: 1px solid var(--hairline); border-radius: 6px; padding: 18px; background: #ffffff; }
+.infographic img { border: 1px solid var(--hairline); }
+
+/* Direct answers: a touch deeper parchment so the block is unmistakable. */
+.direct-answer { background: #f6f1e3; }
+
+/* Inline Q&A: a hairline above each one, separating it from the prose. */
+.qa { border-top: 1px solid #efe9d8; padding-top: 14px; }
