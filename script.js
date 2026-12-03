@@ -230,6 +230,22 @@ if (typeof document !== "undefined") {
     update();
     /* The static worked example stays visible on the page; the live result
        above it uses the same default figures, so the two agree. */
+
+    /* Mobile menu toggle (hub header only — other pages have no toggle). */
+    var menuToggle = document.getElementById("menuToggle");
+    var siteNav = document.getElementById("siteNav");
+    if (menuToggle && siteNav) {
+      menuToggle.addEventListener("click", function () {
+        var open = siteNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(open));
+      });
+      siteNav.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          siteNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
   });
 }
 
