@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy to Let Remortgage Calculator UK 2026 | Remortgage Calculator UK</title>
+<meta name="description" content="Work out the payment jump when your buy-to-let fix ends, with rent cover at the pay rate and the stress rate, and the most your rent can borrow.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happens when my fixed rate ends?",
+      "acceptedAnswer": {"@type": "Answer", "text": "When your fixed rate ends, your mortgage moves onto your lender's reversion rate, called the standard variable rate (SVR). The SVR is usually higher than the fixed deals on offer, so your monthly payment can rise. Check your offer for the reversion rate and the date your fix ends, then compare a new deal with your current lender and with other lenders, including the fees and any early repayment charge."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is the rent-cover result a lender stress test?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. The rent cover on this page divides your annual rent by the interest at the rate shown, using interest only. A lender tests it differently: it applies its own stress rate, which is often higher than the rate you pay, and its own cover requirement, usually 125% or 145%. That is why this page also shows the cover at your stress rate — but even that is a calculation, not a lender decision."}
+    },
+    {
+      "@type": "Question",
+      "name": "Does repayment change the rent cover?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Rent cover uses interest only, so switching between interest-only and repayment does not change the ratio. What repayment changes is your cash flow: the monthly payment is higher, because each payment covers interest plus part of the balance, so the balance falls over the term. On the worked example, repayment at 5.5% over 25 years costs £1,151.41 a month, against £859.38 interest-only."}
+    },
+    {
+      "@type": "Question",
+      "name": "How much rent do I need for a £200,000 buy-to-let mortgage?",
+      "acceptedAnswer": {"@type": "Answer", "text": "At 5.5% and 145% cover, a £200,000 buy-to-let loan needs about £1,329 of rent a month. At 125% cover, the same loan needs about £1,146 a month. The rent rises with the loan and with the rate, so a bigger loan or a higher rate needs more rent. If your rent falls short, a bigger deposit, a five-year fix tested at the pay rate, or top-slicing can close a small gap."}
+    },
+    {
+      "@type": "Question",
+      "name": "Why did I fail the stress test?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Your rent can cover the payment at the rate you pay yet fail the lender's test, because the lender tests it at a higher stress rate — often 5.5% or more — and wants 125% cover for a basic-rate taxpayer or a limited company, and 145% for a higher-rate taxpayer. A five-year fix is often tested at the pay rate instead, so it can support a bigger loan on the same rent."}
+    },
+    {
+      "@type": "Question",
+      "name": "When should I start remortgaging?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Start about six months before your fixed rate ends. Most lenders let you secure a new deal up to six months ahead, so you can lock in a rate before the old deal ends. That gives you time to compare deals, check your early repayment charge and get a Decision in Principle without rushing. Waiting until the last month risks time on your lender's standard variable rate."}
+    },
+    {
+      "@type": "Question",
+      "name": "What is top-slicing?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Top-slicing is when a lender uses surplus income from your job or other sources to bridge a small shortfall in rent cover. It only helps with a small gap, and not all lenders offer it. The loan is still decided mainly by the rent: the lender checks that the rent covers the interest at its stress rate, and top-slicing tops up the difference rather than replacing the rent test."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a buy-to-let mortgage on my salary alone?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No, not on the rent alone. Most lenders want a minimum income of around £25,000 a year as a gate, but the size of the loan comes from the rent, not your salary. The lender divides your annual rent by its cover requirement and its stress rate to find the most it will lend. Salary only matters for top-slicing, where surplus income can bridge a small shortfall."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do I pay stamp duty when I remortgage a buy-to-let?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Remortgaging is not a purchase, so there is no stamp duty on the remortgage itself. Stamp duty applies when you buy a property: if you buy another buy-to-let, the additional-property rates apply on top of the normal rates. Releasing equity to fund a deposit does not change that — the duty is charged on the purchase, not on the remortgage that released the money."}
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="site-name">Remortgage Calculator UK</p>
+    <p class="site-tag">Compare your current deal with a new one, with the costs included.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><img src="assets/hero-home.jpg" alt="" fetchpriority="high"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <h1>Buy to Let Remortgage Calculator</h1>
+    <p class="hero-sub">Work out the payment jump when your buy-to-let fix ends, with rent cover at the pay rate and the stress rate, and the most your rent can borrow.</p>
+    <a class="hero-cta" href="#calculator">Check your rent cover</a>
+  </div>
+</section>
+
+
+
+
+<p>Last reviewed 2 December 2026.</p>
+
+<section class="calculator" id="calculator" aria-label="Buy to let remortgage calculator">
+  <p class="calc-title" style="font-size: 24px; font-weight: 700; margin: 0 0 4px; color: #111827;">Work out your payment jump</p>
+  <p class="calc-note">All figures are estimates. Nothing you enter is sent anywhere — the calculation runs in your browser.</p>
+
+  <form id="btl-form">
+    <div class="form-grid">
+      <div class="field">
+        <label for="loan">Outstanding loan (£)</label>
+        <input type="number" id="loan" min="0" step="1000" value="187500" required>
+        <span class="hint">From your latest mortgage statement.</span>
+      </div>
+      <div class="field">
+        <label for="current-rate">Current rate (% a year)</label>
+        <input type="number" id="current-rate" min="0" max="30" step="0.01" value="3.00" required>
+        <span class="hint">Your fixed rate now, or your lender's reversion rate if your deal has ended.</span>
+      </div>
+      <div class="field">
+        <label for="new-rate">New rate (% a year)</label>
+        <input type="number" id="new-rate" min="0" max="30" step="0.01" value="5.50" required>
+        <span class="hint">The rate of the deal you are considering.</span>
+      </div>
+      <div class="field">
+        <label for="term-years">Remaining term (years)</label>
+        <input type="number" id="term-years" min="1" max="40" step="1" value="25" required>
+        <span class="hint">Only used for the repayment comparison. Interest-only payments do not depend on the term.</span>
+      </div>
+      <div class="field">
+        <label for="monthly-rent">Monthly rent (£)</label>
+        <input type="number" id="monthly-rent" min="0" step="10" value="1250" required>
+        <span class="hint">The rent the property actually brings in each month.</span>
+      </div>
+      <div class="field">
+        <label for="repayment-type">Repayment type</label>
+        <select id="repayment-type">
+          <option value="interest-only" selected>Interest-only</option>
+          <option value="repayment">Repayment</option>
+        </select>
+        <span class="hint">Most buy-to-let mortgages are interest-only. Rent cover is interest-only either way.</span>
+      </div>
+      <div class="field">
+        <label for="stress-rate">Stress rate (% a year)</label>
+        <input type="number" id="stress-rate" min="0" max="30" step="0.01" value="7.50" required>
+        <span class="hint">The rate a lender may test your rent against. Often around 5.5% or higher, or about 2% above the product rate.</span>
+      </div>
+      <div class="field">
+        <label for="erc-value">Early repayment charge</label>
+        <div class="erc-row">
+          <input type="number" id="erc-value" min="0" step="0.1" value="0">
+          <select id="erc-type" aria-label="Early repayment charge type">
+            <option value="£" selected>£</option>
+            <option value="%">% of loan</option>
+          </select>
+        </div>
+        <span class="hint">£0 if your fixed deal has ended. Usually 1–5% of the loan if you leave early.</span>
+      </div>
+      <div class="field">
+        <label for="arrangement-fee">Arrangement fee (£)</label>
+        <input type="number" id="arrangement-fee" min="0" step="1" value="999">
+        <span class="hint">Often £0–£2,000, and up to 3% of the loan on some buy-to-let deals.</span>
+      </div>
+    </div>
+    <button class="btn" type="submit">Calculate my payment jump</button>
+  </form>
+
+  <div class="results" id="results" aria-live="polite"></div>
+
+  <div class="working" id="worked-example-result">
+    <strong>Worked example</strong>
+    <p>Loan £187,500, interest-only, current rate 3%, new rate 5.5%, rent £1,250 a month:</p>
+    <p>Payment now £468.75 a month. New payment £859.38 a month. The jump is +£390.63 a month (+£4,687.50 a year). Rent cover at 5.5% is 145.45% — it passes 145%. Stress test at 7.5%: the stress payment is £1,171.88 a month and the cover is 106.67% — it fails both 145% and 125%. Most you could borrow on £1,250 rent: £188,087.77 at 145%/5.5% and £218,181.82 at 125%/5.5%. Rent needed for the £187,500 loan: £1,246.09 a month at 145% and £1,074.22 a month at 125%. On repayment at 5.5% over 25 years, the same loan costs £1,151.41 a month.</p>
+    <table>
+      <tr><th>New rate</th><th>Payment</th><th>Jump a month</th><th>Rent cover</th></tr>
+      <tr><td>4.5%</td><td>£703.13</td><td>+£234.38</td><td>177.78% — passes both</td></tr>
+      <tr><td>5.5%</td><td>£859.38</td><td>+£390.63</td><td>145.45% — passes both</td></tr>
+      <tr><td>6%</td><td>£937.50</td><td>+£468.75</td><td>133.33% — passes 125%, fails 145%</td></tr>
+      <tr><td>6.5%</td><td>£1,015.63</td><td>+£546.88</td><td>123.08% — fails both</td></tr>
+      <tr><td>7%</td><td>£1,093.75</td><td>+£625.00</td><td>114.29% — fails both</td></tr>
+    </table>
+    <p class="formula">Interest-only payment = loan × rate ÷ 12. Rent cover = annual rent ÷ annual interest × 100. Most you can borrow = annual rent ÷ cover ÷ rate. Rent needed = loan × rate × cover ÷ 12. For the worked example at 5.5%: £187,500 × 0.055 ÷ 12 = £859.38; £15,000 ÷ £10,312.50 × 100 = 145.45%.</p>
+  </div>
+</section>
+
+<div class="disclaimer">
+  <strong>Please read this before you act on any figure on this page.</strong>
+  This calculator provides estimates for illustrative purposes only. The results are based on the figures you enter and on simplified assumptions — a fixed rate for the whole term, interest-only rent cover at the displayed rate, and no change to the balance except the monthly payments. Real costs depend on the lender, the product, your circumstances and the valuation. Rent cover here is interest-only at the displayed rate, and a lender may test a higher rate — this is a calculation, not a lender decision. These figures are not financial advice, not a recommendation and not a mortgage offer. Most buy-to-let mortgages are not regulated by the Financial Conduct Authority (FCA). Always check the figures with a qualified mortgage adviser before you make a decision. Your property may be repossessed if you do not keep up repayments on your mortgage.
+</div>
+
+<p class="lead">This buy to let remortgage calculator is for landlords whose fixed rate is coming to an end. It works out the payment jump when your fix ends, checks whether your rent still covers the loan at the new rate and at a stress rate, and shows the most your rent can borrow. A BTL remortgage calculator answers a different question from a residential one: on a buy-to-let, the rent decides the loan, not your salary.</p>
+
+<h2>remortgage buy to let calculator</h2>
+
+<div class="direct-answer">
+<p><strong>What does this calculator do?</strong> This buy-to-let remortgage calculator works out what happens when your fixed rate ends. Enter your loan, current rate, new rate, monthly rent and a stress rate, and it shows your new monthly payment, the jump from what you pay now, and your rent cover at the pay rate and at the stress rate. It shows the most you could borrow on your rent, and the rent your loan needs.</p>
+</div>
+
+<p>A remortgage buy to let calculator starts from the moment that matters most to a landlord: the end of the fix. When your fixed rate ends, your mortgage usually moves onto your lender's reversion rate, often called the standard variable rate (SVR), which is usually higher than the fixed deals on offer. Your payment can rise sharply, and the rent that covered the old payment may not cover the new one. That is the payment jump this calculator puts first — the headline number is the increase, not just the new payment.</p>
+
+<p>The calculator is remortgage-only. It leads with the fix ending, the current rate, the reversion rate and the early repayment charge, because those are the figures that decide whether switching now is worth it. If you are still inside your fix, the early repayment charge is often 1–5% of the loan, and it can wipe out months of saving from a lower rate. If your fix has already ended, the charge is £0 and the only question is the new rate against the reversion rate. Put the charge in before you decide — a deal that looks cheaper per month can still cost more once the charge and the arrangement fee are counted.</p>
+
+<p>Rent cover is the second half of the answer, and it is the part residential calculators never show. A lender checks that your annual rent covers the annual interest by a set margin — the interest cover ratio. This page shows that cover twice: once at the rate you would actually pay, and once at the stress rate, because a deal that passes at the pay rate can still fail the lender's test. The worked example shows exactly that: at 5.5% the cover is 145.45% and passes, but at a 7.5% stress rate it falls to 106.67% and fails both 125% and 145%.</p>
+
+
+<figure class="figure-chart">
+<svg viewBox="0 0 760 330" role="img" aria-label="Bar chart of the monthly payment on a 187,500 pound interest-only loan: 468.75 pounds at 3 percent, 703.13 at 4.5 percent, 859.38 at 5.5 percent, 937.50 at 6 percent, 1,015.63 at 6.5 percent, 1,093.75 at 7 percent." xmlns="http://www.w3.org/2000/svg"><line x1="70" y1="275.0" x2="740" y2="275.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="279.0" text-anchor="end" font-size="12" fill="#6b7280">£0</text><line x1="70" y1="216.2" x2="740" y2="216.2" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="220.2" text-anchor="end" font-size="12" fill="#6b7280">£273</text><line x1="70" y1="157.5" x2="740" y2="157.5" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="161.5" text-anchor="end" font-size="12" fill="#6b7280">£547</text><line x1="70" y1="98.8" x2="740" y2="98.8" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="102.8" text-anchor="end" font-size="12" fill="#6b7280">£820</text><line x1="70" y1="40.0" x2="740" y2="40.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="44.0" text-anchor="end" font-size="12" fill="#6b7280">£1,094</text><rect x="91.2" y="174.3" width="69" height="100.7" fill="#14532d" rx="3"/><text x="125.8" y="166.3" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£469</text><text x="125.8" y="297" text-anchor="middle" font-size="13" fill="#111827">3%</text><rect x="202.9" y="123.9" width="69" height="151.1" fill="#14532d" rx="3"/><text x="237.5" y="115.9" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£703</text><text x="237.5" y="297" text-anchor="middle" font-size="13" fill="#111827">4.5%</text><rect x="314.6" y="90.4" width="69" height="184.6" fill="#14532d" rx="3"/><text x="349.2" y="82.4" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£859</text><text x="349.2" y="297" text-anchor="middle" font-size="13" fill="#111827">5.5%</text><rect x="426.2" y="73.6" width="69" height="201.4" fill="#14532d" rx="3"/><text x="460.8" y="65.6" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£938</text><text x="460.8" y="297" text-anchor="middle" font-size="13" fill="#111827">6%</text><rect x="537.9" y="56.8" width="69" height="218.2" fill="#14532d" rx="3"/><text x="572.5" y="48.8" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£1,016</text><text x="572.5" y="297" text-anchor="middle" font-size="13" fill="#111827">6.5%</text><rect x="649.6" y="40.0" width="69" height="235.0" fill="#14532d" rx="3"/><text x="684.2" y="32.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£1,094</text><text x="684.2" y="297" text-anchor="middle" font-size="13" fill="#111827">7%</text><line x1="70" y1="275" x2="740" y2="275" stroke="#9ca3af" stroke-width="1"/></svg>
+<figcaption>Chart: the payment jump on a £187,500 interest-only loan as the rate rises — from £468.75 a month at 3% to £1,093.75 at 7%, drawn from the worked example on this page.</figcaption>
+</figure>
+
+<h2>buy to let remortgage calculator uk</h2>
+
+<div class="direct-answer">
+<p><strong>How do UK lenders test a buy-to-let remortgage?</strong> In the UK, a buy-to-let lender checks that your rent covers the mortgage interest by a set margin, called the interest cover ratio. Most lenders want 125% cover if you pay basic-rate tax or borrow through a limited company, and 145% if you pay the higher rate. They test it at a stress rate, often 5.5% or higher, not at the rate you actually pay.</p>
+</div>
+
+<p>This buy to let remortgage calculator uk follows the UK rules as the Bank of England's Prudential Regulation Authority sets them out in SS13/16, its underwriting standards for buy-to-let mortgages. Under those standards, a lender must test whether the rent covers the interest at a stressed rate, with a floor of 5.5% — the test rate is the higher of the product rate plus about 2%, or 5.5%. The cover it wants is 125% for a basic-rate taxpayer or a limited company, and 145% for a higher-rate taxpayer. The exact figures vary by lender, and the stress rate on a five-year fix is often the pay rate itself, which is why five-year fixes can support a bigger loan than two-year fixes on the same rent.</p>
+
+<p>The same rent supports a different loan under each test, and that is where the "same rent, three products" table below earns its place. On £1,200 of rent a month, a two-year fix stressed at 145% on 5.50% supports a loan of £180,564.26; a five-year fix tested at the pay rate of 5.25% on 145% supports £189,162.56; and a limited-company loan at 125% on 5.50% supports £209,454.55. The rent has not changed — only the test has. If your rent falls just short on a two-year fix, a five-year fix or a limited-company structure can close the gap, though both come with their own costs: five-year fixes lock you in longer, and a company means higher rates, fees and accountancy costs.</p>
+
+<div class="working">
+<strong>Same rent, three products — on £1,200 of rent a month</strong>
+<table>
+<tr><th>How it is assessed</th><th>Cover</th><th>Rate used</th><th>Maximum loan</th></tr>
+<tr><td>Two-year fix, stressed</td><td>145%</td><td>5.50%</td><td>£180,564.26</td></tr>
+<tr><td>Five-year fix, at pay rate</td><td>145%</td><td>5.25%</td><td>£189,162.56</td></tr>
+<tr><td>Limited company</td><td>125%</td><td>5.50%</td><td>£209,454.55</td></tr>
+</table>
+<p>Rent cover is interest-only at the displayed rate. A lender may test a higher rate than the one you pay, or a different cover — this is a calculation, not a lender decision.</p>
+</div>
+
+<p>Rent cover is not the only limit. Most buy-to-let lenders cap the loan at 75% of the property's value, with the sharpest rates from 40% deposit, and some specialists go to 80%. The loan is the smaller of the two limits — what the rent supports, and what the value allows. On a £250,000 property, 75% is a loan of £187,500 with a deposit of £62,500, which is the worked example on this page. A useful rule of thumb: £1,000 of rent a month supports about £150,470 at 145%/5.5% and about £174,545 at 125%/5.5%.</p>
+
+<p>Tax changes the maths too, and it is the reason the 125% and 145% tests exist. Since Section 24, landlords who own property in their own name no longer deduct mortgage interest in full: instead they get finance cost relief at 20%, the basic rate, on the interest. A higher-rate taxpayer therefore keeps less of the rent after tax, which is why lenders want the bigger 145% cushion from them. A limited company can still deduct interest in full, which is why it is tested at 125% — but the company pays corporation tax, and taking the money out has its own tax cost.</p>
+
+
+<figure class="infographic">
+<img src="assets/btl-rent-cover.webp" alt="Rent cover: 145% at 5.5% (pass), 107% at the 7.5% stress rate (fail); payment jump £390.63 a month" loading="lazy" width="1920" height="1280">
+<figcaption>Infographic: a rent-cover thermometer showing monthly rent against the lender's line — the rent your loan needs at 125% and at 145% — drawn from the worked example on this page (£1,246.09 at 145%, £1,074.22 at 125%).</figcaption>
+</figure>
+
+<h3>How much equity can I release from my buy to let?</h3>
+
+<p>You can usually release equity up to 75% of your buy-to-let's value, minus what you already owe. On a £250,000 property with a £187,500 loan, you are already at 75% loan-to-value, so there is no equity to release on that loan. On the same property with a £150,000 loan, 75% of the value is £187,500, so you could release up to £37,500 — before the rent test. The rent test can cut that figure: the new, larger loan still has to pass the cover test at the lender's stress rate, and if the rent does not support it, the most you can release is whatever loan the rent supports, not the 75% cap.</p>
+
+<p>Work it out in this order. First, the value limit: 75% of the property's value, minus your current loan. Second, the rent limit: the most the rent supports at the lender's cover and stress rate, minus your current loan. The smaller of the two is the most you can release. Remember that releasing equity raises the loan, so it raises the monthly payment and the rent the loan needs — and if you release equity to buy another property, the purchase itself attracts the additional-property stamp duty rates. If you want the residential version of this question, use the equity release calculator on the <a href="index.html">remortgage calculator</a> hub page.</p>
+
+
+<h3>What rent cover do lenders want?</h3>
+
+<p>Most lenders want 125% cover if you pay basic-rate tax or borrow through a limited company, and 145% cover if you pay the higher rate. That is the annual rent divided by the annual interest, using interest only. On the worked example, £1,250 of rent a month is £15,000 a year, and the interest on £187,500 at 5.5% is £10,312.50 a year — £15,000 ÷ £10,312.50 is 145.45%, so it passes 145% at the pay rate. The same rent at a 7.5% stress rate gives 106.67%, which fails both tests.</p>
+
+<p>The rate used matters as much as the percentage. Lenders usually test at a stress rate — often 5.5% or higher, or about 2% above the product rate, whichever is higher — and the PRA stress-rate floor is 5.5%. Five-year fixes are often tested at the pay rate instead, which is why they support a bigger loan on the same rent. If your rent falls short by a small amount, some lenders offer top-slicing: they use surplus income from your job or other sources to bridge the gap. Top-slicing only helps with a small shortfall, and not all lenders offer it. The other ways to close a gap are a bigger deposit, a five-year fix, or a higher-yield property.</p>
+
+
+<div class="working">
+<strong>Example: one Bank Rate rise</strong>
+<p>One 0.25-point Bank Rate rise can take £4,872 off the borrowing a rent supports. That is why a loan that passes the stress test today can fail it after a small rate rise — the rent has not changed, but the amount it supports has.</p>
+</div>
+
+<p>Cover is not the whole cost of the property. The rent also has to pay for management fees, void periods, maintenance, and the safety paperwork — a gas safety check every year, an EICR electrical safety check, and a valid EPC energy performance certificate. None of those are in the cover ratio, and neither is tax. A property that passes the rent test at 145% can still lose money month to month once the real costs are counted, so check the cash left after all of them, not just the cover.</p>
+
+
+<h4>BTL stress-rate check</h4>
+
+<p>The BTL stress-rate check is the single test that decides whether a buy-to-let remortgage passes on rent: take the interest-only payment at the stress rate and compare it with the rent. On the worked example, the stress payment at 7.5% is £1,171.88 a month against £1,250 of rent — the rent covers the interest 106.67 times over, which is below both 125% and 145%, so the loan fails the stress test even though it passes at the pay rate. The rent your loan needs at 145% is £1,246.09 a month, so £1,250 of rent passes the pay-rate test by just £3.91 — a margin that disappears the moment the rate rises.</p>
+
+<p>Run the check before you apply, not after. If the rent fails at the stress rate, your options are a bigger deposit to cut the loan, a five-year fix tested at the pay rate, top-slicing if your lender offers it, or a higher rent if the market supports it. Start the process about six months before your fix ends, so a failed test leaves time to fix the figures instead of forcing you onto the reversion rate. And if you want to know the loan-to-value side of the same decision, use the <a href="ltv-calculator-remortgage.html">LTV calculator</a>, or the <a href="remortgage-calculator-how-much-can-i-borrow.html">how much can I borrow calculator</a> for the income side.</p>
+
+
+<section class="faq">
+<p><strong>Frequently asked questions</strong></p>
+
+<div class="qa">
+<p><strong>What happens when my fixed rate ends?</strong></p>
+<p>When your fixed rate ends, your mortgage moves onto your lender's reversion rate, called the standard variable rate (SVR). The SVR is usually higher than the fixed deals on offer, so your monthly payment can rise. Check your offer for the reversion rate and the date your fix ends, then compare a new deal with your current lender and with other lenders, including the fees and any early repayment charge.</p>
+</div>
+
+<div class="qa">
+<p><strong>Is the rent-cover result a lender stress test?</strong></p>
+<p>No. The rent cover on this page divides your annual rent by the interest at the rate shown, using interest only. A lender tests it differently: it applies its own stress rate, which is often higher than the rate you pay, and its own cover requirement, usually 125% or 145%. That is why this page also shows the cover at your stress rate — but even that is a calculation, not a lender decision.</p>
+</div>
+
+<div class="qa">
+<p><strong>Does repayment change the rent cover?</strong></p>
+<p>No. Rent cover uses interest only, so switching between interest-only and repayment does not change the ratio. What repayment changes is your cash flow: the monthly payment is higher, because each payment covers interest plus part of the balance, so the balance falls over the term. On the worked example, repayment at 5.5% over 25 years costs £1,151.41 a month, against £859.38 interest-only.</p>
+</div>
+
+<div class="qa">
+<p><strong>How much rent do I need for a £200,000 buy-to-let mortgage?</strong></p>
+<p>At 5.5% and 145% cover, a £200,000 buy-to-let loan needs about £1,329 of rent a month. At 125% cover, the same loan needs about £1,146 a month. The rent rises with the loan and with the rate, so a bigger loan or a higher rate needs more rent. If your rent falls short, a bigger deposit, a five-year fix tested at the pay rate, or top-slicing can close a small gap.</p>
+</div>
+
+<div class="qa">
+<p><strong>Why did I fail the stress test?</strong></p>
+<p>Your rent can cover the payment at the rate you pay yet fail the lender's test, because the lender tests it at a higher stress rate — often 5.5% or more — and wants 125% cover for a basic-rate taxpayer or a limited company, and 145% for a higher-rate taxpayer. A five-year fix is often tested at the pay rate instead, so it can support a bigger loan on the same rent.</p>
+</div>
+
+<div class="qa">
+<p><strong>When should I start remortgaging?</strong></p>
+<p>Start about six months before your fixed rate ends. Most lenders let you secure a new deal up to six months ahead, so you can lock in a rate before the old deal ends. That gives you time to compare deals, check your early repayment charge and get a Decision in Principle without rushing. Waiting until the last month risks time on your lender's standard variable rate.</p>
+</div>
+
+<div class="qa">
+<p><strong>What is top-slicing?</strong></p>
+<p>Top-slicing is when a lender uses surplus income from your job or other sources to bridge a small shortfall in rent cover. It only helps with a small gap, and not all lenders offer it. The loan is still decided mainly by the rent: the lender checks that the rent covers the interest at its stress rate, and top-slicing tops up the difference rather than replacing the rent test.</p>
+</div>
+
+<div class="qa">
+<p><strong>Can I get a buy-to-let mortgage on my salary alone?</strong></p>
+<p>No, not on the rent alone. Most lenders want a minimum income of around £25,000 a year as a gate, but the size of the loan comes from the rent, not your salary. The lender divides your annual rent by its cover requirement and its stress rate to find the most it will lend. Salary only matters for top-slicing, where surplus income can bridge a small shortfall.</p>
+</div>
+
+<div class="qa">
+<p><strong>Do I pay stamp duty when I remortgage a buy-to-let?</strong></p>
+<p>No. Remortgaging is not a purchase, so there is no stamp duty on the remortgage itself. Stamp duty applies when you buy a property: if you buy another buy-to-let, the additional-property rates apply on top of the normal rates. Releasing equity to fund a deposit does not change that — the duty is charged on the purchase, not on the remortgage that released the money.</p>
+</div>
+</section>
+
+<p>Related calculators on this site: the <a href="index.html">remortgage calculator</a> works out the saving from switching deals on a residential mortgage; the <a href="ltv-calculator-remortgage.html">LTV calculator</a> works out your loan-to-value for a remortgage; and the <a href="remortgage-calculator-how-much-can-i-borrow.html">how much can I borrow calculator</a> works out how much you can borrow when you remortgage.</p>
+
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Remortgage Calculator UK — estimates only, not financial advice.</p>
+    <p>Figures are calculated in your browser from the numbers you enter. Nothing is stored or sent anywhere.</p>
+  <nav class="footer-nav" aria-label="All calculators and guides">
+    <a href="index.html">Remortgage calculator</a>
+    <a href="remortgage-to-release-equity-calculator.html">Release equity</a>
+    <a href="buy-to-let-remortgage-calculator.html">Buy to let remortgage</a>
+    <a href="ltv-calculator-remortgage.html">LTV calculator</a>
+    <a href="remortgage-calculator-how-much-can-i-borrow.html">How much can I borrow</a>
+    <a href="shared-ownership-remortgage-calculator.html">Shared ownership</a>
+    <a href="how-does-remortgaging-work.html">How does remortgaging work</a>
+    <a href="what-is-a-remortgage.html">What is a remortgage</a>
+    <a href="about.html">About this site</a>
+  </nav>
+  </div>
+</footer>
+
+<script src="buy-to-let.js"></script>
+</body>
+</html>

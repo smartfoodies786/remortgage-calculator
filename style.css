@@ -1,0 +1,314 @@
+/* Remortgage Calculator — plain, professional styling. No gradients, no glow. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #f4f5f3;
+}
+
+a { color: #14532d; }
+
+.site-header {
+  background: #1e3a2f;
+  color: #ffffff;
+  padding: 18px 0;
+}
+
+.site-header .wrap,
+main.wrap,
+.site-footer .wrap {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.site-tag {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #cbd5d1;
+}
+
+main.wrap {
+  background: #ffffff;
+  padding-top: 28px;
+  padding-bottom: 40px;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+  color: #111827;
+}
+
+h2 {
+  font-size: 24px;
+  margin: 36px 0 10px;
+  color: #111827;
+  border-top: 1px solid #e5e7eb;
+  padding-top: 24px;
+}
+
+h3 {
+  font-size: 19px;
+  margin: 28px 0 8px;
+  color: #111827;
+}
+
+h4 {
+  font-size: 17px;
+  margin: 22px 0 6px;
+  color: #111827;
+}
+
+p { margin: 0 0 14px; }
+
+.lead { font-size: 18px; color: #374151; }
+
+/* Calculator */
+.calculator {
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 22px;
+  margin: 24px 0 8px;
+  background: #fafafa;
+}
+
+.calculator h2 {
+  border: none;
+  padding: 0;
+  margin: 0 0 4px;
+}
+
+.calc-note { font-size: 15px; color: #4b5563; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+  margin-top: 16px;
+}
+
+.field label {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.field .hint {
+  display: block;
+  font-weight: 400;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 9px 10px;
+  font-size: 16px;
+  border: 1px solid #9ca3af;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #111827;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: 2px solid #1e3a2f;
+  outline-offset: 1px;
+}
+
+.field-full { grid-column: 1 / -1; }
+
+.erc-row { display: flex; gap: 8px; }
+.erc-row input { flex: 1; }
+.erc-row select { flex: 0 0 110px; }
+
+.btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 11px 22px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1e3a2f;
+  border: 1px solid #1e3a2f;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn:hover { background: #2a5241; }
+
+.results {
+  margin-top: 22px;
+  border-top: 1px solid #d1d5db;
+  padding-top: 18px;
+}
+
+.results h3 { margin-top: 0; }
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.result-box {
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 12px 14px;
+  background: #ffffff;
+}
+
+.result-box .label {
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.result-box .value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.result-box.highlight { border-color: #1e3a2f; background: #eef4f0; }
+.result-box.highlight .value { color: #14532d; }
+
+.result-line { font-size: 15px; color: #374151; margin: 6px 0; }
+
+.working {
+  font-size: 15px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+
+.working table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.working th, .working td { text-align: left; padding: 6px 4px; border-bottom: 1px solid #e5e7eb; }
+.working td:last-child, .working th:last-child { text-align: right; }
+
+.formula {
+  font-family: Georgia, "Times New Roman", serif;
+  background: #f4f5f3;
+  padding: 10px 12px;
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.verdict { font-weight: 600; }
+
+.disclaimer {
+  border: 1px solid #b45309;
+  background: #fffbeb;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin: 28px 0;
+  font-size: 15px;
+}
+
+.disclaimer strong { color: #92400e; }
+
+.faq p { margin-bottom: 10px; }
+
+.site-footer {
+  background: #1e3a2f;
+  color: #cbd5d1;
+  font-size: 14px;
+  padding: 20px 0 28px;
+}
+
+.site-footer p { margin: 4px 0; }
+
+@media (max-width: 640px) {
+  .form-grid, .result-grid { grid-template-columns: 1fr; }
+  h1 { font-size: 27px; }
+}
+
+/* AEO: direct-answer blocks (50-70 words, answer first) */
+.direct-answer {
+  background: #eef4f0;
+  border-left: 4px solid #1e3a2f;
+  border-radius: 6px;
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+
+.direct-answer p { margin: 0; }
+
+/* AEO: inline Q&A blocks after sections */
+.qa { margin: 18px 0; }
+.qa p { margin-bottom: 8px; }
+.qa p:last-child { margin-bottom: 0; }
+
+
+/* UI/UX upgrade (Dec 2026) — top-class usability, same design identity.
+   No new frameworks, fonts, images or 3D: CSS only, site stays fast and light. */
+
+/* Header nav (hub) + footer nav (all pages) */
+.site-nav { margin-top: 12px; font-size: 14px; line-height: 1.9; }
+.site-nav a { color: #dbe7e0; text-decoration: none; margin-right: 16px; white-space: nowrap; }
+.site-nav a:hover { text-decoration: underline; color: #ffffff; }
+.site-footer a { color: #dbe7e0; }
+.footer-nav { margin-top: 12px; padding-top: 12px; border-top: 1px solid #2a5241; font-size: 14px; line-height: 1.9; }
+.footer-nav a { text-decoration: none; margin-right: 16px; white-space: nowrap; }
+.footer-nav a:hover { text-decoration: underline; color: #ffffff; }
+
+/* Reviewed line */
+.reviewed { font-size: 14px; color: #6b7280; margin: 0 0 14px; }
+
+/* Result hierarchy: the key number is the biggest on the page.
+   Highlight boxes (monthly saving / releasable amount / LTV / total cost /
+   binding limit) span the full width of the result grid. */
+.result-grid .result-box.highlight { grid-column: 1 / -1; }
+.result-box.highlight .value { font-size: 32px; }
+.results { scroll-margin-top: 12px; }
+
+/* Tap targets: inputs and buttons big enough for a thumb */
+.field input,
+.field select { padding: 11px 12px; }
+.btn { padding: 13px 24px; font-size: 17px; min-height: 48px; }
+
+/* Tables never overflow on phones: scroll inside their box instead */
+.working { overflow-x: auto; }
+
+@media (max-width: 640px) {
+  .calculator { padding: 16px; }
+  .result-box.highlight .value { font-size: 30px; }
+  .btn { width: 100%; }
+}
+
+/* Charts + infographics (Dec 2026) — inline SVG charts, responsive images. */
+.figure-chart { margin: 18px 0; }
+.figure-chart svg { display: block; width: 100%; height: auto; }
+.figure-chart figcaption { font-size: 14px; color: #4b5563; margin-top: 8px; }
+.infographic { margin: 18px 0; text-align: center; }
+.infographic img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 8px; }
+.infographic figcaption { font-size: 14px; color: #4b5563; margin-top: 8px; text-align: left; }
+
+/* Hero (Dec 2026) — photographic background, blurred layer only, text stays sharp. */
+.hero { position: relative; overflow: hidden; border-radius: 12px; margin: 0 0 24px; background: #14532d; }
+.hero-bg { position: absolute; inset: 0; filter: blur(7px); transform: scale(1.08); }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-overlay { position: absolute; inset: 0; background: rgba(9, 54, 28, 0.74); }
+.hero-content { position: relative; z-index: 1; padding: 52px 28px; max-width: 720px; }
+.hero-content h1 { color: #ffffff; font-size: 40px; line-height: 1.15; margin: 0 0 12px; }
+.hero-sub { color: #e5e7eb; font-size: 18px; line-height: 1.5; margin: 0 0 22px; }
+.hero-cta { display: inline-block; background: #ffffff; color: #14532d; font-weight: 700; font-size: 17px; line-height: 1; padding: 15px 26px; border-radius: 8px; text-decoration: none; }
+.hero-cta:hover, .hero-cta:focus { background: #d1fae5; }
+@media (max-width: 640px) { .hero-content { padding: 36px 20px; } .hero-content h1 { font-size: 30px; } .hero-sub { font-size: 16px; } }

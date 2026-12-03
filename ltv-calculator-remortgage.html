@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LTV Calculator Remortgage UK 2026 | Remortgage Calculator UK</title>
+<meta name="description" content="Work out your loan-to-value for a remortgage from your current balance and home value, with your LTV band, equity and a target-LTV test.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you calculate LTV for a remortgage?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Divide your current mortgage balance by your home's current value and multiply by 100. For example, a £180,000 balance on a £240,000 home gives £180,000 ÷ £240,000 × 100 = 75% LTV. Use the balance you owe now, not the amount you first borrowed, and use the lender's valuation rather than the price you paid when you bought the home."}
+    },
+    {
+      "@type": "Question",
+      "name": "How is LTV calculated for a remortgage?",
+      "acceptedAnswer": {"@type": "Answer", "text": "LTV for a remortgage is calculated from the balance to be redeemed and today's value: total mortgage ÷ property value × 100. Add any extra borrowing to the balance first, and include any fees added to the loan once. The lender's own valuation decides the value used, so a valuation lower than your estimate raises your LTV and can move you into a higher pricing band."}
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good LTV?",
+      "acceptedAnswer": {"@type": "Answer", "text": "There is no single good LTV, but lower is generally better: 60% or below gives the widest choice of deals and usually the lowest rates, and 75% or below is often still relatively low. At 85% the choice narrows, and at 90% to 95% the choice is smallest and the pricing is usually the worst. Your income, outgoings and credit history still matter alongside LTV."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I reduce my LTV before I remortgage?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Overpaying your mortgage cuts the balance and lowers your LTV, but check your overpayment limit and any early repayment charge first — the charge is often 1–5% of the balance if you are still in a fixed deal. Borrowing less on the remortgage also lowers it. A rise in your home's value lowers LTV without any payment from you, so check a few months before your deal ends."}
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if my LTV is over 100%?",
+      "acceptedAnswer": {"@type": "Answer", "text": "An LTV over 100% means you owe more than your home is worth — that is negative equity. The calculator still shows the ratio and the negative equity figure rather than hiding it. Negative equity can make remortgaging with a new lender harder, because lenders will not usually lend more than the home's value. Overpaying and waiting for values to recover are the usual ways out."}
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if the valuation comes in lower than expected?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Your LTV rises, because the same balance is divided by a smaller value — on the worked example, £180,000 on a £220,000 valuation is 81.82% LTV, not 75%, with £40,000 of equity. That can move you into a higher pricing band. Your options are to challenge the valuation with comparable sold prices, try another lender, overpay to cut the balance, wait, or take a product transfer with your current lender."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is LTV based on the purchase price or the current valuation?",
+      "acceptedAnswer": {"@type": "Answer", "text": "For a remortgage, LTV is based on your home's current value as the lender values it, not the price you paid when you bought. The lender's valuation decides: if it comes in lower than your estimate, your LTV rises and you may land in a higher pricing band. For a purchase, lenders use the lower of the price and the valuation."}
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="site-name">Remortgage Calculator UK</p>
+    <p class="site-tag">Compare your current deal with a new one, with the costs included.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><img src="assets/hero-home.jpg" alt="" fetchpriority="high"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <h1>LTV calculator remortgage</h1>
+    <p class="hero-sub">Work out your loan-to-value for a remortgage from your current balance and home value, with your LTV band, equity and a target-LTV test.</p>
+    <a class="hero-cta" href="#calculator">Work out your LTV</a>
+  </div>
+</section>
+
+
+
+
+<p>Last reviewed 2 December 2026.</p>
+
+<section class="calculator" id="calculator" aria-label="LTV calculator for remortgage">
+  <p class="calc-title" style="font-size: 24px; font-weight: 700; margin: 0 0 4px; color: #111827;">Work out your LTV</p>
+  <p class="calc-note">All figures are estimates. Nothing you enter is sent anywhere — the calculation runs in your browser.</p>
+
+  <form id="ltv-form">
+    <div class="form-grid">
+      <div class="field">
+        <label for="property-value">Property value (£)</label>
+        <input type="number" id="property-value" min="0" step="1000" value="240000" required>
+        <span class="hint">Your home's current value — the lender's valuation decides.</span>
+      </div>
+      <div class="field">
+        <label for="lower-value">If the valuation comes in lower (£, optional)</label>
+        <input type="number" id="lower-value" min="0" step="1000" value="">
+        <span class="hint">Enter the lower value the lender might use, to see your LTV, equity and band on that figure. Leave blank to skip it.</span>
+      </div>
+      <div class="field">
+        <label for="mortgage-balance">Mortgage balance (£)</label>
+        <input type="number" id="mortgage-balance" min="0" step="1000" value="180000" required>
+        <span class="hint">The balance you owe now, from your latest mortgage statement.</span>
+      </div>
+      <div class="field">
+        <label for="additional-borrowing">Additional borrowing (£, optional)</label>
+        <input type="number" id="additional-borrowing" min="0" step="1000" value="0">
+        <span class="hint">Extra borrowing on the remortgage, if any. Leave at £0 if none.</span>
+      </div>
+      <div class="field">
+        <label for="target-ltv">Target LTV to test (%)</label>
+        <input type="number" id="target-ltv" min="1" max="100" step="1" value="75" required>
+        <span class="hint">The band you want to reach — 60%, 75% or 80%, for example.</span>
+      </div>
+    </div>
+    <button class="btn" type="submit">Calculate my LTV</button>
+  </form>
+
+  <div class="results" id="results" aria-live="polite"></div>
+
+  <div class="working" id="worked-example-result">
+    <strong>Worked example</strong>
+    <p>Balance £180,000, home worth £240,000, no extra borrowing, target LTV 75%:</p>
+    <p>LTV = £180,000 ÷ £240,000 × 100 = 75%. Equity = £240,000 − £180,000 = £60,000, or 25% of the value. The LTV lands in the 75% band — £36,000 away from the 60% band (£180,000 − £144,000).</p>
+    <p>Target tester on the same home: at 60%, the mortgage allowed is £144,000, so the reduction needed is £36,000; at 75% it is £180,000, so you are already there; at 85% it is £204,000, leaving £24,000 of further room.</p>
+    <p class="formula">LTV = mortgage balance ÷ property value × 100. For the worked example: £180,000 ÷ £240,000 × 100 = 75%.</p>
+  </div>
+</section>
+
+<div class="disclaimer">
+  <strong>Please read this before you act on any figure on this page.</strong>
+  This calculator provides estimates for illustrative purposes only. The results are based on the figures you enter and on simplified arithmetic — the LTV formula, the bands and the target-LTV test. Real lending depends on the lender, the product, your circumstances and the valuation. These figures are not financial advice, not a recommendation, not a quotation and not a mortgage offer. Always check the figures with a qualified mortgage adviser before you make a decision. Your home may be repossessed if you do not keep up repayments on your mortgage.
+</div>
+
+<p class="lead">This LTV calculator for remortgage works out your loan-to-value from the balance you owe now and what your home is worth today. It shows your LTV, your equity, the pricing band you land in, and how much room you have — or how much you need to reduce the mortgage — to reach a target LTV. It is for homeowners in the UK who are remortgaging, not buying. Put in your own figures and it gives you an estimate — not advice, and not a mortgage offer.</p>
+
+<h2>Loan to value calculator remortgage</h2>
+
+<div class="direct-answer">
+<p><strong>What is loan-to-value?</strong> Your loan-to-value, or LTV, is the share of your home's value that you owe on your mortgage, as a percentage. Divide your mortgage balance by your home's value and multiply by 100. On a £240,000 home with a £180,000 balance, the LTV is 75%. Lenders price mortgages in bands — 60%, 75%, 80%, 85%, 90% and 95% — so a change can move you into a cheaper or dearer band.</p>
+</div>
+
+<p>Loan to value, or LTV, is the share of your home's value that you still owe on your mortgage, shown as a percentage. The rest is your equity — your share of the home. The two always add up to 100%: on a £240,000 home with a £180,000 mortgage, the LTV is 75% and the equity is 25%, or £60,000. Lenders use LTV to judge risk alongside your income, outgoings, credit history and the property itself. A higher LTV means more risk for the lender, so it usually means fewer products to choose from and higher rates.</p>
+
+<p>Lenders price mortgages in bands, usually 60%, 75%, 80%, 85%, 90% and 95%. The band you land in decides which deals you can get, not just the rate. That makes the exact figure matter: being at 75.1% puts you in the next band up — the 80% band — even though you are only 0.1% over the line. On a £240,000 home, 75.1% is a balance of £180,240, just £240 above the 75% line, yet it is priced as an 80% LTV mortgage. If you are close to a band, a small overpayment can be worth more than it looks.</p>
+
+<p>The table below shows the usual LTV bands on a £350,000 home, so you can see the largest mortgage and the equity needed at each band. The same bands apply at any value — the figures scale with the price of the home.</p>
+
+<div class="working">
+<table>
+<tr><th>LTV band</th><th>Largest mortgage</th><th>Deposit or equity needed</th></tr>
+<tr><td>60% LTV</td><td>£210,000</td><td>£140,000 (40%)</td></tr>
+<tr><td>75% LTV</td><td>£262,500</td><td>£87,500 (25%)</td></tr>
+<tr><td>80% LTV</td><td>£280,000</td><td>£70,000 (20%)</td></tr>
+<tr><td>85% LTV</td><td>£297,500</td><td>£52,500 (15%)</td></tr>
+<tr><td>90% LTV</td><td>£315,000</td><td>£35,000 (10%)</td></tr>
+<tr><td>95% LTV</td><td>£332,500</td><td>£17,500 (5%)</td></tr>
+</table>
+</div>
+
+<figure class="figure-chart">
+<svg viewBox="0 0 760 340" role="img" aria-label="Horizontal bar pictograph of the six LTV bands on a 350,000 pound home: at 60 percent LTV the largest mortgage is 210,000 pounds with 140,000 pounds equity; at 75 percent, 262,500 pounds with 87,500 pounds equity; at 80 percent, 280,000 pounds with 70,000 pounds equity; at 85 percent, 297,500 pounds with 52,500 pounds equity; at 90 percent, 315,000 pounds with 35,000 pounds equity; at 95 percent, 332,500 pounds with 17,500 pounds equity." xmlns="http://www.w3.org/2000/svg">
+<text x="150" y="22" font-size="14" font-weight="bold" fill="#111827">Largest mortgage (green) and equity needed (grey) on a £350,000 home</text>
+<text x="138" y="70" text-anchor="end" font-size="14" font-weight="bold" fill="#111827">60% LTV</text>
+<rect x="150" y="48" width="336" height="34" fill="#14532d"/>
+<rect x="486" y="48" width="224" height="34" fill="#d1d5db"/>
+<text x="318" y="70" text-anchor="middle" font-size="13" fill="#ffffff">£210,000</text>
+<text x="598" y="70" text-anchor="middle" font-size="13" fill="#374151">£140,000</text><text x="138" y="116" text-anchor="end" font-size="14" font-weight="bold" fill="#111827">75% LTV</text>
+<rect x="150" y="94" width="420" height="34" fill="#14532d"/>
+<rect x="570" y="94" width="140" height="34" fill="#d1d5db"/>
+<text x="360" y="116" text-anchor="middle" font-size="13" fill="#ffffff">£262,500</text>
+<text x="640" y="116" text-anchor="middle" font-size="13" fill="#374151">£87,500</text><text x="138" y="162" text-anchor="end" font-size="14" font-weight="bold" fill="#111827">80% LTV</text>
+<rect x="150" y="140" width="448" height="34" fill="#14532d"/>
+<rect x="598" y="140" width="112" height="34" fill="#d1d5db"/>
+<text x="374" y="162" text-anchor="middle" font-size="13" fill="#ffffff">£280,000</text>
+<text x="654" y="162" text-anchor="middle" font-size="13" fill="#374151">£70,000</text><text x="138" y="208" text-anchor="end" font-size="14" font-weight="bold" fill="#111827">85% LTV</text>
+<rect x="150" y="186" width="476" height="34" fill="#14532d"/>
+<rect x="626" y="186" width="84" height="34" fill="#d1d5db"/>
+<text x="388" y="208" text-anchor="middle" font-size="13" fill="#ffffff">£297,500</text>
+<text x="668" y="208" text-anchor="middle" font-size="13" fill="#374151">£52,500</text><text x="138" y="254" text-anchor="end" font-size="14" font-weight="bold" fill="#111827">90% LTV</text>
+<rect x="150" y="232" width="504" height="34" fill="#14532d"/>
+<rect x="654" y="232" width="56" height="34" fill="#d1d5db"/>
+<text x="402" y="254" text-anchor="middle" font-size="13" fill="#ffffff">£315,000</text>
+<text x="718" y="254" font-size="13" fill="#374151">£35,000</text><text x="138" y="300" text-anchor="end" font-size="14" font-weight="bold" fill="#111827">95% LTV</text>
+<rect x="150" y="278" width="532" height="34" fill="#14532d"/>
+<rect x="682" y="278" width="28" height="34" fill="#d1d5db"/>
+<text x="416" y="300" text-anchor="middle" font-size="13" fill="#ffffff">£332,500</text>
+<text x="718" y="300" font-size="13" fill="#374151">£17,500</text>
+</svg>
+<figcaption>LTV bands on a £350,000 home — the largest mortgage and the equity needed at 60%, 75%, 80%, 85%, 90% and 95%, drawn from the bands table on this page.</figcaption>
+</figure>
+
+
+<p>Read the table from your own value, not from the £350,000 example: at 75% LTV the largest mortgage is three quarters of your home's value, and the equity needed is the other quarter. If your LTV sits just above a band — 75.1%, say — the band above applies to the whole mortgage, so check where you sit before you apply.</p>
+
+<div class="qa">
+<p><strong>What happens if my LTV is just over a band limit?</strong></p>
+<p>You fall into the next band up, and the deals and rates of that band apply to the whole mortgage. A balance of £180,240 on a £240,000 home is 75.1% LTV, so it is priced in the 80% band. A smaller loan, or an overpayment of £240 in that example, brings you back under the 75% line. Check where you sit against the nearest band before you apply, not after.</p>
+</div>
+
+<figure class="infographic">
+<img src="assets/ltv-bands.webp" alt="Loan-to-value bands: 75% LTV with £60,000 equity on a £180,000 mortgage on a £240,000 home" loading="lazy" width="1920" height="1280">
+<figcaption>Infographic: the six LTV bands on a £350,000 home, showing the largest mortgage and the equity needed at 60%, 75%, 80%, 85%, 90% and 95% — drawn from the bands table on this page.</figcaption>
+</figure>
+
+<h2>Remortgage loan to value calculator</h2>
+
+<div class="direct-answer">
+<p><strong>How does this calculator work?</strong> A remortgage loan to value calculator uses the balance you owe now and your home's value today, not the price you paid. Add extra borrowing to the balance, then divide by the value and multiply by 100. If the value has risen or you have repaid part of the loan, your LTV will be lower than when you bought — and a lower LTV means more deals and better rates.</p>
+</div>
+
+<p>A remortgage LTV is worked out from what you owe now and what your home is worth now — not the price you paid when you bought it. Use the balance to be redeemed from your latest statement, and an up-to-date value the lender will accept. If you borrow more on the remortgage, add the extra borrowing to the balance first: the lender judges the total new mortgage against the value, not the old balance on its own.</p>
+
+<p>The calculator above also tests a target LTV. Pick the band you want — 60%, 75% or 80%, for example — and it shows the mortgage that target allows, and either the further room below it or the reduction needed to reach it. On a £240,000 home, a 60% target allows £144,000, so a £180,000 balance needs a £36,000 reduction; an 85% target allows £204,000, leaving £24,000 of further room. If you add extra borrowing, the result shows your current LTV and your new LTV side by side, so you can see whether the extra borrowing pushes you into a higher band.</p>
+
+<div class="working">
+<strong>Worked example: how LTV changes over a remortgage</strong>
+<p>Bought a home for £300,000 at 90% LTV — a loan of £270,000. Years later the home is worth £340,000 and the balance is £235,000.</p>
+<p>New LTV = £235,000 ÷ £340,000 × 100 = 69.12%. Equity = £340,000 − £235,000 = £105,000, or 30.88% of the value.</p>
+<p>The LTV fell from 90% to 69.12% because the balance fell by £35,000 through repayments and the value rose by £40,000. That moves the remortgage from the 90% band into the 75% band — a much wider choice of deals, and usually better rates, than at 90%.</p>
+</div>
+
+<p>That before-and-after journey is the normal shape of a remortgage: repayments cut the balance a little every month, and if the value rises at the same time, the LTV falls from both sides. The reverse is also possible — if values fall, your LTV can rise even while you are repaying, and if it passes 100% you are in negative equity, owing more than the home is worth. The calculator shows the ratio and the negative equity figure rather than hiding it.</p>
+
+<div class="qa">
+<p><strong>Does LTV affect my monthly payments?</strong></p>
+<p>Not directly. Your monthly payment is set by the loan size, the rate and the term. LTV matters because the band sets the rate: a lower band usually means a lower rate, and the rate plus the loan size sets the payment. Two mortgages of the same size can have different payments if one sits in a cheaper LTV band than the other.</p>
+</div>
+
+<figure class="infographic">
+<img src="assets/ltv-journey.webp" alt="Before-and-after LTV journey: bought at 90% LTV with a £270,000 loan on a £300,000 home, now 69.12% LTV with a £235,000 balance on a £340,000 home and £105,000 equity" loading="lazy" width="1920" height="1280">
+<figcaption>Infographic: the before-and-after LTV journey from the worked example on this page — 90% LTV at purchase (£270,000 loan on £300,000) falling to 69.12% LTV at remortgage (£235,000 balance on £340,000).</figcaption>
+</figure>
+
+<h3>Remortgage house valuation calculator</h3>
+
+<p>For a remortgage, the value is the lender's valuation, not your estimate and not the price you paid. The lender arranges the valuation, and it decides the LTV used for the deal. If the valuation comes in lower than you expected, your LTV rises — and it can move you into a higher pricing band even though nothing about your mortgage has changed.</p>
+
+<p>Before you apply, estimate the value from recent sold prices of similar homes nearby, as recorded by the Land Registry. That is a fairer guide than an asking price or an automated online estimate. If your home has changed since you bought it — an extension, for example — the value may have moved, but home improvements do not always add as much value as they cost.</p>
+
+<p>This calculator does not value your home: it works out the LTV from the value you enter. If you are unsure of the value, try the calculation at two values — your best estimate and a lower one — and see whether the lower value moves you into a higher band. That tells you how much the valuation matters for your remortgage. On the worked example, if the valuation comes in at £220,000 instead of £240,000, the same £180,000 balance gives £180,000 ÷ £220,000 × 100 = 81.82% LTV, with £40,000 of equity — and the loan moves from the 75% band into the 85% band.</p>
+
+<div class="qa">
+<p><strong>Is estimated equity the cash I would receive on sale?</strong></p>
+<p>No. Your equity is the value minus the mortgage, but selling also brings costs: estate agent and legal fees, other secured debts, and any early repayment charge on the mortgage. The equity figure on this page is what you own on paper, not the cash you would walk away with after a sale.</p>
+</div>
+
+<h3>How do you calculate LTV for a remortgage?</h3>
+
+<p class="formula">LTV = mortgage balance ÷ property value × 100. For the worked example: £180,000 ÷ £240,000 × 100 = 75%.</p>
+
+<p>Work it out in three steps. First, take the balance you owe now from your latest mortgage statement. Second, take your home's current value. Third, divide the balance by the value and multiply by 100. For example: £180,000 ÷ £240,000 × 100 = 75% LTV. The equity is the rest: £240,000 − £180,000 = £60,000, or 25% of the value.</p>
+
+<p>Use the balance to be redeemed, not the amount you first borrowed — the balance has fallen with every payment you have made. And use today's value, not the purchase price: if the value has risen since you bought, your LTV is lower than it was on the day you moved in. That is the whole point of checking LTV at remortgage time — the figure you started with is out of date.</p>
+
+<div class="qa">
+<p><strong>How do I work out LTV if I want to borrow more?</strong></p>
+<p>Add the extra borrowing to the balance, then divide by the value and multiply by 100. For example, a £200,000 balance plus £20,000 of extra borrowing is £220,000; on a £320,000 home that is £220,000 ÷ £320,000 × 100 = 68.75% LTV. The calculator above does this for you: enter the extra borrowing and it shows your current LTV and your new LTV side by side.</p>
+</div>
+
+<h3>How is LTV calculated for a remortgage?</h3>
+
+<p>The method is the same formula, but the figures are the remortgage ones: the total proposed mortgage divided by the property value, times 100. The total proposed mortgage is your current balance plus any additional borrowing, plus any fees you add to the loan — count each fee once. The value is the lender's valuation, not an asking price and not the price you paid.</p>
+
+<p>That is why the same home can give a different LTV at remortgage than it did at purchase. The balance has fallen through repayments, the value has usually moved, and any extra borrowing raises the total. The target-LTV tester in the calculator above turns the formula around: pick a band, and it shows the largest mortgage that band allows on your home's value — work backwards from the band you want, instead of forwards from the balance you have.</p>
+
+<div class="qa">
+<p><strong>Does a target LTV guarantee a rate or lending limit?</strong></p>
+<p>No. A target LTV is your own scenario, not a lender offer. The valuation, your income and outgoings, your credit history and the lender's criteria all decide what you can actually borrow and at what rate. Use the target to plan — to see how much you would need to repay to reach a cheaper band — not as a promise of a deal.</p>
+</div>
+
+<h4>What is a good LTV?</h4>
+
+<p>There is no single good LTV, but lower is generally better. At 60% or below you have the widest choice of deals and usually the lowest rates. At 75% or below the LTV is often still relatively low, and most lenders will have deals for you. At 85% the choice narrows, and at 90% to 95% the choice is smallest and the pricing is usually the worst — mainstream mortgages are available up to 95% LTV, with a 5% deposit, and a small number of 100% LTV mortgages exist.</p>
+
+<p>A lower LTV does not guarantee acceptance: lenders also check affordability, income, credit history and the property. And a good LTV on paper can still be expensive if the deal carries a large fee or an early repayment charge (ERC). Judge the deal on its total cost, not the LTV alone — the saving calculator on the <a href="index.html">remortgage calculator</a> home page of this site works that out, including fees and the break-even point.</p>
+
+<p>Buy-to-let is different: lenders usually cap buy-to-let mortgages at around 75–80% LTV, lower than for the home you live in, and the rent must also pass the lender's affordability and stress tests. This page is for a residential remortgage on the home you live in.</p>
+
+<h4>Can I reduce my LTV before I remortgage?</h4>
+
+<p>Yes — three ways. Overpaying your mortgage cuts the balance and lowers your LTV, but check your overpayment limit and any early repayment charge first: the charge is often 1–5% of the balance if you are still in a fixed deal. Borrowing less on the remortgage also lowers it, so only borrow what you need. And a rise in your home's value lowers LTV without any payment from you.</p>
+
+<p>Timing helps: check your LTV a few months before your deal ends, not in the last week. That gives you time to overpay into a lower band, or to wait if a valuation is likely to come in low. If your deal has already ended and you are on your lender's standard variable rate (SVR), the same maths applies — a lower LTV still means a wider choice of deals. A Decision in Principle, usually valid for around 90 days, is an early indication of what a lender might offer, but it is not a mortgage offer.</p>
+
+<p>Next steps: work out the saving from switching with the <a href="index.html">remortgage calculator</a>, see how much equity you can release with the <a href="remortgage-to-release-equity-calculator.html">remortgage to release equity calculator</a>, or check <a href="remortgage-calculator-how-much-can-i-borrow.html">how much you can borrow when you remortgage</a>.</p>
+
+<p><strong>Frequently asked questions</strong></p>
+
+<div class="qa">
+<p><strong>How do you calculate LTV for a remortgage?</strong></p>
+<p>Divide your current mortgage balance by your home's current value and multiply by 100. For example, a £180,000 balance on a £240,000 home gives £180,000 ÷ £240,000 × 100 = 75% LTV. Use the balance you owe now, not the amount you first borrowed, and use the lender's valuation rather than the price you paid when you bought the home.</p>
+</div>
+
+<div class="qa">
+<p><strong>How is LTV calculated for a remortgage?</strong></p>
+<p>LTV for a remortgage is calculated from the balance to be redeemed and today's value: total mortgage ÷ property value × 100. Add any extra borrowing to the balance first, and include any fees added to the loan once. The lender's own valuation decides the value used, so a valuation lower than your estimate raises your LTV and can move you into a higher pricing band.</p>
+</div>
+
+<div class="qa">
+<p><strong>What is a good LTV?</strong></p>
+<p>There is no single good LTV, but lower is generally better: 60% or below gives the widest choice of deals and usually the lowest rates, and 75% or below is often still relatively low. At 85% the choice narrows, and at 90% to 95% the choice is smallest and the pricing is usually the worst. Your income, outgoings and credit history still matter alongside LTV.</p>
+</div>
+
+<div class="qa">
+<p><strong>Can I reduce my LTV before I remortgage?</strong></p>
+<p>Yes. Overpaying your mortgage cuts the balance and lowers your LTV, but check your overpayment limit and any early repayment charge first — the charge is often 1–5% of the balance if you are still in a fixed deal. Borrowing less on the remortgage also lowers it. A rise in your home's value lowers LTV without any payment from you, so check a few months before your deal ends.</p>
+</div>
+
+<div class="qa">
+<p><strong>What happens if my LTV is over 100%?</strong></p>
+<p>An LTV over 100% means you owe more than your home is worth — that is negative equity. The calculator still shows the ratio and the negative equity figure rather than hiding it. Negative equity can make remortgaging with a new lender harder, because lenders will not usually lend more than the home's value. Overpaying and waiting for values to recover are the usual ways out.</p>
+</div>
+
+<div class="qa">
+<p><strong>What happens if the valuation comes in lower than expected?</strong></p>
+<p>Your LTV rises, because the same balance is divided by a smaller value — on the worked example, £180,000 on a £220,000 valuation is 81.82% LTV, not 75%, with £40,000 of equity. That can move you into a higher pricing band. Your options are to challenge the valuation with comparable sold prices, try another lender, overpay to cut the balance, wait, or take a product transfer with your current lender.</p>
+</div>
+
+<div class="qa">
+<p><strong>Is LTV based on the purchase price or the current valuation?</strong></p>
+<p>For a remortgage, LTV is based on your home's current value as the lender values it, not the price you paid when you bought. The lender's valuation decides: if it comes in lower than your estimate, your LTV rises and you may land in a higher pricing band. For a purchase, lenders use the lower of the price and the valuation.</p>
+</div>
+
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Remortgage Calculator UK — estimates only, not financial advice.</p>
+    <p>Figures are calculated in your browser from the numbers you enter. Nothing is stored or sent anywhere.</p>
+  <nav class="footer-nav" aria-label="All calculators and guides">
+    <a href="index.html">Remortgage calculator</a>
+    <a href="remortgage-to-release-equity-calculator.html">Release equity</a>
+    <a href="buy-to-let-remortgage-calculator.html">Buy to let remortgage</a>
+    <a href="ltv-calculator-remortgage.html">LTV calculator</a>
+    <a href="remortgage-calculator-how-much-can-i-borrow.html">How much can I borrow</a>
+    <a href="shared-ownership-remortgage-calculator.html">Shared ownership</a>
+    <a href="how-does-remortgaging-work.html">How does remortgaging work</a>
+    <a href="what-is-a-remortgage.html">What is a remortgage</a>
+    <a href="about.html">About this site</a>
+  </nav>
+  </div>
+</footer>
+
+<script src="ltv.js"></script>
+</body>
+</html>

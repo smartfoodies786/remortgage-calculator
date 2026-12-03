@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remortgage to Release Equity Calculator UK 2026 | Remortgage Calculator UK</title>
+<meta name="description" content="Work out how much equity you could release by remortgaging your own home, with the loan-to-value, income and affordability limits side by side.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much equity can I release from my home?",
+      "acceptedAnswer": {"@type": "Answer", "text": "How much equity you can release depends on three limits, and the lowest one is your answer. On a £350,000 home with £180,000 owed and a £55,000 salary, the loan-to-value limit allows £117,500, the affordability test allows £88,394.37, and the income limit allows £67,500 — so income is the binding limit and you could release £67,500. Use the calculator above with your figures to find which limit binds for you."}
+    },
+    {
+      "@type": "Question",
+      "name": "What is equity release?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Equity is the part of your home you own outright — its value minus your mortgage balance. On a £350,000 home with £180,000 owed, your equity is £170,000. Releasing equity by remortgaging means replacing your mortgage with a bigger one and taking the difference as a lump sum. You keep repaying the new, larger loan each month, and your home stays yours."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is remortgaging to release equity the same as a lifetime mortgage?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Remortgaging to release equity is a normal residential mortgage on your own home: you borrow more, take the extra as cash, and repay the bigger loan each month. A lifetime mortgage is a different product for homeowners aged 55 and over, where the interest usually rolls up and is repaid when you die or move into care. This page is about remortgaging only."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I release equity to pay off debts?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes, and it is one of the most common reasons to remortgage for extra borrowing — but lenders treat it more cautiously than home improvements. The typical loan-to-value cap for paying off debts is 80%, against 85% for home improvements, and many lenders pay the debts off directly rather than giving you the cash. The new loan is secured on your home, so a short-term debt becomes a long-term one."}
+    },
+    {
+      "@type": "Question",
+      "name": "How soon after buying can I remortgage to release equity?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Most lenders want you to have owned the home for six months before they will lend you extra against it. The lender's valuation decides the value it will lend against, not the price you paid — so if the value has not risen, there may be little to release. A few lenders will consider a remortgage sooner, but the choice of deals is smaller and the rates are higher."}
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take to remortgage and release equity?",
+      "acceptedAnswer": {"@type": "Answer", "text": "A remortgage to a new lender usually takes four to eight weeks from application to the money being paid to you. The steps are an agreement in principle, a valuation, the full application, the mortgage offer, and the legal work that repays your old lender. A further advance from your existing lender is usually quicker, because there is no new lender to apply to and often no legal work."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do I pay tax on equity I release by remortgaging?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No income tax is due on money you borrow, so the lump sum from a remortgage is not taxed as income. If you give some of it away — to a child for a deposit, for example — the gift can affect inheritance tax if you die within seven years. If you are unsure, check with a tax adviser before you give money away."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I release equity while I am still in a fixed-rate deal?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. A further advance from your existing lender usually avoids an early repayment charge, because you are not leaving the lender. Moving to a new lender means paying the charge if your fixed deal has not ended — it is often 1–5% of the balance — so check the figure on your statement first. If the charge is large, waiting until the deal ends can be cheaper."}
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="site-name">Remortgage Calculator UK</p>
+    <p class="site-tag">Work out how much equity you could release by remortgaging your own home.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><img src="assets/hero-home.jpg" alt="" fetchpriority="high"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <h1>Remortgage to release equity calculator</h1>
+    <p class="hero-sub">Work out how much equity you could release by remortgaging your own home, with the loan-to-value, income and affordability limits side by side.</p>
+    <a class="hero-cta" href="#calculator">Work out your release</a>
+  </div>
+</section>
+
+
+
+
+<section class="calculator" id="calculator" aria-label="Remortgage to release equity calculator">
+  <p class="calc-title" style="font-size: 24px; font-weight: 700; margin: 0 0 4px; color: #111827;">Work out how much equity you can release</p>
+  <p class="calc-note">All figures are estimates. Nothing you enter is sent anywhere — the calculation runs in your browser.</p>
+
+  <form id="equity-form">
+    <div class="form-grid">
+      <div class="field">
+        <label for="property-value">Property value (£)</label>
+        <input type="number" id="property-value" min="0" step="1000" value="350000" required>
+        <span class="hint">What your home is worth now — your lender's valuation decides the figure it lends against.</span>
+      </div>
+      <div class="field">
+        <label for="mortgage-balance">Current mortgage balance (£)</label>
+        <input type="number" id="mortgage-balance" min="0" step="1000" value="180000" required>
+        <span class="hint">From your latest mortgage statement.</span>
+      </div>
+      <div class="field">
+        <label for="annual-salary">Annual salary (£)</label>
+        <input type="number" id="annual-salary" min="0" step="1000" value="55000" required>
+        <span class="hint">Your gross annual salary, before tax. Most lenders lend around 4.5 times this.</span>
+      </div>
+      <div class="field">
+        <label for="new-rate">New rate (% a year)</label>
+        <input type="number" id="new-rate" min="0" max="30" step="0.01" value="5.25" required>
+        <span class="hint">The rate of the new mortgage you would take out.</span>
+      </div>
+      <div class="field">
+        <label for="term-years">Remaining term (years)</label>
+        <input type="number" id="term-years" min="1" max="40" step="1" value="22" required>
+        <span class="hint">How many years are left on your mortgage.</span>
+      </div>
+      <div class="field">
+        <label for="purpose">What is the extra borrowing for?</label>
+        <select id="purpose">
+          <option value="home-improvements" selected>Home improvements (85% LTV cap)</option>
+          <option value="debts">Paying off debts (80% LTV cap)</option>
+          <option value="other">Other (85% LTV cap)</option>
+        </select>
+        <span class="hint">The purpose changes the loan-to-value cap lenders will allow.</span>
+      </div>
+    </div>
+    <button class="btn" type="submit">How much can I release?</button>
+  </form>
+
+  <div class="results" id="results" aria-live="polite"></div>
+
+  <div class="working" id="worked-example-result">
+    <strong>Worked example</strong>
+    <p>Home £350,000, balance £180,000, salary £55,000, new rate 5.25%, term 22 years, purpose home improvements (85% cap):</p>
+    <table>
+      <tr><th>Limit</th><th>Max loan</th><th>You could release</th></tr>
+      <tr><td>Loan-to-value cap (85%)</td><td>£297,500</td><td>£117,500</td></tr>
+      <tr><td>Income (4.5 × £55,000)</td><td>£247,500</td><td>£67,500</td></tr>
+      <tr><td>Affordability (6% stress rate, 40% of income)</td><td>£268,394.37</td><td>£88,394.37</td></tr>
+      <tr><td><strong>Binding limit: income</strong></td><td><strong>£247,500</strong></td><td><strong>£67,500</strong></td></tr>
+    </table>
+    <p>The binding limit is income: you could release £67,500, taking the loan to £247,500. The new monthly payment would be £1,582.72, up from £1,151.07 on the £180,000 balance at 5.25% over 22 years — an increase of £431.65 a month. The home is worth £350,000, so your equity today is £170,000, but only £67,500 of it can be released on these figures.</p>
+    <p class="formula">Monthly payment = balance × r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1), where r = annual rate ÷ 12 and n = years × 12. Affordability limit: the largest loan whose payment at a 6% stress rate is no more than 40% of gross monthly income — worked backwards from the same formula. For the worked example: r = 0.0525 ÷ 12, n = 264; gross monthly income £4,583.33, so the affordability payment cap is £1,833.33 a month.</p>
+  </div>
+</section>
+
+<div class="disclaimer">
+  <strong>Please read this before you act on any figure on this page.</strong>
+  This calculator provides estimates for illustrative purposes only. The results are based on the figures you enter and on simplified assumptions — a fixed rate for the whole term, a repayment mortgage, and no change to the balance except the monthly payments. The affordability test on this page uses a 6% stress rate and 40% of gross monthly income as an illustration only; it is not a lender rule, and real lenders use their own tests, rates and criteria. Real costs depend on the lender, the product, your circumstances and the valuation. These figures are not financial advice, not a recommendation and not a mortgage offer. Always check the figures with a qualified mortgage adviser before you make a decision. Your home may be repossessed if you do not keep up repayments on your mortgage.
+</div>
+
+<p class="lead">This is a calculator for remortgaging your own home to release cash — for an extension, to pay off debts, or to help family. It is not a lifetime mortgage: those are for homeowners aged 55 and over, the interest usually rolls up, and the loan is repaid when you die or move into care. Here, you replace your mortgage with a bigger one, take the difference as a lump sum, and keep repaying the new loan each month. Enter your figures below and it shows the three limits that decide how much you can release — and which one binds.</p>
+
+<h2>Remortgage equity release calculator</h2>
+
+<div class="direct-answer">
+<p><strong>What does a remortgage equity release calculator do?</strong> It works out how much cash you could take from your home by replacing your mortgage with a bigger one. It checks three limits — the loan-to-value cap, your income multiple and an affordability test — and the lowest of the three is the amount you could release. Enter your value, balance, salary and new rate, and it shows all three limits.</p>
+</div>
+
+<p>Equity is the part of your home you own outright: its value minus your mortgage balance. On a £350,000 home with £180,000 owed, your equity is £170,000. Releasing equity by remortgaging means replacing your mortgage with a bigger one and taking the difference as a lump sum — so a new loan of £247,500 on that home pays off the £180,000 you owe and puts £67,500 in your hands. You keep repaying the new, larger loan each month, and your home stays yours. That is the whole difference from a lifetime mortgage, where the interest usually rolls up and nothing is repaid until you die or move into care.</p>
+
+<p>Plenty of equity means nothing on its own. Three separate limits decide how much you can actually release, and the lowest of the three is your answer. First, the loan-to-value cap: the most a lender will lend against the home's value, which depends on what the money is for. Second, your income: most lenders lend around four to four and a half times a single income. Third, affordability: your budget has to pass the lender's checks on income, outgoings and credit history. The calculator above shows all three side by side, so you can see which one is holding you back.</p>
+
+<div class="working">
+<strong>Typical maximum loan-to-value by what the money is for</strong>
+<table>
+<tr><th>Purpose of the extra borrowing</th><th>Typical maximum LTV</th><th>What lenders look for</th></tr>
+<tr><td>Home improvements</td><td>85%, some lenders 90%</td><td>Schedule of works or quotes</td></tr>
+<tr><td>Paying off other debts</td><td>80%, often 75–85%</td><td>Debts often paid off directly</td></tr>
+<tr><td>Other large purchases</td><td>85%</td><td>Reason for the borrowing</td></tr>
+</table>
+<p>These are typical caps, not promises — each lender sets its own, and the rate rises at higher LTVs. The higher the LTV, the more the whole loan costs, because the new rate applies to the full balance, not just the extra borrowing.</p>
+</div>
+
+<div class="qa">
+<p><strong>What is the loan-to-value cap for releasing equity?</strong></p>
+<p>Most lenders cap a residential remortgage at 85% of the home's value for home improvements, and 80% when the money pays off other debts; a few lenders go to 90% for home improvements. The cap is a maximum, not a promise: your income and your budget still have to support the bigger loan, and the lender's own valuation decides the value.</p>
+</div>
+
+<figure class="figure-chart">
+<svg viewBox="0 0 760 310" role="img" aria-label="Bar chart of the three limits on releasing equity: LTV cap 117,500 pounds, affordability limit 88,394.37 pounds, income limit 67,500 pounds — income is the binding limit." xmlns="http://www.w3.org/2000/svg">
+<line x1="80" y1="260" x2="700" y2="260" stroke="#374151" stroke-width="1"/>
+<text x="72" y="264" text-anchor="end" font-size="12" fill="#6b7280">£0</text>
+<text x="72" y="197" text-anchor="end" font-size="12" fill="#6b7280">£40,000</text>
+<text x="72" y="131" text-anchor="end" font-size="12" fill="#6b7280">£80,000</text>
+<text x="72" y="64" text-anchor="end" font-size="12" fill="#6b7280">£120,000</text>
+<rect x="130" y="64" width="110" height="196" fill="#4d7c5f"/>
+<text x="185.0" y="46" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">£117,500.00</text>
+<text x="185.0" y="282" text-anchor="middle" font-size="14" fill="#374151">LTV cap</text><rect x="325" y="113" width="110" height="147" fill="#8aa892"/>
+<text x="380.0" y="95" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">£88,394.37</text>
+<text x="380.0" y="282" text-anchor="middle" font-size="14" fill="#374151">Affordability</text><rect x="520" y="148" width="110" height="112" fill="#14532d"/>
+<text x="575.0" y="130" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">£67,500.00</text><text x="575.0" y="110" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Binding limit</text>
+<text x="575.0" y="282" text-anchor="middle" font-size="14" fill="#374151">Income</text>
+</svg>
+<figcaption>Chart: the three limits on the worked example (£350,000 home, £180,000 owed, £55,000 salary) — LTV £117,500, affordability £88,394.37, income £67,500 — with income marked as the binding limit.</figcaption>
+</figure>
+
+<h2>Remortgage calculator to release equity</h2>
+
+<div class="direct-answer">
+<p><strong>Who is a remortgage calculator to release equity for?</strong> It is for homeowners who want a lump sum from their own home — for an extension, to pay off debts, or to help family. It is a residential remortgage, not a lifetime mortgage: you keep repaying the bigger loan each month, and the money is paid to you when the new mortgage completes, usually within four to eight weeks.</p>
+</div>
+
+<p>There are three ways to release equity, and they are not the same deal. A further advance is extra borrowing from your existing lender, on top of your current mortgage — it usually avoids an early repayment charge and is often the quickest route, but you only get your existing lender's rates. A remortgage to a new lender replaces the whole mortgage and opens the whole market, which can mean a better rate, but it takes four to eight weeks and may mean paying an early repayment charge of 1–5% of the balance if your fixed deal has not ended. A second charge is a separate loan secured on your home alongside your current mortgage — it keeps a low fixed rate untouched, but second-charge rates are higher.</p>
+
+<p>The costs of releasing equity are the same costs as any remortgage. The early repayment charge is often 1–5% of the balance if you leave a fixed deal early, and £0 once the deal has ended. The arrangement fee is typically around £999, though some deals charge £0. Valuation and legal work are often free on remortgage deals; otherwise, expect around £300 for a valuation and £300–£500 for legal work. Two other points catch people out: most lenders want you to have owned the home for at least six months before they will lend extra against it, and the lender's own valuation — not the price you paid — decides the value it lends against. Free, impartial guidance on remortgaging is available from MoneyHelper, the government-backed money guidance service, and a mortgage adviser authorised by the Financial Conduct Authority (FCA) can check the figures against your circumstances. A Decision in Principle, usually valid for around 90 days, is an early indication of what a lender might offer.</p>
+
+<div class="qa">
+<p><strong>Should I remortgage or take a further advance to release equity?</strong></p>
+<p>A further advance keeps your current deal and avoids an early repayment charge, but you only get your existing lender's rates. A remortgage to a new lender opens the market and can give a better rate, but it takes four to eight weeks and may mean paying an early repayment charge of 1–5% of the balance. A second charge keeps a low rate and adds a loan, at higher rates.</p>
+</div>
+
+<figure class="infographic">
+<img src="assets/equity-three-limits.webp" alt="Three limits on releasing equity: LTV cap £117,500, income limit £67,500, affordability limit £88,394.37; binding limit income £67,500" loading="lazy" width="1920" height="1280">
+<figcaption>Infographic: the three limits on releasing equity — LTV cap £117,500, income limit £67,500, affordability limit £88,394.37 — with income as the binding limit at £67,500, drawn from the worked example on this page (£350,000 home, £180,000 owed, £55,000 salary).</figcaption>
+</figure>
+
+<h3>Remortgage release equity calculator</h3>
+
+<p>A remortgage release equity calculator answers how much you can release, but it does not tell you whether releasing it this way is the cheapest option. The table below compares the same £40,000 raised three ways, on a £180,000 mortgage at 4.5% with 20 years left. Releasing the £40,000 by remortgaging takes the loan to £220,000: the monthly payment rises from £1,138.77 to £1,391.83, an increase of £253.06, and the total interest over the 20 years rises from about £93,300 to about £114,000 — so the £40,000 costs about £20,700 in interest. Stretching the new loan to 30 years drops the payment to £1,114.71 a month, lower than before you borrowed, but the total interest jumps to about £181,300. A £40,000 personal loan at 7% over five years costs £792.05 a month but only £7,522.88 in total interest — far less interest, paid off far sooner, at a much higher monthly payment.</p>
+
+<div class="working">
+<strong>Releasing £40,000 — remortgage, longer term, or personal loan</strong>
+<table>
+<tr><th></th><th>Before: £180,000 at 4.5%, 20 years</th><th>Remortgage: £220,000 at 4.5%, 20 years</th><th>Stretch: £220,000 at 4.5%, 30 years</th><th>Personal loan: £40,000 at 7%, 5 years</th></tr>
+<tr><td>Monthly payment</td><td>£1,138.77</td><td>£1,391.83 (+£253.06)</td><td>£1,114.71</td><td>£792.05</td></tr>
+<tr><td>Total interest</td><td>£93,300 approx</td><td>£114,000 approx</td><td>£181,300 approx</td><td>£7,522.88</td></tr>
+<tr><td>Total paid</td><td>£273,305 approx</td><td>£334,039 approx</td><td>£401,295 approx</td><td>£47,523 approx</td></tr>
+</table>
+<p>The remortgage column adds the £40,000 to the mortgage, so the interest is charged on it for 20 years. The personal loan charges a higher rate but only for five years, and the debt is not secured on your home. The longer term looks cheapest month by month and is the most expensive overall — that is the trap to check before you extend a term to release equity.</p>
+</div>
+
+<div class="disclaimer">
+<strong>Consolidating debts? Read this first.</strong>
+Moving unsecured debts, such as credit cards, onto your mortgage turns them into secured debt: the monthly payment can look smaller, but the total interest is usually far higher, and your home is at risk if you cannot keep up the payments. On the comparison above, the same £40,000 costs about £20,700 in extra interest through the mortgage, against £7,522.88 through a five-year personal loan — so check the total interest, not just the monthly payment, before you consolidate.
+</div>
+
+<div class="qa">
+<p><strong>Is a personal loan cheaper than remortgaging to release equity?</strong></p>
+<p>For a small sum over a short time, yes: a £40,000 personal loan at 7% over five years costs £7,522.88 in total interest, against about £20,700 extra interest for the same £40,000 on a mortgage at 4.5% over 20 years. The mortgage payment is lower — £253.06 a month more, against £792.05 for the loan — but you pay it for far longer, and the debt is secured on your home.</p>
+</div>
+
+<h3>How much equity can I release from my home?</h3>
+
+<p>Work it out in three steps. First, the loan-to-value limit: multiply your home's value by the cap for your purpose — 85% for home improvements — and subtract what you owe. On a £350,000 home with £180,000 owed, that is £297,500 minus £180,000, which allows £117,500. Second, the income limit: multiply your salary by 4.5 and subtract the balance — £247,500 minus £180,000, which allows £67,500. Third, the affordability limit: the largest loan whose payment at a 6% stress rate over your term is no more than 40% of your gross monthly income — on a £55,000 salary over 22 years, that is a loan of £268,394.37, which allows £88,394.37. The lowest of the three is your answer: £67,500, limited by income.</p>
+
+<p>The value of your home matters as much as the balance. The ladder below shows what a £180,000 balance leaves you at each LTV, for four home values — the same figures the calculator above works out live for any value you enter. At £250,000, even 90% LTV only releases £45,000; at £400,000, 75% LTV alone releases £120,000. That is why a lender's valuation can change the answer: if the valuation comes in lower than you expected, every limit falls with it.</p>
+
+<div class="working">
+<strong>Property-value ladder — extra you could release with a £180,000 balance</strong>
+<table>
+<tr><th>Property value</th><th>Current LTV</th><th>Extra at 75% LTV</th><th>Extra at 85% LTV</th><th>Extra at 90% LTV</th></tr>
+<tr><td>£250,000</td><td>72.0%</td><td>£7,500</td><td>£32,500</td><td>£45,000</td></tr>
+<tr><td>£300,000</td><td>60.0%</td><td>£45,000</td><td>£75,000</td><td>£90,000</td></tr>
+<tr><td>£350,000</td><td>51.4%</td><td>£82,500</td><td>£117,500</td><td>£135,000</td></tr>
+<tr><td>£400,000</td><td>45.0%</td><td>£120,000</td><td>£160,000</td><td>£180,000</td></tr>
+</table>
+<p>Extra releasable = value × LTV − £180,000 balance. The ladder is the LTV limit only — your income and affordability limits still apply, and the lowest of the three is what you can actually release.</p>
+</div>
+
+<figure class="figure-chart">
+<svg viewBox="0 0 760 340" role="img" aria-label="Grouped bars of extra releasable at 75, 85 and 90 percent LTV on a 180,000 pound balance, for home values from 250,000 to 400,000 pounds." xmlns="http://www.w3.org/2000/svg"><line x1="70" y1="270.0" x2="740" y2="270.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="274.0" text-anchor="end" font-size="12" fill="#6b7280">£0</text><line x1="70" y1="216.2" x2="740" y2="216.2" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="220.2" text-anchor="end" font-size="12" fill="#6b7280">£45,000</text><line x1="70" y1="162.5" x2="740" y2="162.5" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="166.5" text-anchor="end" font-size="12" fill="#6b7280">£90,000</text><line x1="70" y1="108.8" x2="740" y2="108.8" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="112.8" text-anchor="end" font-size="12" fill="#6b7280">£135,000</text><line x1="70" y1="55.0" x2="740" y2="55.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="59.0" text-anchor="end" font-size="12" fill="#6b7280">£180,000</text><rect x="92.5" y="261.0" width="37" height="9.0" fill="#14532d" rx="3"/><text x="110.9" y="255.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£7,500</text><rect x="135.3" y="231.2" width="37" height="38.8" fill="#3a8a5c" rx="3"/><text x="153.8" y="225.2" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£32,500</text><rect x="178.2" y="216.2" width="37" height="53.8" fill="#8fbf9f" rx="3"/><text x="196.6" y="210.2" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£45,000</text><text x="153.8" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£250,000</text><rect x="260.0" y="216.2" width="37" height="53.8" fill="#14532d" rx="3"/><text x="278.4" y="210.2" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£45,000</text><rect x="302.8" y="180.4" width="37" height="89.6" fill="#3a8a5c" rx="3"/><text x="321.3" y="174.4" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£75,000</text><rect x="345.7" y="162.5" width="37" height="107.5" fill="#8fbf9f" rx="3"/><text x="364.1" y="156.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£90,000</text><text x="321.2" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£300,000</text><rect x="427.5" y="171.5" width="37" height="98.5" fill="#14532d" rx="3"/><text x="445.9" y="165.5" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£82,500</text><rect x="470.3" y="129.7" width="37" height="140.3" fill="#3a8a5c" rx="3"/><text x="488.8" y="123.7" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£117,500</text><rect x="513.2" y="108.8" width="37" height="161.2" fill="#8fbf9f" rx="3"/><text x="531.6" y="102.8" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£135,000</text><text x="488.8" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£350,000</text><rect x="595.0" y="126.7" width="37" height="143.3" fill="#14532d" rx="3"/><text x="613.4" y="120.7" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£120,000</text><rect x="637.8" y="78.9" width="37" height="191.1" fill="#3a8a5c" rx="3"/><text x="656.2" y="72.9" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£160,000</text><rect x="680.7" y="55.0" width="37" height="215.0" fill="#8fbf9f" rx="3"/><text x="699.1" y="49.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£180,000</text><text x="656.2" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£400,000</text><rect x="70" y="318" width="14" height="14" fill="#14532d" rx="2"/><text x="90" y="330" font-size="13" fill="#111827">Extra at 75% LTV</text><rect x="340" y="318" width="14" height="14" fill="#3a8a5c" rx="2"/><text x="360" y="330" font-size="13" fill="#111827">Extra at 85% LTV</text><rect x="610" y="318" width="14" height="14" fill="#8fbf9f" rx="2"/><text x="630" y="330" font-size="13" fill="#111827">Extra at 90% LTV</text><line x1="70" y1="270" x2="740" y2="270" stroke="#9ca3af" stroke-width="1"/></svg>
+<figcaption>Chart: the property-value ladder — how the extra you could release at 75%, 85% and 90% LTV grows as the home's value rises, on a £180,000 balance.</figcaption>
+</figure>
+
+<h4>Remortgage for extension calculator</h4>
+
+<p>An extension is the most common reason to release equity by remortgaging, and it is the use lenders are most comfortable with — the money goes into the home itself, which can raise its value. Take a £350,000 home with £180,000 owed, releasing £40,000 for an extension over 22 years at 5.25%: the loan-to-value before is 51.4%, the new loan is £220,000, the loan-to-value after is 62.9%, and the monthly payment rises from £1,151.07 to £1,406.86 — an increase of £255.79 a month. Lenders usually ask for a schedule of works or quotes for the extension, and some will lend up to 90% of the value for home improvements, against the usual 85% cap.</p>
+
+<h4>Remortgage to buy another property calculator</h4>
+
+<p>Released equity is also used as the deposit for a second home or a buy-to-let property. The rules are stricter than for an extension: lenders cap the loan-to-value lower for a second property, and the deposit has to cover the purchase costs as well as the price — the money for the deposit, the fees and the works all comes out of the same released sum. For a buy-to-let, the lender assesses the rent the property will earn, not your salary, so a buy-to-let calculator — not this page — is the right tool for that question. If the second property is a home for family, the same three limits on this page still decide how much you can release.</p>
+
+<p><strong>Frequently asked questions</strong></p>
+
+<div class="qa">
+<p><strong>How much equity can I release from my home?</strong></p>
+<p>How much equity you can release depends on three limits, and the lowest one is your answer. On a £350,000 home with £180,000 owed and a £55,000 salary, the loan-to-value limit allows £117,500, the affordability test allows £88,394.37, and the income limit allows £67,500 — so income is the binding limit and you could release £67,500. Use the calculator above with your figures to find which limit binds for you.</p>
+</div>
+
+<div class="qa">
+<p><strong>What is equity release?</strong></p>
+<p>Equity is the part of your home you own outright — its value minus your mortgage balance. On a £350,000 home with £180,000 owed, your equity is £170,000. Releasing equity by remortgaging means replacing your mortgage with a bigger one and taking the difference as a lump sum. You keep repaying the new, larger loan each month, and your home stays yours.</p>
+</div>
+
+<div class="qa">
+<p><strong>Is remortgaging to release equity the same as a lifetime mortgage?</strong></p>
+<p>No. Remortgaging to release equity is a normal residential mortgage on your own home: you borrow more, take the extra as cash, and repay the bigger loan each month. A lifetime mortgage is a different product for homeowners aged 55 and over, where the interest usually rolls up and is repaid when you die or move into care. This page is about remortgaging only.</p>
+</div>
+
+<div class="qa">
+<p><strong>Can I release equity to pay off debts?</strong></p>
+<p>Yes, and it is one of the most common reasons to remortgage for extra borrowing — but lenders treat it more cautiously than home improvements. The typical loan-to-value cap for paying off debts is 80%, against 85% for home improvements, and many lenders pay the debts off directly rather than giving you the cash. The new loan is secured on your home, so a short-term debt becomes a long-term one.</p>
+</div>
+
+<div class="qa">
+<p><strong>How soon after buying can I remortgage to release equity?</strong></p>
+<p>Most lenders want you to have owned the home for six months before they will lend you extra against it. The lender's valuation decides the value it will lend against, not the price you paid — so if the value has not risen, there may be little to release. A few lenders will consider a remortgage sooner, but the choice of deals is smaller and the rates are higher.</p>
+</div>
+
+<div class="qa">
+<p><strong>How long does it take to remortgage and release equity?</strong></p>
+<p>A remortgage to a new lender usually takes four to eight weeks from application to the money being paid to you. The steps are an agreement in principle, a valuation, the full application, the mortgage offer, and the legal work that repays your old lender. A further advance from your existing lender is usually quicker, because there is no new lender to apply to and often no legal work.</p>
+</div>
+
+<div class="qa">
+<p><strong>Do I pay tax on equity I release by remortgaging?</strong></p>
+<p>No income tax is due on money you borrow, so the lump sum from a remortgage is not taxed as income. If you give some of it away — to a child for a deposit, for example — the gift can affect inheritance tax if you die within seven years. If you are unsure, check with a tax adviser before you give money away.</p>
+</div>
+
+<div class="qa">
+<p><strong>Can I release equity while I am still in a fixed-rate deal?</strong></p>
+<p>Yes. A further advance from your existing lender usually avoids an early repayment charge, because you are not leaving the lender. Moving to a new lender means paying the charge if your fixed deal has not ended — it is often 1–5% of the balance — so check the figure on your statement first. If the charge is large, waiting until the deal ends can be cheaper.</p>
+</div>
+
+<p>Use the calculator that matches your question. This page works out how much equity you can release by remortgaging. If you want to work out the saving from switching deals, use the <a href="index.html">remortgage calculator</a> on the home page. To check your loan-to-value, use the <a href="ltv-calculator-remortgage.html">LTV calculator for remortgage</a>, and to work out how much you can borrow in total, use the <a href="remortgage-calculator-how-much-can-i-borrow.html">how much can I borrow calculator</a>.</p>
+
+<p><em>Last reviewed 2 December 2026.</em></p>
+
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Remortgage Calculator UK — estimates only, not financial advice.</p>
+    <p>Figures are calculated in your browser from the numbers you enter. Nothing is stored or sent anywhere.</p>
+  <nav class="footer-nav" aria-label="All calculators and guides">
+    <a href="index.html">Remortgage calculator</a>
+    <a href="remortgage-to-release-equity-calculator.html">Release equity</a>
+    <a href="buy-to-let-remortgage-calculator.html">Buy to let remortgage</a>
+    <a href="ltv-calculator-remortgage.html">LTV calculator</a>
+    <a href="remortgage-calculator-how-much-can-i-borrow.html">How much can I borrow</a>
+    <a href="shared-ownership-remortgage-calculator.html">Shared ownership</a>
+    <a href="how-does-remortgaging-work.html">How does remortgaging work</a>
+    <a href="what-is-a-remortgage.html">What is a remortgage</a>
+    <a href="about.html">About this site</a>
+  </nav>
+  </div>
+</footer>
+
+<script src="equity-release.js"></script>
+</body>
+</html>

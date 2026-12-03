@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Ownership Remortgage Calculator UK 2026 | Remortgage Calculator UK</title>
+<meta name="description" content="Shared ownership remortgage calculator: work out the total monthly cost — mortgage, rent, service charge and ground rent — and what staircasing costs.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is staircasing?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Staircasing means buying extra shares in your shared ownership home after you move in, each priced at the current market value at the time. You usually buy in steps of 10% or more, though some leases allow 5% steps, and homes bought since April 2021 also allow buying 1% a year for the first 15 years. Each extra share cuts your rent, because you pay rent only on the share you do not own, and at 100% the rent stops."}
+    },
+    {
+      "@type": "Question",
+      "name": "What rent do I pay on the share I do not own?",
+      "acceptedAnswer": {"@type": "Answer", "text": "You pay rent of about 2.75% a year on the value of the share you do not own, paid monthly on top of your mortgage. On a £300,000 home where you own 50%, the unsold £150,000 costs £343.75 a month in rent. The exact rate is set by your lease, and it rises every year, so check your lease for the real figure."}
+    },
+    {
+      "@type": "Question",
+      "name": "Who qualifies for shared ownership?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Shared ownership is for households in England with an income of £80,000 a year or less, or £90,000 or less in London. You must usually be a first-time buyer, a former owner who cannot afford to buy now, or forming a new household, and some homes also ask for a local connection. Your provider checks your income and spending, and the lender checks affordability on top."}
+    },
+    {
+      "@type": "Question",
+      "name": "Can I remortgage and staircase at the same time?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Many shared owners staircase when they remortgage, because the new mortgage can include the cost of the extra share. Enter your current value, the share you own now and the share you want in the calculator above, and it shows the new mortgage, the lower rent and the new total monthly cost side by side with your current figures."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do I pay stamp duty when I staircase?",
+      "acceptedAnswer": {"@type": "Answer", "text": "You can pay stamp duty land tax (SDLT) in stages as you staircase, or elect to pay it on the full market value when you first buy. A first-time buyer often pays £0 either way on a £300,000 home, because first-time buyer relief covers it — but the election is a one-off choice, so check which route costs less over the whole staircasing plan before you choose. This applies in England and Northern Ireland; Scotland and Wales have their own taxes."}
+    },
+    {
+      "@type": "Question",
+      "name": "How much deposit do I need for a shared ownership remortgage?",
+      "acceptedAnswer": {"@type": "Answer", "text": "For a remortgage you do not usually pay a new deposit, because the deposit was paid when you first bought your share. The deposit rule matters when you first buy: usually 5–10% of the share value, so £7,500–£15,000 on a £150,000 share. What matters at remortgage is the equity in your share and the loan-to-value on it."}
+    },
+    {
+      "@type": "Question",
+      "name": "Will my rent stay the same after I remortgage?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Your rent rises every year for as long as you pay it, so the monthly total on this page is not fixed. On newer leases the rise is capped at the Consumer Prices Index plus 1%, and on older leases it is often the Retail Prices Index plus 0.5%. Check your lease for which rule applies to you, and budget for the rise each year."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need my housing association's permission to remortgage?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your housing association — your landlord under the shared ownership lease — must consent to the remortgage, and to any staircasing at the same time. Get that consent in writing before you apply, and allow extra time for it: the remortgage cannot complete without it, so a late consent can hold up the whole switch."}
+    },
+    {
+      "@type": "Question",
+      "name": "Is shared ownership cheaper than renting?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Often, yes — but only compare the total monthly cost, not the mortgage alone. Add the mortgage, the rent on the unsold share, the service charge and the ground rent together, then compare that total with the rent for a similar home nearby. Service charges on newer developments can be large, and repairs are yours after the 10-year initial repair period, so include those too."}
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <p class="site-name">Remortgage Calculator UK</p>
+    <p class="site-tag">Compare your current deal with a new one, with the costs included.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"><img src="assets/hero-home.jpg" alt="" fetchpriority="high"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <h1>Shared ownership remortgage calculator</h1>
+    <p class="hero-sub">Work out the total monthly cost of a shared ownership remortgage — mortgage, rent on the unsold share, service charge and ground rent — and see what staircasing to a bigger share would cost.</p>
+    <a class="hero-cta" href="#calculator">Work out your total cost</a>
+  </div>
+</section>
+
+
+
+
+<section class="calculator" id="calculator" aria-label="Shared ownership remortgage calculator">
+  <p class="calc-title" style="font-size: 24px; font-weight: 700; margin: 0 0 4px; color: #111827;">Work out your total monthly cost</p>
+  <p class="calc-note">All figures are estimates. Nothing you enter is sent anywhere — the calculation runs in your browser. Results update as you type.</p>
+
+  <form id="shared-ownership-form">
+    <div class="form-grid">
+      <div class="field">
+        <label for="property-value">Current property value (£)</label>
+        <input type="number" id="property-value" min="0" step="1000" value="300000" required>
+        <span class="hint">The full market value of the home now, not just your share.</span>
+      </div>
+      <div class="field">
+        <label for="share-now">Share you own now (%)</label>
+        <input type="number" id="share-now" min="0" max="100" step="1" value="50" required>
+        <span class="hint">The share you own today — usually 10% to 75% at first purchase.</span>
+      </div>
+      <div class="field">
+        <label for="mortgage-balance">Outstanding mortgage balance (£)</label>
+        <input type="number" id="mortgage-balance" min="0" step="1000" value="142500" required>
+        <span class="hint">From your latest mortgage statement.</span>
+      </div>
+      <div class="field">
+        <label for="new-rate">New deal rate (% a year)</label>
+        <input type="number" id="new-rate" min="0" max="30" step="0.01" value="5.00" required>
+        <span class="hint">The rate of the deal you are considering.</span>
+      </div>
+      <div class="field">
+        <label for="term-years">Remaining term (years)</label>
+        <input type="number" id="term-years" min="1" max="40" step="1" value="25" required>
+        <span class="hint">How many years are left on your mortgage.</span>
+      </div>
+      <div class="field">
+        <label for="rent-rate">Annual rent rate (% a year)</label>
+        <input type="number" id="rent-rate" min="0" max="10" step="0.01" value="2.75" required>
+        <span class="hint">Usually about 2.75% of the unsold share — check your lease for the real figure.</span>
+      </div>
+      <div class="field">
+        <label for="service-charge">Monthly service charge (£)</label>
+        <input type="number" id="service-charge" min="0" step="1" value="120" required>
+        <span class="hint">Example — enter the figure from your lease. Often £50–£300 or more a month.</span>
+      </div>
+      <div class="field">
+        <label for="ground-rent">Monthly ground rent (£)</label>
+        <input type="number" id="ground-rent" min="0" step="1" value="25" required>
+        <span class="hint">Example — enter the figure from your lease. Enter £0 if your home has no ground rent.</span>
+      </div>
+      <div class="field field-full">
+        <label for="share-new">New share to staircase to (%) — optional</label>
+        <input type="number" id="share-new" min="0" max="100" step="1" value="75" required>
+        <span class="hint">Leave this the same as your current share if you are not staircasing. Set it higher — for example 75% — to see the cost of buying more shares at the same time as you remortgage.</span>
+      </div>
+    </div>
+  </form>
+
+  <div class="results" id="results" aria-live="polite"></div>
+
+  <div id="ladder-results" aria-live="polite"></div>
+
+  <div class="working" id="worked-example-result">
+    <strong>Worked example</strong>
+    <p>Current value £300,000, share owned 50%, outstanding balance £142,500, new rate 5.00%, term 25 years, service charge £120 a month, ground rent £25 a month (example figure — from your lease):</p>
+    <p>Mortgage payment £833.04 a month. Rent on the unsold £150,000 at 2.75% a year is £343.75 a month. Service charge £120. Ground rent £25. Total monthly cost £1,321.79. The mortgage alone is £833.04 a month — the total is £488.75 a month more, once rent, service charge and ground rent are counted.</p>
+
+<figure class="figure-chart">
+<svg viewBox="0 0 760 185" role="img" aria-label="Stacked bar of the total monthly cost of 1,321.79 pounds: mortgage 833.04 pounds, rent 343.75 pounds, service charge 120 pounds, ground rent 25 pounds." xmlns="http://www.w3.org/2000/svg">
+<text x="40" y="30" font-size="15" font-weight="bold" fill="#111827">Total monthly cost: £1,321.79</text>
+<text x="40" y="52" font-size="13" fill="#6b7280">50% share on a £300,000 home — the mortgage is only part of what you pay each month</text>
+<rect x="40.0" y="70" width="428.6" height="54" fill="#14532d"/><text x="254.3" y="103" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">£833.04</text><rect x="468.6" y="70" width="176.8" height="54" fill="#4d7c5f"/><text x="557.0" y="103" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">£343.75</text><rect x="645.4" y="70" width="61.7" height="54" fill="#9ca3af"/><text x="676.3" y="103" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">£120.00</text><rect x="707.1" y="70" width="12.9" height="54" fill="#d1d5db"/>
+<rect x="40" y="150" width="14" height="14" fill="#14532d"/><text x="60" y="162" font-size="13" fill="#374151">Mortgage £833.04</text><rect x="201.2" y="150" width="14" height="14" fill="#4d7c5f"/><text x="221.2" y="162" font-size="13" fill="#374151">Rent £343.75</text><rect x="333.6" y="150" width="14" height="14" fill="#9ca3af"/><text x="353.6" y="162" font-size="13" fill="#374151">Service charge £120.00</text><rect x="538.0" y="150" width="14" height="14" fill="#d1d5db"/><text x="558.0" y="162" font-size="13" fill="#374151">Ground rent £25.00</text>
+</svg>
+<figcaption>All four monthly cost lines on a 50% share of a £300,000 home — mortgage £833.04, rent £343.75, service charge £120 and ground rent £25 — adding to £1,321.79 a month, drawn from the worked example on this page.</figcaption>
+</figure>
+
+    <p><strong>Staircase to 75%:</strong> the extra 25% costs £75,000, so the new mortgage is £217,500 and the new payment is £1,271.48 a month. Rent falls to £171.88 a month on the unsold £75,000. Total monthly cost £1,588.36. Your rent falls by £171.87 a month, but your total rises by £266.57 — the bigger mortgage costs more than the rent you save.</p>
+    <p><strong>Share ladder on £300,000 at 5.00% over 25 years, service charge £120, ground rent £25</strong> (deposit 5% of the share value):</p>
+    <table>
+      <tr><th>Share</th><th>Deposit (5%)</th><th>Mortgage</th><th>Rent</th><th>Total a month</th></tr>
+      <tr><td>25%</td><td>£3,750</td><td>£416.52</td><td>£515.63</td><td>£1,077.15</td></tr>
+      <tr><td>50%</td><td>£7,500</td><td>£833.04</td><td>£343.75</td><td>£1,321.79</td></tr>
+      <tr><td>75%</td><td>£11,250</td><td>£1,249.56</td><td>£171.88</td><td>£1,566.44</td></tr>
+    </table>
+    <p>At a 25% share, rent (£515.63) is bigger than the mortgage (£416.52) — that is normal at low shares, and it is why the total matters more than the mortgage alone.</p>
+    <p class="formula">Monthly mortgage payment = balance × r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1), where r = annual rate ÷ 12 and n = years × 12. Monthly rent = unsold share × 2.75% ÷ 12. For the worked example: r = 0.05 ÷ 12, n = 300, balance £142,500; unsold share £150,000 × 0.0275 ÷ 12 = £343.75.</p>
+  </div>
+</section>
+
+<div class="disclaimer">
+  <strong>Please read this before you act on any figure on this page.</strong>
+  This calculator provides estimates for illustrative purposes only. The results are based on the figures you enter and on simplified assumptions — a fixed rate for the whole term, a repayment mortgage, rent at the rate you enter, and service charge and ground rent as fixed monthly figures. Real costs depend on the lender, the product, your lease, your housing provider and the valuation, and your rent will rise every year. These figures are not financial advice, not a recommendation and not a mortgage offer. Always check the figures with a qualified mortgage adviser before you make a decision. Your home may be repossessed if you do not keep up repayments on your mortgage.
+</div>
+
+<p class="lead">This shared ownership remortgage calculator works out the total monthly cost of remortgaging a shared ownership home in England: the mortgage on your share, the rent on the share you do not own, the service charge and the ground rent, all in one total. It also shows what happens if you staircase — buy a bigger share — at the same time. Put in your own figures and it gives you an estimate — not advice, and not a mortgage offer.</p>
+
+
+<h2>Remortgage to buy another property calculator</h2>
+
+<div class="direct-answer">
+<p><strong>Can I use this calculator to buy another property?</strong> No — this calculator is not about buying a second property. It works out the cost of buying more shares in the home you already own, which is called staircasing. You remortgage onto a bigger loan to pay for the extra share, your rent falls because you own more, and your total monthly cost usually still rises because the bigger mortgage costs more than the rent you save.</p>
+</div>
+
+<p>Shared ownership means you buy a share of a home — usually 10% to 75% at the start, with 10% the minimum on newer homes and 25% on many older ones — and pay rent on the rest. Your mortgage covers your share only. That is why a shared ownership remortgage calculator cannot give you a mortgage payment alone: the rent on the unsold share, the service charge and the ground rent are part of the monthly cost too, and leaving any of them out understates what you actually pay.</p>
+
+<p>When you remortgage a shared ownership home, the new lender reprices your outstanding balance at the new rate over the remaining term, exactly as the calculator above does. The rent does not change because you remortgage — it is set by your lease and your housing provider, not by your lender. What changes is the mortgage payment, and the total that follows from it. If your home has risen in value since you bought, the same share is worth more now, and the rent is charged on the unsold share at its current value.</p>
+
+<p>The worked example above shows the pattern to expect. On a £300,000 home where you own 50% and owe £142,500, a new deal at 5.00% over 25 years gives a mortgage payment of £833.04, rent of £343.75, service charge of £120 and ground rent of £25 — a total of £1,321.79 a month. Staircasing to 75% at the same time costs an extra £75,000, which goes onto the mortgage: the payment rises to £1,271.48, rent falls to £171.88, and the total rises to £1,588.36. Rent falls by £171.87, but the total rises by £266.57 — say it plainly, because it surprises most people. You are buying more of your home, not cutting your monthly bill.</p>
+
+
+<p>Staircasing is priced at the market value at the time you buy, so a higher valuation means a higher price for the same extra share. That cuts both ways: if values have fallen, the extra share costs less. Your provider will need a valuation before the step goes ahead, and the new lender must offer shared ownership mortgages — not every lender does, so the choice of lender is narrower than for a standard remortgage. The rules and the rent cap come from the government scheme, published by GOV.UK and funded through Homes England, and your lease sets the exact rent rate and the rise rule for your home.</p>
+
+<p>Staircasing costs three things: the extra share itself, priced at today's value — not what you paid for your first share — so 25% of a £300,000 home costs £75,000; the valuation; and the legal work. The valuation and legal costs together usually come to £800–£2,500, on top of the share price. Budget for all three, not just the share price, before you commit.</p>
+
+<p>If you want to move on rather than staircase, your landlord usually gets the first chance to find a buyer for your share, for 4, 8 or 12 weeks depending on your lease. You sell your share at its market value. Staircasing to 100% first lets you sell the home like any other property, with no first-refusal window — but that means buying out the whole remaining share, which is a much bigger mortgage.</p>
+
+<figure class="infographic">
+<img src="assets/shared-ownership-costs.webp" alt="Total monthly cost £1,321.79: mortgage £833.04, rent £343.75, service charge £120, ground rent £25" loading="lazy" width="1920" height="1280">
+<figcaption>Infographic: the four monthly cost lines on a 50% share of a £300,000 home — mortgage £833.04, rent £343.75, service charge £120 and ground rent £25 — adding to £1,321.79 a month, drawn from the worked example on this page.</figcaption>
+</figure>
+
+<h3>What is staircasing?</h3>
+
+<p>Staircasing means buying extra shares in your shared ownership home after you move in, each priced at the current market value at the time. You usually buy in steps of 10% or more, though some leases allow 5% steps, and homes bought since April 2021 also allow buying 1% a year for the first 15 years. Each extra share cuts your rent, because you pay rent only on the share you do not own, and at 100% the rent stops.</p>
+
+<p>The small steps matter. Buying 1% a year is priced on the House Price Index rather than a full survey, and there is no landlord admin fee on those steps. A standard step of 10% or more needs a valuation, and the admin fee is roughly £150–£500. Each step is a separate purchase at the market value on that day, so plan the steps rather than assuming the price stays where it is. At 100% the rent stops, but the service charge usually continues — you still own a leasehold home, and the building still needs insuring and maintaining.</p>
+
+
+<figure class="figure-chart">
+<svg viewBox="0 0 760 340" role="img" aria-label="Stacked bars of total monthly cost at 25, 50 and 75 percent shares: 1,077.15 pounds, 1,321.79 pounds and 1,566.44 pounds, each split into mortgage, rent, service charge and ground rent." xmlns="http://www.w3.org/2000/svg"><line x1="70" y1="270.0" x2="740" y2="270.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="274.0" text-anchor="end" font-size="12" fill="#6b7280">£0</text><line x1="70" y1="216.2" x2="740" y2="216.2" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="220.2" text-anchor="end" font-size="12" fill="#6b7280">£392</text><line x1="70" y1="162.5" x2="740" y2="162.5" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="166.5" text-anchor="end" font-size="12" fill="#6b7280">£783</text><line x1="70" y1="108.8" x2="740" y2="108.8" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="112.8" text-anchor="end" font-size="12" fill="#6b7280">£1,175</text><line x1="70" y1="55.0" x2="740" y2="55.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="59.0" text-anchor="end" font-size="12" fill="#6b7280">£1,566</text><rect x="126.7" y="212.8" width="110" height="57.2" fill="#14532d"/><text x="181.7" y="246.4" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Mortgage £416.52</text><rect x="126.7" y="142.1" width="110" height="70.8" fill="#3a8a5c"/><text x="181.7" y="182.4" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Rent £515.63</text><rect x="126.7" y="125.6" width="110" height="16.5" fill="#8fbf9f"/><rect x="126.7" y="122.2" width="110" height="3.4" fill="#d1d5db"/><text x="181.7" y="114.2" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£1,077.15</text><text x="181.7" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">25% share</text><rect x="350.0" y="155.7" width="110" height="114.3" fill="#14532d"/><text x="405.0" y="217.8" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Mortgage £833.04</text><rect x="350.0" y="108.5" width="110" height="47.2" fill="#3a8a5c"/><text x="405.0" y="137.1" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Rent £343.75</text><rect x="350.0" y="92.0" width="110" height="16.5" fill="#8fbf9f"/><rect x="350.0" y="88.6" width="110" height="3.4" fill="#d1d5db"/><text x="405.0" y="80.6" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£1,321.79</text><text x="405.0" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">50% share</text><rect x="573.3" y="98.5" width="110" height="171.5" fill="#14532d"/><text x="628.3" y="189.2" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Mortgage £1,249.56</text><rect x="573.3" y="74.9" width="110" height="23.6" fill="#3a8a5c"/><text x="628.3" y="91.7" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Rent £171.88</text><rect x="573.3" y="58.4" width="110" height="16.5" fill="#8fbf9f"/><rect x="573.3" y="55.0" width="110" height="3.4" fill="#d1d5db"/><text x="628.3" y="47.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£1,566.44</text><text x="628.3" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">75% share</text><rect x="70" y="318" width="14" height="14" fill="#14532d" rx="2"/><text x="90" y="330" font-size="13" fill="#111827">Mortgage</text><rect x="224" y="318" width="14" height="14" fill="#3a8a5c" rx="2"/><text x="244" y="330" font-size="13" fill="#111827">Rent</text><rect x="326" y="318" width="14" height="14" fill="#8fbf9f" rx="2"/><text x="346" y="330" font-size="13" fill="#111827">Service</text><rect x="467" y="318" width="14" height="14" fill="#d1d5db" rx="2"/><text x="487" y="330" font-size="13" fill="#111827">Ground rent</text><line x1="70" y1="270" x2="740" y2="270" stroke="#9ca3af" stroke-width="1"/></svg>
+<figcaption>Chart: the share ladder on a £300,000 home at 5.00% over 25 years — total £1,077.15 at 25%, £1,321.79 at 50% and £1,566.44 at 75% — drawn from the worked example on this page. At 25%, rent is the bigger payment; at 75%, the mortgage is.</figcaption>
+</figure>
+
+<h3>What rent do I pay on the share I do not own?</h3>
+
+<p>You pay rent of about 2.75% a year on the value of the share you do not own, paid monthly on top of your mortgage. On a £300,000 home where you own 50%, the unsold £150,000 costs £343.75 a month in rent. The exact rate is set by your lease, and it rises every year, so check your lease for the real figure.</p>
+
+<p>The rent is capped at 2.75% of the unsold share a year under the government scheme, but the cap is a maximum — your lease sets the actual rate, and some providers charge less. On top of the rent comes the service charge, which covers insurance, communal maintenance and management, and varies widely: £50–£300 or more a month is common, and it can be higher on newer developments. Ask for the breakdown and for recent accounts, and check whether major works are planned — your provider must consult you on large works through Section 20 notices. Ground rent is separate again: many shared ownership homes have a small ground rent, some have none at all, so enter £0 in the calculator if yours does not.</p>
+
+<p>Repairs follow their own rule. Newer leases have a 10-year initial repair period: the landlord covers structural and external repairs, and you can claim up to £500 a year towards things like the boiler, pipes and wiring. After that period, repairs are yours whatever share you own — including the roof and the structure — so a repair fund matters even at a small share.</p>
+
+
+<h2>Remortgage for extension calculator</h2>
+
+<div class="direct-answer">
+<p><strong>Can I remortgage a shared ownership home to pay for an extension?</strong> You can remortgage a shared ownership home to borrow extra for an extension, but the extra borrowing is secured against your share only, and you need your landlord's permission first because the lease controls alterations. The calculator above does not add extension borrowing — work out the new total cost first, then add the extra borrowing as a separate loan on the equity release calculator.</p>
+</div>
+
+<p>An extension is one of the most common reasons to borrow extra when remortgaging, and the same applies to shared ownership — with two extra conditions. First, the lease controls what you can change: most shared ownership leases need the landlord's written permission before structural work, and some do not allow extensions at all. Get that permission before you spend anything on plans. Second, the lender can only lend against your share, not the whole home, so the amount you can borrow is limited by the value of your share and the loan-to-value on it, not by the full property value.</p>
+
+<p>The way to price it is in two steps. Step one: use the calculator above to find your new total monthly cost after the remortgage, with no extra borrowing. Step two: work out the extra borrowing on its own. For example, borrowing an extra £20,000 at 5.00% over 25 years adds £116.92 a month. Add that to the total from step one, and check the combined figure against your budget — remembering that the lender counts the rent and the service charge as commitments when it tests affordability, on top of the new mortgage payment. If the extension is the reason for the extra borrowing, the equity release calculator on this site works out how much you can borrow against your share and what it adds each month.</p>
+
+<p>One warning before you commit: an extension does not always add its cost to the value of your share, and a valuation at remortgage time may not credit the full spend. If the value does not rise, your loan-to-value stays higher and your rate may be worse. Get the permission, get a realistic valuation view, and only then fix the borrowing figure.</p>
+
+<h4>Who qualifies?</h4>
+
+<p>Shared ownership is for households in England with an income of £80,000 a year or less, or £90,000 or less in London. You must usually be a first-time buyer, a former owner who cannot afford to buy now, or forming a new household, and some homes also ask for a local connection. Your provider checks your income and spending, and the lender checks affordability on top.</p>
+
+<p>Two limits apply at the start. The share you can buy is between the minimum — 10% on newer homes, 25% on many older ones — and 75% at most. The deposit is usually 5–10% of the share value, not of the whole home: on a 40% share of a £280,000 home, the share is £112,000 and a 10% deposit is £11,200, not £28,000. The provider checks affordability first, because it applies the income cap and looks at your full monthly costs — mortgage, rent and service charge together — and the lender then checks again on top. If you are close to the limit, the order of the applications matters, so check with the provider before you apply to a lender.</p>
+
+<h4>Can I remortgage and staircase at the same time?</h4>
+
+<p>Yes. Many shared owners staircase when they remortgage, because the new mortgage can include the cost of the extra share. Enter your current value, the share you own now and the share you want in the calculator above, and it shows the new mortgage, the lower rent and the new total monthly cost side by side with your current figures.</p>
+
+<p>It works because the remortgage and the staircase share one valuation: the extra share is priced at the market value on the day, and the new mortgage is your old balance plus the cost of that share. Check two things before you rely on it. First, the new lender must offer shared ownership mortgages — fewer lenders do, and their rules differ. Second, the valuation must support the bigger loan: if the home is worth less than you expect, the extra share costs less, but the loan-to-value on your share is higher and the rate may be worse. A broker who handles shared ownership can match the lender to the staircase rather than the other way round.</p>
+
+<div class="disclaimer">
+<strong>You need your housing association's consent to remortgage.</strong>
+Your housing association — your landlord under the shared ownership lease — must agree to the remortgage before it can complete, and to any staircasing at the same time. Ask for the consent in writing before you apply, and allow extra time for it: a late consent can hold up the whole switch, and the lender will not complete without it.
+</div>
+
+<p>Related pages: <a href="index.html">Remortgage calculator</a> — work out your saving, break-even and net saving over the deal. <a href="remortgage-to-release-equity-calculator.html">Remortgage to release equity calculator</a> — how much equity you can release, including borrowing for an extension. <a href="remortgage-calculator-how-much-can-i-borrow.html">How much can I borrow calculator</a> — the three limits on how much you can borrow when you remortgage.</p>
+
+<p><strong>Frequently asked questions</strong></p>
+
+<div class="qa">
+<p><strong>What is staircasing?</strong></p>
+<p>Staircasing means buying extra shares in your shared ownership home after you move in, each priced at the current market value at the time. You usually buy in steps of 10% or more, though some leases allow 5% steps, and homes bought since April 2021 also allow buying 1% a year for the first 15 years. Each extra share cuts your rent, because you pay rent only on the share you do not own, and at 100% the rent stops.</p>
+</div>
+
+<div class="qa">
+<p><strong>What rent do I pay on the share I do not own?</strong></p>
+<p>You pay rent of about 2.75% a year on the value of the share you do not own, paid monthly on top of your mortgage. On a £300,000 home where you own 50%, the unsold £150,000 costs £343.75 a month in rent. The exact rate is set by your lease, and it rises every year, so check your lease for the real figure.</p>
+</div>
+
+<div class="qa">
+<p><strong>Who qualifies for shared ownership?</strong></p>
+<p>Shared ownership is for households in England with an income of £80,000 a year or less, or £90,000 or less in London. You must usually be a first-time buyer, a former owner who cannot afford to buy now, or forming a new household, and some homes also ask for a local connection. Your provider checks your income and spending, and the lender checks affordability on top.</p>
+</div>
+
+<div class="qa">
+<p><strong>Can I remortgage and staircase at the same time?</strong></p>
+<p>Yes. Many shared owners staircase when they remortgage, because the new mortgage can include the cost of the extra share. Enter your current value, the share you own now and the share you want in the calculator above, and it shows the new mortgage, the lower rent and the new total monthly cost side by side with your current figures.</p>
+</div>
+
+<div class="qa">
+<p><strong>Do I pay stamp duty when I staircase?</strong></p>
+<p>You can pay stamp duty land tax (SDLT) in stages as you staircase, or elect to pay it on the full market value when you first buy. A first-time buyer often pays £0 either way on a £300,000 home, because first-time buyer relief covers it — but the election is a one-off choice, so check which route costs less over the whole staircasing plan before you choose. This applies in England and Northern Ireland; Scotland and Wales have their own taxes.</p>
+</div>
+
+<div class="qa">
+<p><strong>How much deposit do I need for a shared ownership remortgage?</strong></p>
+<p>For a remortgage you do not usually pay a new deposit, because the deposit was paid when you first bought your share. The deposit rule matters when you first buy: usually 5–10% of the share value, so £7,500–£15,000 on a £150,000 share. What matters at remortgage is the equity in your share and the loan-to-value on it.</p>
+</div>
+
+<div class="qa">
+<p><strong>Will my rent stay the same after I remortgage?</strong></p>
+<p>No. Your rent rises every year for as long as you pay it, so the monthly total on this page is not fixed. On newer leases the rise is capped at the Consumer Prices Index plus 1%, and on older leases it is often the Retail Prices Index plus 0.5%. Check your lease for which rule applies to you, and budget for the rise each year.</p>
+</div>
+
+<div class="qa">
+<p><strong>Do I need my housing association's permission to remortgage?</strong></p>
+<p>Yes. Your housing association — your landlord under the shared ownership lease — must consent to the remortgage, and to any staircasing at the same time. Get that consent in writing before you apply, and allow extra time for it: the remortgage cannot complete without it, so a late consent can hold up the whole switch.</p>
+</div>
+
+<div class="qa">
+<p><strong>Is shared ownership cheaper than renting?</strong></p>
+<p>Often, yes — but only compare the total monthly cost, not the mortgage alone. Add the mortgage, the rent on the unsold share, the service charge and the ground rent together, then compare that total with the rent for a similar home nearby. Service charges on newer developments can be large, and repairs are yours after the 10-year initial repair period, so include those too.</p>
+</div>
+
+<p>Last reviewed 2 December 2026.</p>
+
+
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Remortgage Calculator UK — estimates only, not financial advice.</p>
+    <p>Figures are calculated in your browser from the numbers you enter. Nothing is stored or sent anywhere.</p>
+  <nav class="footer-nav" aria-label="All calculators and guides">
+    <a href="index.html">Remortgage calculator</a>
+    <a href="remortgage-to-release-equity-calculator.html">Release equity</a>
+    <a href="buy-to-let-remortgage-calculator.html">Buy to let remortgage</a>
+    <a href="ltv-calculator-remortgage.html">LTV calculator</a>
+    <a href="remortgage-calculator-how-much-can-i-borrow.html">How much can I borrow</a>
+    <a href="shared-ownership-remortgage-calculator.html">Shared ownership</a>
+    <a href="how-does-remortgaging-work.html">How does remortgaging work</a>
+    <a href="what-is-a-remortgage.html">What is a remortgage</a>
+    <a href="about.html">About this site</a>
+  </nav>
+  </div>
+</footer>
+
+<script src="shared-ownership.js"></script>
+</body>
+</html>
