@@ -96,12 +96,28 @@
   <div class="hero-bg" aria-hidden="true"><img src="assets/hero-home.jpg" alt="" fetchpriority="high"></div>
   <div class="hero-overlay" aria-hidden="true"></div>
   <div class="hero-content">
-    <p class="hero-eyebrow">Independent &middot; UK &middot; 2026</p>
-    <h1>Remortgage calculator</h1>
-    <p class="hero-sub">Work out how much you could save by remortgaging: compare your current monthly payment with a new deal, including fees and the break-even point.</p>
-    <div class="hero-actions">
-      <a class="hero-cta" href="#calculator">Calculate your saving</a>
-      <a class="hero-cta hero-cta--outline" href="how-does-remortgaging-work.html">See how it works</a>
+    <div class="hero-text">
+      <p class="hero-eyebrow">Independent &middot; UK &middot; 2026</p>
+      <h1>Remortgage calculator</h1>
+      <p class="hero-sub">Work out how much you could save by remortgaging: compare your current monthly payment with a new deal, including fees and the break-even point.</p>
+      <div class="hero-actions">
+        <a class="hero-cta" href="#calculator">Calculate your saving</a>
+        <a class="hero-cta hero-cta--outline" href="how-does-remortgaging-work.html">See how it works</a>
+      </div>
+    </div>
+    <div class="mini-calc" id="miniCalc">
+      <p class="mini-calc-label">Quick estimate</p>
+      <div class="mini-fields">
+        <label class="mini-field mini-field--wide"><span>Balance (£)</span><input type="number" id="mini-balance" min="0" step="1000" value="200000"></label>
+        <label class="mini-field"><span>Current rate (%)</span><input type="number" id="mini-current-rate" min="0" max="30" step="0.01" value="7.00"></label>
+        <label class="mini-field"><span>New rate (%)</span><input type="number" id="mini-new-rate" min="0" max="30" step="0.01" value="4.50"></label>
+      </div>
+      <a class="mini-result" href="#calculator">
+        <span class="mini-result-label">Estimated monthly saving</span>
+        <span class="mini-result-value" id="miniResultValue">£285.30</span>
+        <span class="mini-result-hint">See the full calculation</span>
+      </a>
+      <a class="mini-btn" href="#calculator">Calculate my saving</a>
     </div>
   </div>
 </section>

@@ -246,6 +246,50 @@ if (typeof document !== "undefined") {
         });
       });
     }
+
+    /* Hero mini calculator (hub only) — 3 quick inputs, live estimated
+       monthly saving over the same 20-year term as the main calculator's
+       default. Same formula, same maths: monthlyPayment on both rates,
+       so the same inputs give the same saving as the main calculator. */
+    var miniCard = document.getElementById("miniCalc");
+    if (miniCard) {
+      var miniBalance = document.getElementById("mini-balance");
+      var miniCurrent = document.getElementById("mini-current-rate");
+      var miniNew = document.getElementById("mini-new-rate");
+      var miniValue = document.getElementById("miniResultValue");
+
+      function miniUpdate() {
+        var balance = parseFloat(miniBalance.value);
+        var currentRate = parseFloat(miniCurrent.value);
+        var newRate = parseFloat(miniNew.value);
+        if (isNaN(balance) || isNaN(currentRate) || isNaN(newRate) || balance <= 0) {
+          miniValue.textContent = "—";
+          miniValue.classList.remove("mini-result-value--none");
+          return;
+        }
+        var saving = monthlyPayment(balance, currentRate, 20) - monthlyPayment(balance, newRate, 20);
+        if (saving > 0) {
+          miniValue.textContent = formatGBP(saving);
+          miniValue.classList.remove("mini-result-value--none");
+        } else {
+          miniValue.textContent = "No saving";
+          miniValue.classList.add("mini-result-value--none");
+        }
+      }
+
+      [miniBalance, miniCurrent, miniNew].forEach(function (el) {
+        el.addEventListener("input", miniUpdate);
+      });
+      miniUpdate();
+
+      /* The whole card is clickable: a click anywhere except on an input,
+         label or link scrolls to the full calculator. The result and the
+         button are plain anchors to #calculator, so they work without JS. */
+      miniCard.addEventListener("click", function (event) {
+        if (event.target.closest("input, select, label, a, button")) return;
+        document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+      });
+    }
   });
 }
 
