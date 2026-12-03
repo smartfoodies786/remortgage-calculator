@@ -312,3 +312,112 @@ p { margin: 0 0 14px; }
 .hero-cta { display: inline-block; background: #ffffff; color: #14532d; font-weight: 700; font-size: 17px; line-height: 1; padding: 15px 26px; border-radius: 8px; text-decoration: none; }
 .hero-cta:hover, .hero-cta:focus { background: #d1fae5; }
 @media (max-width: 640px) { .hero-content { padding: 36px 20px; } .hero-content h1 { font-size: 30px; } .hero-sub { font-size: 16px; } }
+
+/* Luxury refresh (Dec 2026) — quiet luxury: system serif headings, deep green
+   + one restrained gold accent, ivory ground, hairlines, more air.
+   No webfonts, no frameworks, no JS, no new images. */
+:root {
+  --green: #16382b;
+  --green-deep: #0f2a20;
+  --gold: #b08d3c;
+  --gold-light: #d3b268;
+  --ivory: #faf9f6;
+  --ink: #2a2721;
+  --muted: #6f6a5c;
+  --hairline: #e3dcc9;
+}
+
+body { background: var(--ivory); color: var(--ink); line-height: 1.7; }
+
+/* Serif headings — system serif only, zero download */
+h1, h2, h3, h4, .site-name, .result-box .value, .hero-content h1 {
+  font-family: Georgia, "Times New Roman", serif;
+}
+h1 { font-size: 36px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+h2 { font-size: 26px; font-weight: 400; border-top: 1px solid var(--hairline); margin: 48px 0 12px; padding-top: 28px; }
+h3 { font-size: 20px; font-weight: 400; }
+h4 { font-size: 18px; font-weight: 400; }
+
+/* Page frame: white sheet on ivory, hairline edge, one soft shadow */
+main.wrap { border: 1px solid var(--hairline); border-top: none; box-shadow: 0 1px 4px rgba(20, 40, 30, 0.05); padding-top: 40px; padding-bottom: 56px; }
+
+/* Header + nav: deeper green, letterspaced small-caps links */
+.site-header { background: var(--green-deep); padding: 22px 0; }
+.site-name { font-size: 24px; font-weight: 400; letter-spacing: 0.01em; }
+.site-tag { color: #aebfb2; letter-spacing: 0.02em; }
+.site-nav { margin-top: 14px; }
+.site-nav a { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #c9d6cb; margin-right: 20px; }
+.site-nav a:hover { color: #ffffff; }
+
+/* Hero: softer dark-green gradient overlay, gold eyebrow, serif H1,
+   refined CTA — white base (quiet), gold on hover (warmth, no shout) */
+.hero { border-radius: 6px; margin: 0 0 32px; }
+.hero-overlay { background: linear-gradient(180deg, rgba(10, 32, 22, 0.60), rgba(10, 32, 22, 0.80)); }
+.hero-content { padding: 64px 36px; }
+.hero-content h1 { font-size: 44px; font-weight: 400; line-height: 1.15; }
+.hero-eyebrow { color: var(--gold-light); font-size: 12px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; margin: 0 0 16px; }
+.hero-eyebrow::before { content: ""; display: block; width: 34px; height: 1px; background: var(--gold); margin-bottom: 14px; }
+.hero-sub { color: #e9ebe4; }
+.hero-cta { border-radius: 4px; padding: 16px 30px; letter-spacing: 0.02em; border: 1px solid rgba(255, 255, 255, 0.85); }
+.hero-cta:hover, .hero-cta:focus { background: var(--gold); border-color: var(--gold); color: #ffffff; }
+
+/* Reviewed line: quiet letterspaced caps */
+.reviewed { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a7f63; }
+
+.lead { color: #453f33; }
+
+/* Calculator: white card, hairline border, soft shadow, more air */
+.calculator { border: 1px solid var(--hairline); border-radius: 6px; padding: 32px; margin: 32px 0 12px; background: #ffffff; box-shadow: 0 1px 4px rgba(20, 40, 30, 0.05); }
+.field label { color: var(--ink); }
+.field .hint { color: var(--muted); }
+.field input,
+.field select { border: 1px solid #d5cdb6; border-radius: 4px; padding: 13px 14px; }
+.field input:focus,
+.field select:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(176, 141, 60, 0.22); }
+
+.btn { background: var(--green); border-color: var(--green); border-radius: 4px; letter-spacing: 0.02em; padding: 14px 28px; }
+.btn:hover { background: var(--green-deep); }
+
+/* Results: hairline cards, serif numerals, gold-accented highlight */
+.results { border-top: 1px solid var(--hairline); margin-top: 28px; padding-top: 22px; }
+.result-box { border: 1px solid var(--hairline); border-radius: 4px; padding: 16px 18px; background: #ffffff; box-shadow: 0 1px 3px rgba(20, 40, 30, 0.05); }
+.result-box .label { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.result-box .value { font-size: 26px; font-weight: 400; color: var(--ink); font-variant-numeric: tabular-nums; }
+.result-box.highlight { border: 1px solid var(--gold); border-top: 3px solid var(--gold); background: #fdfaf2; }
+.result-box.highlight .value { font-size: 34px; color: var(--green); }
+
+/* Tables: hairline rows, generous padding, tabular numerals */
+.working { border: 1px solid var(--hairline); border-radius: 6px; background: #ffffff; padding: 18px 20px; }
+.working th, .working td { padding: 10px 6px; border-bottom: 1px solid #efe9d8; font-variant-numeric: tabular-nums; }
+.working th { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+/* AEO blocks + disclaimer: ivory + gold rule, not flat green/grey */
+.direct-answer { background: #faf8f1; border-left: 2px solid var(--gold); border-radius: 0 6px 6px 0; padding: 16px 20px; }
+.formula { background: #faf8f1; }
+.disclaimer { border: 1px solid #dcc99e; background: #fdfaf2; }
+.disclaimer strong { color: #7a5c1e; }
+
+/* Captions + figures: quieter, rounder corners tightened */
+.figure-chart figcaption, .infographic figcaption { color: var(--muted); }
+.infographic img { border-radius: 6px; }
+
+/* Footer: thin gold rule on top, quieter text, letterspaced links */
+.site-footer { background: var(--green-deep); border-top: 2px solid var(--gold); padding: 28px 0 36px; }
+.site-footer p { color: #a9b8ac; }
+.footer-nav { border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.footer-nav a { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #c9d6cb; }
+
+/* Calculator titles were inline-styled bold sans; match the serif system
+   (visual only — the title text itself is untouched) */
+.calc-title { font-family: Georgia, "Times New Roman", serif !important; font-weight: 400 !important; font-size: 26px !important; color: var(--ink) !important; }
+
+/* Focus: gold ring, visible on every control */
+a:focus-visible, .btn:focus-visible, .hero-cta:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 30px; }
+  .hero-content { padding: 44px 22px; }
+  .hero-content h1 { font-size: 32px; }
+  .calculator { padding: 24px 18px; }
+  .result-box.highlight .value { font-size: 32px; }
+}
