@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://remortgage-calculator.vercel.app/sitemap.xml
