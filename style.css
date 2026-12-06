@@ -702,3 +702,127 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
   .hub .hero-content { flex-direction: column; align-items: stretch; gap: 28px; }
   .mini-calc { flex: 1 1 auto; }
 }
+
+/* Premium design system (Dec 2026) — ONE system for all 9 pages.
+   Type scale: H1 36 / H2 26 / H3 20 / H4 18 / body 17 / small 14 / micro 12.
+   Spacing scale: 8px base — 8 / 16 / 24 / 32 / 40 / 48 / 56 / 72.
+   Gold rule: gold ONLY on true highlights (eyebrow, key numbers, primary
+   actions, one hairline per block). No webfonts, no frameworks, no JS. */
+
+/* 1. Type scale — explicit line-heights, tightened heading spacing */
+h1 { margin: 0 0 16px; }
+h2 { line-height: 1.25; margin: 48px 0 16px; }
+h3 { line-height: 1.3; margin: 28px 0 8px; }
+h4 { line-height: 1.35; margin: 22px 0 8px; }
+p { margin: 0 0 16px; }
+.lead { line-height: 1.6; }
+.site-name { font-size: 24px; }
+/* Calculator titles: margin kept from the old inline styles (now in CSS) */
+.calc-title { margin: 0 0 4px; }
+
+/* 2. Spacing system — 8px base, same gaps everywhere */
+.form-grid { gap: 16px 20px; }
+.result-grid { gap: 16px; }
+.figure-chart, .infographic { margin: 24px 0; }
+.working { margin-top: 16px; }
+.qa { margin: 16px 0; padding-top: 16px; }
+.disclaimer { margin: 32px 0; }
+
+/* 3. Gold restraint — gold was decoration in two places; muted to neutrals.
+   Gold stays ONLY on: eyebrow, key numbers, primary actions, calculator
+   frame, highlight borders, focus rings, FAQ +/- markers. */
+.site-footer { border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.trust-item { border-left: 2px solid #d8cdb2; }
+
+/* 4. Micro-interactions — 160ms ease, colour/shadow/transform ONLY.
+   No layout properties, so nothing reflows. Buttons lift 1px + deepen. */
+.btn, .hero-cta, .header-cta, .mini-btn, .mini-result {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.btn:hover, .mini-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(20, 40, 30, 0.18); }
+.hero-cta:hover, .header-cta:hover { transform: translateY(-1px); }
+.mini-result:hover { box-shadow: 0 4px 14px rgba(20, 40, 30, 0.12); }
+/* Nav links: gold underline fades in (replaces the instant underline). */
+.site-nav a, .footer-nav a, .footer-sources a { border-bottom: 1px solid transparent; transition: color 160ms ease, border-color 160ms ease; }
+.site-nav a:hover, .footer-nav a:hover, .footer-sources a:hover { text-decoration: none; border-color: var(--gold); }
+/* FAQ summary: quiet colour shift + toggle deepens on hover. */
+.faq-item summary { transition: color 160ms ease; }
+.faq-item summary:hover { color: var(--green-deep); }
+.faq-item summary::after { transition: color 160ms ease; }
+.faq-item summary:hover::after { color: #96752f; }
+/* Cards: barely-there shadow deepen on hover. */
+.result-box, .working, .figure-chart, .infographic img, .direct-answer {
+  transition: box-shadow 160ms ease, border-color 160ms ease;
+}
+.result-box:hover, .working:hover, .figure-chart:hover, .infographic img:hover {
+  box-shadow: 0 4px 14px rgba(20, 40, 30, 0.10);
+}
+.mini-calc { transition: box-shadow 160ms ease; cursor: pointer; }
+.mini-calc:hover { box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42), 0 6px 18px rgba(0, 0, 0, 0.30); }
+
+/* 5. Focus rings — gold, same on every interactive element */
+a:focus-visible, .btn:focus-visible, .hero-cta:focus-visible, .header-cta:focus-visible,
+.mini-btn:focus-visible, .mini-result:focus-visible, .menu-toggle:focus-visible,
+.faq-item summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* 6. Tap targets ≥44px */
+.header-cta { min-height: 44px; display: inline-flex; align-items: center; }
+.menu-toggle { min-height: 44px; min-width: 44px; }
+
+/* 7. Live results bars — thin elegant bars, CSS only, no chart library.
+   Colours: gold = the NEW / highlighted figure on both grounds; the other
+   bar is deep green on light panels and muted light green on the dark hub
+   panel (the only green that stays readable on dark green). Bars are drawn
+   by each calculator's JS from the same computed numbers it renders, so
+   they update on every input change. */
+.viz-bars { margin: 20px 0 4px; }
+.viz-title { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.viz-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.viz-label { flex: 0 0 170px; font-size: 14px; line-height: 1.35; }
+.viz-track { flex: 1 1 auto; height: 12px; background: #efe9d8; border-radius: 6px; overflow: hidden; }
+.viz-bar { height: 100%; border-radius: 6px; min-width: 2px; }
+.viz-bar--a { background: var(--green); }
+.viz-bar--b { background: var(--gold); }
+.viz-bar--c { background: #c9bfa5; }
+.viz-value { flex: 0 0 auto; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hub .calculator .results .viz-title { color: rgba(255, 255, 255, 0.68); }
+.hub .calculator .results .viz-track { background: rgba(255, 255, 255, 0.18); }
+.hub .calculator .results .viz-bar--a { background: #9db8a4; }
+.hub .calculator .results .viz-bar--b { background: var(--gold); }
+.hub .calculator .results .viz-bar--c { background: rgba(255, 255, 255, 0.45); }
+.hub .calculator .results .viz-label, .hub .calculator .results .viz-value { color: #ffffff; }
+
+@media (max-width: 640px) {
+  /* Type scale on phones */
+  h2 { font-size: 23px; }
+  h3 { font-size: 19px; }
+  .hub .site-name, .site-name { font-size: 20px; }
+  /* Spacing scale on phones */
+  .hub .section { padding: 40px 0; }
+  main.wrap { padding-top: 32px; padding-bottom: 40px; }
+  /* Bars stack: label above, track + value below */
+  .viz-row { flex-wrap: wrap; gap: 6px 12px; }
+  .viz-label { flex: 1 1 100%; }
+  .viz-track { flex: 1 1 auto; }
+  /* Mobile nav links: full 44px rows */
+  .hub .site-nav a { padding: 11px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* Prominent free-download band (Dec 2026) — the checklist PDF deserves a
+   proper section, not one small line. Deep-green band, serif title, gold
+   button. Title is a styled paragraph, NOT a heading, so heading counts
+   are unchanged. One band per page; the old one-line links are gone. */
+.download-band { background: var(--green); color: #ffffff; border-radius: 6px; padding: 32px; margin: 32px 0; box-shadow: 0 2px 12px rgba(20, 40, 30, 0.12); }
+.download-title { font-family: Georgia, "Times New Roman", serif; font-size: 26px; line-height: 1.25; font-weight: 400; margin: 0 0 8px; color: #ffffff; }
+.download-text { color: rgba(255, 255, 255, 0.88); margin: 0 0 20px; max-width: 560px; }
+.download-btn { margin-top: 0; text-decoration: none; }
+
+@media (max-width: 640px) {
+  .download-band { padding: 24px 20px; }
+  .download-title { font-size: 23px; }
+}

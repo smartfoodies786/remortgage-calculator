@@ -80,6 +80,24 @@ function formatPercent(value) {
   return value.toFixed(2) + "%";
 }
 
+/* Live results bars — pure CSS bars drawn from the calculator's own computed
+   numbers, so they update on every input change. Rows: { label, value, cls,
+   text }. Widths are relative to the biggest row; a zero/negative value gets
+   a 0% bar with its label still shown. */
+function barGroup(title, rows, ariaLabel) {
+  var max = 0;
+  rows.forEach(function (row) { if (row.value > max) max = row.value; });
+  var out = '<div class="viz-bars" role="img" aria-label="' + ariaLabel + '">' +
+    '<p class="viz-title">' + title + '</p>';
+  rows.forEach(function (row) {
+    var pct = max > 0 ? Math.max(0, row.value / max * 100) : 0;
+    out += '<div class="viz-row"><span class="viz-label">' + row.label + '</span>' +
+      '<div class="viz-track"><div class="viz-bar ' + row.cls + '" style="width: ' + pct.toFixed(1) + '%"></div></div>' +
+      '<span class="viz-value">' + row.text + '</span></div>';
+  });
+  return out + '</div>';
+}
+
 if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("ltv-form");
@@ -136,6 +154,14 @@ if (typeof document !== "undefined") {
         '<div class="result-box"><div class="label">Deposit / equity</div><div class="value">' + formatPercent(r.equityPercent) + "</div></div>" +
         '<div class="result-box"><div class="label">LTV band</div><div class="value">' + (r.band === null ? "Above 95%" : r.band + "%") + "</div></div>" +
         "</div>" +
+        barGroup("Loan-to-value vs equity", [
+          { label: "Loan-to-value", value: r.ltv, cls: "viz-bar--a", text: formatPercent(r.ltv) },
+          { label: "Equity", value: r.equityPercent, cls: "viz-bar--b", text: formatPercent(r.equityPercent) }
+        ], "Loan-to-value " + formatPercent(r.ltv) + ", equity " + formatPercent(r.equityPercent)) +
+        barGroup("Mortgage vs home value", [
+          { label: "Mortgage", value: r.total, cls: "viz-bar--a", text: formatGBP(r.total) },
+          { label: "Home value", value: r.value, cls: "viz-bar--b", text: formatGBP(r.value) }
+        ], "Mortgage " + formatGBP(r.total) + " on a home worth " + formatGBP(r.value)) +
         '<p class="result-line">Total mortgage: ' + formatGBP(r.total) +
         " (balance " + formatGBP(r.balance) +
         (r.additional > 0 ? " + additional borrowing " + formatGBP(r.additional) : "") +
@@ -203,5 +229,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { calculateLTV: calculateLTV, bandFor: bandFor, nextBandDown: nextBandDown, formatGBP: formatGBP, LTV_BANDS: LTV_BANDS };
+  module.exports = { calculateLTV: calculateLTV, bandFor: bandFor, nextBandDown: nextBandDown, formatGBP: formatGBP, LTV_BANDS: LTV_BANDS, barGroup: barGroup };
 }

@@ -124,6 +124,24 @@ function formatGBP(value) {
   }).format(value);
 }
 
+/* Live results bars — pure CSS bars drawn from the calculator's own computed
+   numbers, so they update on every input change. Rows: { label, value, cls,
+   text }. Widths are relative to the biggest row; a zero/negative value gets
+   a 0% bar with its label still shown. */
+function barGroup(title, rows, ariaLabel) {
+  var max = 0;
+  rows.forEach(function (row) { if (row.value > max) max = row.value; });
+  var out = '<div class="viz-bars" role="img" aria-label="' + ariaLabel + '">' +
+    '<p class="viz-title">' + title + '</p>';
+  rows.forEach(function (row) {
+    var pct = max > 0 ? Math.max(0, row.value / max * 100) : 0;
+    out += '<div class="viz-row"><span class="viz-label">' + row.label + '</span>' +
+      '<div class="viz-track"><div class="viz-bar ' + row.cls + '" style="width: ' + pct.toFixed(1) + '%"></div></div>' +
+      '<span class="viz-value">' + row.text + '</span></div>';
+  });
+  return out + '</div>';
+}
+
 if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("btl-form");
@@ -186,6 +204,14 @@ if (typeof document !== "undefined") {
         '<div class="result-box highlight"><div class="label">The jump per month</div><div class="value">' + formatGBP(r.jumpMonthly) + "</div></div>" +
         '<div class="result-box highlight"><div class="label">The jump per year</div><div class="value">' + formatGBP(r.jumpYearly) + "</div></div>" +
         "</div>" +
+        barGroup("Monthly payment", [
+          { label: "Payment now", value: r.paymentNow, cls: "viz-bar--a", text: formatGBP(r.paymentNow) },
+          { label: "New payment", value: r.paymentNew, cls: "viz-bar--b", text: formatGBP(r.paymentNew) }
+        ], "Monthly payment: now " + formatGBP(r.paymentNow) + ", new " + formatGBP(r.paymentNew)) +
+        barGroup("Most you could borrow on this rent", [
+          { label: "At 145% cover", value: r.maxLoan145, cls: "viz-bar--a", text: formatGBP(r.maxLoan145) },
+          { label: "At 125% cover", value: r.maxLoan125, cls: "viz-bar--b", text: formatGBP(r.maxLoan125) }
+        ], "Most you could borrow: " + formatGBP(r.maxLoan145) + " at 145% cover, " + formatGBP(r.maxLoan125) + " at 125% cover") +
         '<p class="result-line"><strong>Rent cover at the new pay rate (' + input.newRate.toFixed(2) + "%):</strong> " + coverText(r.coverPayRate) + ".</p>" +
         '<p class="result-line"><strong>Rent cover at the stress rate (' + input.stressRate.toFixed(2) + "%):</strong> " + coverText(r.coverStressRate) +
         " (interest-only payment at the stress rate: " + formatGBP(r.stressPayment) + " a month).</p>" +
@@ -224,6 +250,7 @@ if (typeof module !== "undefined" && module.exports) {
     maxLoanFromRent: maxLoanFromRent,
     rentNeededForLoan: rentNeededForLoan,
     threeProducts: threeProducts,
-    calculateBTL: calculateBTL
+    calculateBTL: calculateBTL,
+    barGroup: barGroup
   };
 }

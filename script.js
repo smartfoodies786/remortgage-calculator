@@ -100,6 +100,24 @@ function formatDateLong(date) {
   return date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 }
 
+/* Live results bars — pure CSS bars drawn from the calculator's own computed
+   numbers, so they update on every input change. Rows: { label, value, cls,
+   text }. Widths are relative to the biggest row; a zero/negative value gets
+   a 0% bar with its label still shown. */
+function barGroup(title, rows, ariaLabel) {
+  var max = 0;
+  rows.forEach(function (row) { if (row.value > max) max = row.value; });
+  var out = '<div class="viz-bars" role="img" aria-label="' + ariaLabel + '">' +
+    '<p class="viz-title">' + title + '</p>';
+  rows.forEach(function (row) {
+    var pct = max > 0 ? Math.max(0, row.value / max * 100) : 0;
+    out += '<div class="viz-row"><span class="viz-label">' + row.label + '</span>' +
+      '<div class="viz-track"><div class="viz-bar ' + row.cls + '" style="width: ' + pct.toFixed(1) + '%"></div></div>' +
+      '<span class="viz-value">' + row.text + '</span></div>';
+  });
+  return out + '</div>';
+}
+
 if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("remortgage-form");
@@ -203,6 +221,14 @@ if (typeof document !== "undefined") {
         '<div class="result-box highlight"><div class="label">Monthly saving</div><div class="value">' + formatGBP(r.monthlySaving) + "</div></div>" +
         '<div class="result-box highlight"><div class="label">Net saving over the ' + input.dealYears + '-year deal</div><div class="value">' + formatGBP(r.netSaving) + "</div></div>" +
         "</div>" +
+        barGroup("Monthly payment", [
+          { label: "Current monthly payment", value: r.currentMonthly, cls: "viz-bar--a", text: formatGBP(r.currentMonthly) },
+          { label: "New monthly payment", value: r.newMonthly, cls: "viz-bar--b", text: formatGBP(r.newMonthly) }
+        ], "Monthly payment: current " + formatGBP(r.currentMonthly) + ", new " + formatGBP(r.newMonthly)) +
+        barGroup("Total cost over the deal", [
+          { label: "If you stay", value: r.costStay, cls: "viz-bar--a", text: formatGBP(r.costStay) },
+          { label: "If you switch", value: r.costSwitch, cls: "viz-bar--b", text: formatGBP(r.costSwitch) }
+        ], "Total cost over the deal: if you stay " + formatGBP(r.costStay) + ", if you switch " + formatGBP(r.costSwitch)) +
         '<p class="result-line">' + costsLine + "</p>" +
         '<p class="result-line">' + breakEvenText + "</p>" +
         feeComparison +
@@ -294,5 +320,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { monthlyPayment: monthlyPayment, balanceAfter: balanceAfter, calculateAll: calculateAll, addMonthsClamped: addMonthsClamped, formatDateLong: formatDateLong };
+  module.exports = { monthlyPayment: monthlyPayment, balanceAfter: balanceAfter, calculateAll: calculateAll, addMonthsClamped: addMonthsClamped, formatDateLong: formatDateLong, barGroup: barGroup };
 }

@@ -135,6 +135,24 @@ function formatGBP(value) {
   }).format(value);
 }
 
+/* Live results bars — pure CSS bars drawn from the calculator's own computed
+   numbers, so they update on every input change. Rows: { label, value, cls,
+   text }. Widths are relative to the biggest row; a zero/negative value gets
+   a 0% bar with its label still shown. */
+function barGroup(title, rows, ariaLabel) {
+  var max = 0;
+  rows.forEach(function (row) { if (row.value > max) max = row.value; });
+  var out = '<div class="viz-bars" role="img" aria-label="' + ariaLabel + '">' +
+    '<p class="viz-title">' + title + '</p>';
+  rows.forEach(function (row) {
+    var pct = max > 0 ? Math.max(0, row.value / max * 100) : 0;
+    out += '<div class="viz-row"><span class="viz-label">' + row.label + '</span>' +
+      '<div class="viz-track"><div class="viz-bar ' + row.cls + '" style="width: ' + pct.toFixed(1) + '%"></div></div>' +
+      '<span class="viz-value">' + row.text + '</span></div>';
+  });
+  return out + '</div>';
+}
+
 if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("borrow-form");
@@ -228,6 +246,15 @@ if (typeof document !== "undefined") {
         limitBox("LTV cap limit — 90% of value", r.ltvLimit, r.ltvExtra,
           r.bindingKey === "ltv", "90% of " + formatGBP(input.value) + ".") +
         "</div>" +
+        barGroup("Monthly payment", [
+          { label: "On your current balance", value: r.newMonthlyOnBalance, cls: "viz-bar--a", text: formatGBP(r.newMonthlyOnBalance) },
+          { label: "If you borrowed to the limit", value: r.newMonthlyOnBinding, cls: "viz-bar--b", text: formatGBP(r.newMonthlyOnBinding) }
+        ], "Monthly payment: on your current balance " + formatGBP(r.newMonthlyOnBalance) + ", if you borrowed to the limit " + formatGBP(r.newMonthlyOnBinding)) +
+        barGroup("The three limits", [
+          { label: "Income limit", value: r.incomeLimit, cls: r.bindingKey === "income" ? "viz-bar--b" : "viz-bar--a", text: formatGBP(r.incomeLimit) },
+          { label: "Affordability limit", value: r.affordabilityLimit, cls: r.bindingKey === "affordability" ? "viz-bar--b" : "viz-bar--a", text: formatGBP(r.affordabilityLimit) },
+          { label: "LTV cap limit", value: r.ltvLimit, cls: r.bindingKey === "ltv" ? "viz-bar--b" : "viz-bar--a", text: formatGBP(r.ltvLimit) }
+        ], "The three limits: income " + formatGBP(r.incomeLimit) + ", affordability " + formatGBP(r.affordabilityLimit) + ", LTV cap " + formatGBP(r.ltvLimit)) +
         '<p class="result-line">If you borrowed up to the binding limit, your new monthly payment at ' +
         input.newRate.toFixed(2) + "% over " + input.termYears + " years would be " +
         formatGBP(r.newMonthlyOnBinding) + ", against " + formatGBP(r.newMonthlyOnBalance) +
@@ -272,6 +299,7 @@ if (typeof module !== "undefined" && module.exports) {
     STRESS_RATE: STRESS_RATE,
     AFFORDABILITY_SHARE: AFFORDABILITY_SHARE,
     INCOME_MULTIPLE: INCOME_MULTIPLE,
-    LTV_CAP: LTV_CAP
+    LTV_CAP: LTV_CAP,
+    barGroup: barGroup
   };
 }

@@ -114,6 +114,24 @@ function formatGBP(value) {
   }).format(value);
 }
 
+/* Live results bars — pure CSS bars drawn from the calculator's own computed
+   numbers, so they update on every input change. Rows: { label, value, cls,
+   text }. Widths are relative to the biggest row; a zero/negative value gets
+   a 0% bar with its label still shown. */
+function barGroup(title, rows, ariaLabel) {
+  var max = 0;
+  rows.forEach(function (row) { if (row.value > max) max = row.value; });
+  var out = '<div class="viz-bars" role="img" aria-label="' + ariaLabel + '">' +
+    '<p class="viz-title">' + title + '</p>';
+  rows.forEach(function (row) {
+    var pct = max > 0 ? Math.max(0, row.value / max * 100) : 0;
+    out += '<div class="viz-row"><span class="viz-label">' + row.label + '</span>' +
+      '<div class="viz-track"><div class="viz-bar ' + row.cls + '" style="width: ' + pct.toFixed(1) + '%"></div></div>' +
+      '<span class="viz-value">' + row.text + '</span></div>';
+  });
+  return out + '</div>';
+}
+
 if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("equity-form");
@@ -185,6 +203,15 @@ if (typeof document !== "undefined") {
         '<div class="result-box"><div class="label">New monthly payment</div><div class="value">' + formatGBP(r.newMonthly) + "</div></div>" +
         '<div class="result-box"><div class="label">Monthly payment increase</div><div class="value">' + formatGBP(r.monthlyIncrease) + "</div></div>" +
         "</div>" +
+        barGroup("Monthly payment", [
+          { label: "Current monthly payment", value: r.currentMonthly, cls: "viz-bar--a", text: formatGBP(r.currentMonthly) },
+          { label: "New monthly payment", value: r.newMonthly, cls: "viz-bar--b", text: formatGBP(r.newMonthly) }
+        ], "Monthly payment: current " + formatGBP(r.currentMonthly) + ", new " + formatGBP(r.newMonthly)) +
+        barGroup("How much you could release — the three limits", [
+          { label: "Loan-to-value limit", value: r.ltvRelease, cls: r.binding === "ltv" ? "viz-bar--b" : "viz-bar--a", text: formatGBP(r.ltvRelease) },
+          { label: "Income limit", value: r.incomeRelease, cls: r.binding === "income" ? "viz-bar--b" : "viz-bar--a", text: formatGBP(r.incomeRelease) },
+          { label: "Affordability limit", value: r.affordRelease, cls: r.binding === "affordability" ? "viz-bar--b" : "viz-bar--a", text: formatGBP(r.affordRelease) }
+        ], "How much you could release: loan-to-value " + formatGBP(r.ltvRelease) + ", income " + formatGBP(r.incomeRelease) + ", affordability " + formatGBP(r.affordRelease)) +
         '<p class="result-line">Your current monthly payment on ' + formatGBP(input.balance) +
         " at " + input.rate + "% over " + input.termYears + " years is " + formatGBP(r.currentMonthly) +
         ". On the new loan of " + formatGBP(r.newLoan) + " at the same rate and term it would be " +
@@ -216,6 +243,7 @@ if (typeof module !== "undefined" && module.exports) {
     monthlyPayment: monthlyPayment,
     maxLoanForPayment: maxLoanForPayment,
     ltvCapForPurpose: ltvCapForPurpose,
-    calculateEquity: calculateEquity
+    calculateEquity: calculateEquity,
+    barGroup: barGroup
   };
 }

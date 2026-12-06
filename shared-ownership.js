@@ -115,6 +115,24 @@ function formatGBP(value) {
   }).format(value);
 }
 
+/* Live results bars — pure CSS bars drawn from the calculator's own computed
+   numbers, so they update on every input change. Rows: { label, value, cls,
+   text }. Widths are relative to the biggest row; a zero/negative value gets
+   a 0% bar with its label still shown. */
+function barGroup(title, rows, ariaLabel) {
+  var max = 0;
+  rows.forEach(function (row) { if (row.value > max) max = row.value; });
+  var out = '<div class="viz-bars" role="img" aria-label="' + ariaLabel + '">' +
+    '<p class="viz-title">' + title + '</p>';
+  rows.forEach(function (row) {
+    var pct = max > 0 ? Math.max(0, row.value / max * 100) : 0;
+    out += '<div class="viz-row"><span class="viz-label">' + row.label + '</span>' +
+      '<div class="viz-track"><div class="viz-bar ' + row.cls + '" style="width: ' + pct.toFixed(1) + '%"></div></div>' +
+      '<span class="viz-value">' + row.text + '</span></div>';
+  });
+  return out + '</div>';
+}
+
 if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("shared-ownership-form");
@@ -163,6 +181,10 @@ if (typeof document !== "undefined") {
           "<tr><td>Monthly rent on the unsold share</td><td>" + formatGBP(r.rentNow) + "</td><td>" + formatGBP(r.rentNew) + "</td></tr>" +
           "<tr><td><strong>Total monthly cost</strong></td><td><strong>" + formatGBP(r.totalNow) + "</strong></td><td><strong>" + formatGBP(r.totalNew) + "</strong></td></tr>" +
           "</table>" +
+          barGroup("Total monthly cost — now vs after staircasing", [
+            { label: "Total now (" + input.shareNow + "%)", value: r.totalNow, cls: "viz-bar--a", text: formatGBP(r.totalNow) },
+            { label: "Total after staircasing (" + input.newShare + "%)", value: r.totalNew, cls: "viz-bar--b", text: formatGBP(r.totalNew) }
+          ], "Total monthly cost: now " + formatGBP(r.totalNow) + ", after staircasing " + formatGBP(r.totalNew)) +
           "<p>Your rent falls by " + formatGBP(rentFall) + " a month, but your total monthly cost rises by " +
           formatGBP(totalRise) + " — the bigger mortgage costs more than the rent you save. That is normal when you staircase: you are buying more of your home, not cutting your monthly bill.</p>" +
           "<p>Staircasing costs more than the share price: the extra share is priced at today's value, not what you paid for your first share, and the valuation and legal work together usually cost £800–£2,500 on top of it.</p>" +
@@ -179,6 +201,11 @@ if (typeof document !== "undefined") {
         '<div class="result-box"><div class="label">Monthly rent on the unsold share</div><div class="value">' + formatGBP(r.rentNow) + "</div></div>" +
         '<div class="result-box"><div class="label">Service charge + ground rent</div><div class="value">' + formatGBP(input.serviceCharge + input.groundRent) + "</div></div>" +
         "</div>" +
+        barGroup("What your total is made of", [
+          { label: "Mortgage", value: r.mortgageNow, cls: "viz-bar--a", text: formatGBP(r.mortgageNow) },
+          { label: "Rent on the unsold share", value: r.rentNow, cls: "viz-bar--b", text: formatGBP(r.rentNow) },
+          { label: "Service charge + ground rent", value: input.serviceCharge + input.groundRent, cls: "viz-bar--c", text: formatGBP(input.serviceCharge + input.groundRent) }
+        ], "Total monthly cost of " + formatGBP(r.totalNow) + ": mortgage " + formatGBP(r.mortgageNow) + ", rent " + formatGBP(r.rentNow) + ", service charge and ground rent " + formatGBP(input.serviceCharge + input.groundRent)) +
         '<p class="result-line">Mortgage ' + formatGBP(r.mortgageNow) +
         " + rent " + formatGBP(r.rentNow) +
         " + service charge " + formatGBP(input.serviceCharge) +
@@ -227,6 +254,7 @@ if (typeof module !== "undefined" && module.exports) {
     monthlyRent: monthlyRent,
     shareValue: shareValue,
     calculateAll: calculateAll,
-    formatGBP: formatGBP
+    formatGBP: formatGBP,
+    barGroup: barGroup
   };
 }
