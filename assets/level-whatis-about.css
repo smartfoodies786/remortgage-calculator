@@ -1,0 +1,43 @@
+/* Level-up styles for what-is-a-remortgage.html + about.html (6 Dec 2026).
+   Bring these two pages to the hub's visual level. LOOK AND FEEL ONLY:
+   no heading, wording, figure, link or schema changes. Reuses the shared
+   .alt-row / .qa-box patterns from style.css; this file only adds the
+   page-scoped spacing and the two page-specific treatments below.
+   Linked AFTER style.css, only from these two pages. */
+
+body.guide-whatis .qa-boxes { margin: 36px 0 24px; }
+
+/* what-is alt-row 3: the when-to-act infographic is portrait (1280x1920).
+   Cap its column so it does not tower over the text beside it; the full
+   image stays visible, nothing is cropped. Centred on mobile too. */
+body.guide-whatis .alt-row--portrait .alt-media {
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* About: trust page. Each H2 + paragraph becomes a quiet white card on
+   the sheet — same gold top edge and soft shadow as the hub's result
+   cards. Heading size stays the site-wide 30px; only the card strips
+   the H2's section rule and top margin. No calculator, no tool. */
+body.about-page .about-card {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-top: 3px solid var(--gold);
+  border-radius: 6px;
+  padding: 26px 28px;
+  margin: 26px 0;
+  box-shadow: 0 1px 4px rgba(20, 40, 30, 0.05);
+}
+
+body.about-page .about-card h2 {
+  margin: 0 0 10px;
+  padding-top: 0;
+  border-top: none;
+}
+
+body.about-page .about-card p { margin: 0; }
+
+@media (max-width: 640px) {
+  body.about-page .about-card { padding: 20px; margin: 20px 0; }
+}

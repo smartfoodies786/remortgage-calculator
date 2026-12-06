@@ -12,7 +12,9 @@
 <meta property="og:description" content="Remortgage calculator: how much can I borrow? The income, affordability and loan-to-value limits side by side, lowest highlighted.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://remortgage-calculator.vercel.app/remortgage-calculator-how-much-can-i-borrow.html">
-<meta property="og:image" content="https://remortgage-calculator.vercel.app/assets/hero-home.jpg">
+<meta property="og:image" content="https://remortgage-calculator.vercel.app/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://remortgage-calculator.vercel.app/assets/og-image.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -108,6 +110,7 @@
 }
 </script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/level-ltv-borrow.css">
 </head>
 <body>
 
@@ -143,6 +146,7 @@
       <div class="field">
         <label for="salary">Annual salary (£)</label>
         <input type="number" id="salary" min="0" step="1000" value="50000" required>
+        <input type="range" id="salary-slider" min="10000" max="200000" step="1000" value="50000" aria-label="Annual salary slider">
         <span class="hint">Gross annual salary, before tax.</span>
       </div>
       <div class="field">
@@ -153,16 +157,19 @@
       <div class="field">
         <label for="commitments">Monthly debts and commitments (£)</label>
         <input type="number" id="commitments" min="0" step="10" value="300">
+        <input type="range" id="commitments-slider" min="0" max="3000" step="10" value="300" aria-label="Monthly debts and commitments slider">
         <span class="hint">Loans, credit cards, car finance and childcare, per month.</span>
       </div>
       <div class="field">
         <label for="property-value">Property value (£)</label>
         <input type="number" id="property-value" min="0" step="1000" value="300000" required>
+        <input type="range" id="property-value-slider" min="50000" max="1000000" step="1000" value="300000" aria-label="Property value slider">
         <span class="hint">What your home is worth now.</span>
       </div>
       <div class="field">
         <label for="balance">Current mortgage balance (£)</label>
         <input type="number" id="balance" min="0" step="1000" value="180000" required>
+        <input type="range" id="balance-slider" min="0" max="1000000" step="1000" value="180000" aria-label="Current mortgage balance slider">
         <span class="hint">From your latest mortgage statement.</span>
       </div>
       <div class="field">
@@ -213,6 +220,12 @@
 
 <p class="lead">This remortgage calculator works out how much you can borrow when you remortgage your home in the UK. It gives you three limits — income, affordability and loan-to-value — and shows you which one binds you, so the answer is the lowest of the three, not the highest. Put in your own figures and it gives you an estimate — not advice, and not a mortgage offer.</p>
 
+<div class="alt-row">
+<figure class="infographic alt-media">
+<img src="assets/borrow-three-limits.webp" alt="Three limits on borrowing: income £225,000, affordability £193,365.43, LTV cap £270,000; binding limit affordability, £13,365.43 more" loading="lazy" width="1920" height="1280">
+<figcaption>Infographic: three bars for the income limit, the affordability limit and the LTV cap, drawn from the worked example on this page (£225,000, £193,365.43 and £270,000), with the affordability bar marked as the lowest — the binding limit.</figcaption>
+</figure>
+<div class="alt-text">
 <h2>how to calculate remortgage</h2>
 
 <div class="direct-answer">
@@ -222,15 +235,12 @@
 <p>To calculate a remortgage, work out three limits and take the lowest. The income limit is the simplest: most lenders will lend around four to four and a half times a single income, or three and a half to four times a joint income. The affordability limit is the biggest loan whose monthly payment, at a rate higher than the one you will actually pay, still fits your income after your monthly commitments. The LTV cap is the biggest loan your home's value allows — usually 90% of what the home is worth. A high salary does not help if your commitments are large, and a valuable home does not help if your income is low: whichever limit is lowest decides what you can borrow.</p>
 
 <p>The income limit is where most people start, because it is the easiest to work out. On a single salary of £50,000, four and a half times income is £225,000 of total mortgage. With a second applicant, lenders usually work on three and a half to four times the joint income instead. Some specialist lenders go further, up to five and a half to six times income for high earners on £75,000 or more. A bonus usually counts at half its value, as most lenders count it that way, and a second applicant's salary counts in full. If you want to work out the saving from switching deals rather than the amount you can borrow, use the <a href="index.html">remortgage calculator</a> on the home page.</p>
+</div>
+</div>
 
 <p>The affordability limit is the one that usually binds, and it is the one most calculators leave out. Lenders stress-test your budget at a rate one to three points above the rate they offer, so a loan that looks affordable at 5.25% may fail the test at 7% or more. This page's test is illustrative: it takes the biggest loan whose monthly payment at a 7% stress rate, plus your monthly commitments, stays within 40% of your gross monthly income. It is not a lender rule — no lender publishes its exact test — but it shows you the shape of the test, and why commitments matter so much. As a rough guide, every £100 a month of committed debt cuts borrowing by about £13,000 to £16,000.</p>
 
 <p>The LTV cap is set by your home's value. Most high-street lenders lend up to 90% of your home's value on a remortgage, and only a few go to 95% — a 95% loan is mainly a first-time-buyer product. Some lenders also cap borrowing by purpose: about 85% of the value for home improvements and about 80% for paying off debts. The cap is a hard ceiling: even with a high income and no commitments, you cannot borrow more than the cap allows on your home's value.</p>
-
-<figure class="infographic">
-<img src="assets/borrow-three-limits.webp" alt="Three limits on borrowing: income £225,000, affordability £193,365.43, LTV cap £270,000; binding limit affordability, £13,365.43 more" loading="lazy" width="1920" height="1280">
-<figcaption>Infographic: three bars for the income limit, the affordability limit and the LTV cap, drawn from the worked example on this page (£225,000, £193,365.43 and £270,000), with the affordability bar marked as the lowest — the binding limit.</figcaption>
-</figure>
 
 <div class="qa">
 <p><strong>Do monthly debts really cut how much I can borrow?</strong></p>
@@ -309,6 +319,12 @@
 <p>A further advance is extra borrowing from your current lender, on top of the mortgage you already have. Your existing deal stays in place, so there is no early repayment charge, and the checks are lighter — usually an affordability check and sometimes a valuation. It is often the cheaper way to borrow more in the middle of a fixed deal, but it ties you to one lender's rate.</p>
 </div>
 
+<div class="alt-row alt-row--flip">
+<figure class="figure-chart alt-media">
+<svg viewBox="0 0 760 340" role="img" aria-label="Grouped bars of extra borrowable at 75, 85 and 90 percent LTV on a 180,000 pound balance: on a 250,000 pound home 7,500, 32,500 and 45,000 pounds; on a 350,000 pound home 82,500, 117,500 and 135,000 pounds." xmlns="http://www.w3.org/2000/svg"><line x1="70" y1="270.0" x2="740" y2="270.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="274.0" text-anchor="end" font-size="12" fill="#6b7280">£0</text><line x1="70" y1="216.2" x2="740" y2="216.2" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="220.2" text-anchor="end" font-size="12" fill="#6b7280">£33,750</text><line x1="70" y1="162.5" x2="740" y2="162.5" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="166.5" text-anchor="end" font-size="12" fill="#6b7280">£67,500</text><line x1="70" y1="108.8" x2="740" y2="108.8" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="112.8" text-anchor="end" font-size="12" fill="#6b7280">£101,250</text><line x1="70" y1="55.0" x2="740" y2="55.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="59.0" text-anchor="end" font-size="12" fill="#6b7280">£135,000</text><rect x="153.5" y="258.1" width="52" height="11.9" fill="#14532d" rx="3"/><text x="179.5" y="252.1" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£7,500</text><rect x="211.5" y="218.2" width="52" height="51.8" fill="#3a8a5c" rx="3"/><text x="237.5" y="212.2" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£32,500</text><rect x="269.5" y="198.3" width="52" height="71.7" fill="#8fbf9f" rx="3"/><text x="295.5" y="192.3" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£45,000</text><text x="237.5" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£250,000</text><rect x="488.5" y="138.6" width="52" height="131.4" fill="#14532d" rx="3"/><text x="514.5" y="132.6" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£82,500</text><rect x="546.5" y="82.9" width="52" height="187.1" fill="#3a8a5c" rx="3"/><text x="572.5" y="76.9" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£117,500</text><rect x="604.5" y="55.0" width="52" height="215.0" fill="#8fbf9f" rx="3"/><text x="630.5" y="49.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£135,000</text><text x="572.5" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£350,000</text><rect x="70" y="318" width="14" height="14" fill="#14532d" rx="2"/><text x="90" y="330" font-size="13" fill="#111827">Extra at 75% LTV</text><rect x="340" y="318" width="14" height="14" fill="#3a8a5c" rx="2"/><text x="360" y="330" font-size="13" fill="#111827">Extra at 85% LTV</text><rect x="610" y="318" width="14" height="14" fill="#8fbf9f" rx="2"/><text x="630" y="330" font-size="13" fill="#111827">Extra at 90% LTV</text><line x1="70" y1="270" x2="740" y2="270" stroke="#9ca3af" stroke-width="1"/></svg>
+<figcaption>Chart: the extra borrowable at 75%, 85% and 90% LTV, for a £180,000 balance on a £250,000 home and on a £350,000 home — drawn from the ladder table on this page.</figcaption>
+</figure>
+<div class="alt-text">
 <h2>how much can i remortgage my house for</h2>
 
 <div class="direct-answer">
@@ -318,6 +334,8 @@
 <p>How much you can remortgage your house for depends first on what your house is worth. Your loan-to-value (LTV) is what you owe divided by what your home is worth, times 100 — so a £180,000 balance on a £300,000 home is 60% LTV. The LTV cap of 90% then allows a total mortgage of £270,000, which is £90,000 more than you owe. But the LTV cap is only one of the three limits: in the worked example, the affordability limit binds first, at £193,365.43, so the extra you can actually borrow is £13,365.43, not £90,000.</p>
 
 <p>Your home's value moves the answer directly, because the LTV cap is a percentage of it. The table below is the property-value ladder: the same £180,000 balance, at two different home values, showing the extra you could borrow at 75%, 85% and 90% LTV. It is the same structure lenders use when they work out the cap, and it shows why a higher valuation — or a lower balance — lifts every row at once. If the money is for home improvements, the <a href="remortgage-to-release-equity-calculator.html">remortgage to release equity calculator</a> covers the same three limits for that purpose.</p>
+</div>
+</div>
 
 <div class="working">
 <table>
@@ -327,11 +345,6 @@
 </table>
 <p>Balance £180,000 in both rows. Extra at each LTV is that percentage of the value, minus the £180,000 still owed. On a £250,000 home the 90% cap allows only £45,000 extra; on a £350,000 home it allows £135,000 — but the income and affordability limits still apply on top.</p>
 </div>
-
-<figure class="figure-chart">
-<svg viewBox="0 0 760 340" role="img" aria-label="Grouped bars of extra borrowable at 75, 85 and 90 percent LTV on a 180,000 pound balance: on a 250,000 pound home 7,500, 32,500 and 45,000 pounds; on a 350,000 pound home 82,500, 117,500 and 135,000 pounds." xmlns="http://www.w3.org/2000/svg"><line x1="70" y1="270.0" x2="740" y2="270.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="274.0" text-anchor="end" font-size="12" fill="#6b7280">£0</text><line x1="70" y1="216.2" x2="740" y2="216.2" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="220.2" text-anchor="end" font-size="12" fill="#6b7280">£33,750</text><line x1="70" y1="162.5" x2="740" y2="162.5" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="166.5" text-anchor="end" font-size="12" fill="#6b7280">£67,500</text><line x1="70" y1="108.8" x2="740" y2="108.8" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="112.8" text-anchor="end" font-size="12" fill="#6b7280">£101,250</text><line x1="70" y1="55.0" x2="740" y2="55.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="59.0" text-anchor="end" font-size="12" fill="#6b7280">£135,000</text><rect x="153.5" y="258.1" width="52" height="11.9" fill="#14532d" rx="3"/><text x="179.5" y="252.1" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£7,500</text><rect x="211.5" y="218.2" width="52" height="51.8" fill="#3a8a5c" rx="3"/><text x="237.5" y="212.2" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£32,500</text><rect x="269.5" y="198.3" width="52" height="71.7" fill="#8fbf9f" rx="3"/><text x="295.5" y="192.3" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£45,000</text><text x="237.5" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£250,000</text><rect x="488.5" y="138.6" width="52" height="131.4" fill="#14532d" rx="3"/><text x="514.5" y="132.6" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£82,500</text><rect x="546.5" y="82.9" width="52" height="187.1" fill="#3a8a5c" rx="3"/><text x="572.5" y="76.9" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£117,500</text><rect x="604.5" y="55.0" width="52" height="215.0" fill="#8fbf9f" rx="3"/><text x="630.5" y="49.0" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#111827">£135,000</text><text x="572.5" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£350,000</text><rect x="70" y="318" width="14" height="14" fill="#14532d" rx="2"/><text x="90" y="330" font-size="13" fill="#111827">Extra at 75% LTV</text><rect x="340" y="318" width="14" height="14" fill="#3a8a5c" rx="2"/><text x="360" y="330" font-size="13" fill="#111827">Extra at 85% LTV</text><rect x="610" y="318" width="14" height="14" fill="#8fbf9f" rx="2"/><text x="630" y="330" font-size="13" fill="#111827">Extra at 90% LTV</text><line x1="70" y1="270" x2="740" y2="270" stroke="#9ca3af" stroke-width="1"/></svg>
-<figcaption>Chart: the extra borrowable at 75%, 85% and 90% LTV, for a £180,000 balance on a £250,000 home and on a £350,000 home — drawn from the ladder table on this page.</figcaption>
-</figure>
 
 <div class="qa">
 <p><strong>What if my home is worth less than I thought?</strong></p>
@@ -358,6 +371,29 @@
 <strong>Worked example — switch now vs wait</strong>
 <p>Balance £200,000, 20 years left, current rate 7%, new rate 5.5%, early repayment charge £4,000 (2% of the balance), 36 months left on the deal:</p>
 <p>Monthly payment now £1,550.60. New monthly payment £1,375.77. Monthly saving £174.82. Break-even: £4,000 ÷ £174.82 = 22.9 months. If you switch today (2 December 2026), that is a break-even date of 29 October 2028. With 36 months left — more than 22.9 — switching now wins. With only 12 months left, the same £4,000 charge would buy only 12 × £174.82 = £2,097.84 of saving, less than the charge itself, so waiting would win.</p>
+</div>
+
+<!-- Three quick answers (Dec 2026): 3 of the page's inline
+     questions as 3 small static boxes in one section — no carousel, no
+     moving cards. Question text + first sentence of each question's own
+     on-page answer, verbatim; no new wording. Questions are <p>, not
+     headings, so heading counts are unchanged. -->
+<div class="qa-boxes" aria-label="Three quick answers">
+  <article class="qa-box">
+    <span class="qa-box-num" aria-hidden="true">1</span>
+    <p class="qa-box-q">Can I borrow more than 4.5 times my income?</p>
+    <p class="qa-box-a">Some specialist lenders go to five and a half to six times income for high earners, usually on salaries of £75,000 or more.</p>
+  </article>
+  <article class="qa-box">
+    <span class="qa-box-num" aria-hidden="true">2</span>
+    <p class="qa-box-q">What is a further advance?</p>
+    <p class="qa-box-a">A further advance is extra borrowing from your current lender, on top of the mortgage you already have.</p>
+  </article>
+  <article class="qa-box">
+    <span class="qa-box-num" aria-hidden="true">3</span>
+    <p class="qa-box-q">What if my home is worth less than I thought?</p>
+    <p class="qa-box-a">A lower value means a higher loan-to-value, less extra borrowing and usually worse rates, because the LTV cap is a percentage of the value.</p>
+  </article>
 </div>
 
 <p><strong>Frequently asked questions</strong></p>

@@ -12,7 +12,9 @@
 <meta property="og:description" content="Work out your loan-to-value for a remortgage from your current balance and home value, with your LTV band, equity and a target-LTV test.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://remortgage-calculator.vercel.app/ltv-calculator-remortgage.html">
-<meta property="og:image" content="https://remortgage-calculator.vercel.app/assets/hero-home.jpg">
+<meta property="og:image" content="https://remortgage-calculator.vercel.app/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://remortgage-calculator.vercel.app/assets/og-image.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,6 +95,7 @@
 }
 </script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/level-ltv-borrow.css">
 </head>
 <body>
 
@@ -129,6 +132,7 @@
       <div class="field">
         <label for="property-value">Property value (£)</label>
         <input type="number" id="property-value" min="0" step="1000" value="240000" required>
+        <input type="range" id="property-value-slider" min="50000" max="1000000" step="1000" value="240000" aria-label="Property value slider">
         <span class="hint">Your home's current value — the lender's valuation decides.</span>
       </div>
       <div class="field">
@@ -139,6 +143,7 @@
       <div class="field">
         <label for="mortgage-balance">Mortgage balance (£)</label>
         <input type="number" id="mortgage-balance" min="0" step="1000" value="180000" required>
+        <input type="range" id="mortgage-balance-slider" min="0" max="1000000" step="1000" value="180000" aria-label="Mortgage balance slider">
         <span class="hint">The balance you owe now, from your latest mortgage statement.</span>
       </div>
       <div class="field">
@@ -173,6 +178,12 @@
 
 <p class="lead">This LTV calculator for remortgage works out your loan-to-value from the balance you owe now and what your home is worth today. It shows your LTV, your equity, the pricing band you land in, and how much room you have — or how much you need to reduce the mortgage — to reach a target LTV. It is for homeowners in the UK who are remortgaging, not buying. Put in your own figures and it gives you an estimate — not advice, and not a mortgage offer.</p>
 
+<div class="alt-row">
+<figure class="infographic alt-media">
+<img src="assets/ltv-bands.webp" alt="Loan-to-value bands: 75% LTV with £60,000 equity on a £180,000 mortgage on a £240,000 home" loading="lazy" width="1920" height="1280">
+<figcaption>Infographic: the six LTV bands on a £350,000 home, showing the largest mortgage and the equity needed at 60%, 75%, 80%, 85%, 90% and 95% — drawn from the bands table on this page.</figcaption>
+</figure>
+<div class="alt-text">
 <h2>Loan to value calculator remortgage</h2>
 
 <div class="direct-answer">
@@ -182,6 +193,8 @@
 <p>Loan to value, or LTV, is the share of your home's value that you still owe on your mortgage, shown as a percentage. The rest is your equity — your share of the home. The two always add up to 100%: on a £240,000 home with a £180,000 mortgage, the LTV is 75% and the equity is 25%, or £60,000. Lenders use LTV to judge risk alongside your income, outgoings, credit history and the property itself. A higher LTV means more risk for the lender, so it usually means fewer products to choose from and higher rates.</p>
 
 <p>Lenders price mortgages in bands, usually 60%, 75%, 80%, 85%, 90% and 95%. The band you land in decides which deals you can get, not just the rate. That makes the exact figure matter: being at 75.1% puts you in the next band up — the 80% band — even though you are only 0.1% over the line. On a £240,000 home, 75.1% is a balance of £180,240, just £240 above the 75% line, yet it is priced as an 80% LTV mortgage. If you are close to a band, a small overpayment can be worth more than it looks.</p>
+</div>
+</div>
 
 <p>The table below shows the usual LTV bands on a £350,000 home, so you can see the largest mortgage and the equity needed at each band. The same bands apply at any value — the figures scale with the price of the home.</p>
 
@@ -197,7 +210,8 @@
 </table>
 </div>
 
-<figure class="figure-chart">
+<div class="alt-row alt-row--flip">
+<figure class="figure-chart alt-media">
 <svg viewBox="0 0 760 340" role="img" aria-label="Horizontal bar pictograph of the six LTV bands on a 350,000 pound home: at 60 percent LTV the largest mortgage is 210,000 pounds with 140,000 pounds equity; at 75 percent, 262,500 pounds with 87,500 pounds equity; at 80 percent, 280,000 pounds with 70,000 pounds equity; at 85 percent, 297,500 pounds with 52,500 pounds equity; at 90 percent, 315,000 pounds with 35,000 pounds equity; at 95 percent, 332,500 pounds with 17,500 pounds equity." xmlns="http://www.w3.org/2000/svg">
 <text x="150" y="22" font-size="14" font-weight="bold" fill="#111827">Largest mortgage (green) and equity needed (grey) on a £350,000 home</text>
 <text x="138" y="70" text-anchor="end" font-size="14" font-weight="bold" fill="#111827">60% LTV</text>
@@ -230,18 +244,22 @@
 </figure>
 
 
+<div class="alt-text">
 <p>Read the table from your own value, not from the £350,000 example: at 75% LTV the largest mortgage is three quarters of your home's value, and the equity needed is the other quarter. If your LTV sits just above a band — 75.1%, say — the band above applies to the whole mortgage, so check where you sit before you apply.</p>
 
 <div class="qa">
 <p><strong>What happens if my LTV is just over a band limit?</strong></p>
 <p>You fall into the next band up, and the deals and rates of that band apply to the whole mortgage. A balance of £180,240 on a £240,000 home is 75.1% LTV, so it is priced in the 80% band. A smaller loan, or an overpayment of £240 in that example, brings you back under the 75% line. Check where you sit against the nearest band before you apply, not after.</p>
 </div>
+</div>
+</div>
 
-<figure class="infographic">
-<img src="assets/ltv-bands.webp" alt="Loan-to-value bands: 75% LTV with £60,000 equity on a £180,000 mortgage on a £240,000 home" loading="lazy" width="1920" height="1280">
-<figcaption>Infographic: the six LTV bands on a £350,000 home, showing the largest mortgage and the equity needed at 60%, 75%, 80%, 85%, 90% and 95% — drawn from the bands table on this page.</figcaption>
+<div class="alt-row">
+<figure class="infographic alt-media">
+<img src="assets/ltv-journey.webp" alt="Before-and-after LTV journey: bought at 90% LTV with a £270,000 loan on a £300,000 home, now 69.12% LTV with a £235,000 balance on a £340,000 home and £105,000 equity" loading="lazy" width="1920" height="1280">
+<figcaption>Infographic: the before-and-after LTV journey from the worked example on this page — 90% LTV at purchase (£270,000 loan on £300,000) falling to 69.12% LTV at remortgage (£235,000 balance on £340,000).</figcaption>
 </figure>
-
+<div class="alt-text">
 <h2>Remortgage loan to value calculator</h2>
 
 <div class="direct-answer">
@@ -251,6 +269,8 @@
 <p>A remortgage LTV is worked out from what you owe now and what your home is worth now — not the price you paid when you bought it. Use the balance to be redeemed from your latest statement, and an up-to-date value the lender will accept. If you borrow more on the remortgage, add the extra borrowing to the balance first: the lender judges the total new mortgage against the value, not the old balance on its own.</p>
 
 <p>The calculator above also tests a target LTV. Pick the band you want — 60%, 75% or 80%, for example — and it shows the mortgage that target allows, and either the further room below it or the reduction needed to reach it. On a £240,000 home, a 60% target allows £144,000, so a £180,000 balance needs a £36,000 reduction; an 85% target allows £204,000, leaving £24,000 of further room. If you add extra borrowing, the result shows your current LTV and your new LTV side by side, so you can see whether the extra borrowing pushes you into a higher band.</p>
+</div>
+</div>
 
 <div class="working">
 <strong>Worked example: how LTV changes over a remortgage</strong>
@@ -265,11 +285,6 @@
 <p><strong>Does LTV affect my monthly payments?</strong></p>
 <p>Not directly. Your monthly payment is set by the loan size, the rate and the term. LTV matters because the band sets the rate: a lower band usually means a lower rate, and the rate plus the loan size sets the payment. Two mortgages of the same size can have different payments if one sits in a cheaper LTV band than the other.</p>
 </div>
-
-<figure class="infographic">
-<img src="assets/ltv-journey.webp" alt="Before-and-after LTV journey: bought at 90% LTV with a £270,000 loan on a £300,000 home, now 69.12% LTV with a £235,000 balance on a £340,000 home and £105,000 equity" loading="lazy" width="1920" height="1280">
-<figcaption>Infographic: the before-and-after LTV journey from the worked example on this page — 90% LTV at purchase (£270,000 loan on £300,000) falling to 69.12% LTV at remortgage (£235,000 balance on £340,000).</figcaption>
-</figure>
 
 <h3>Remortgage house valuation calculator</h3>
 
@@ -323,6 +338,29 @@
 <p>Timing helps: check your LTV a few months before your deal ends, not in the last week. That gives you time to overpay into a lower band, or to wait if a valuation is likely to come in low. If your deal has already ended and you are on your lender's standard variable rate (SVR), the same maths applies — a lower LTV still means a wider choice of deals. A Decision in Principle, usually valid for around 90 days, is an early indication of what a lender might offer, but it is not a mortgage offer.</p>
 
 <p>Next steps: work out the saving from switching with the <a href="index.html">remortgage calculator</a>, see how much equity you can release with the <a href="remortgage-to-release-equity-calculator.html">remortgage to release equity calculator</a>, or check <a href="remortgage-calculator-how-much-can-i-borrow.html">how much you can borrow when you remortgage</a>.</p>
+
+<!-- Three quick answers (Dec 2026): 3 of the page's inline
+     questions as 3 small static boxes in one section — no carousel, no
+     moving cards. Question text + first sentence of each question's own
+     on-page answer, verbatim; no new wording. Questions are <p>, not
+     headings, so heading counts are unchanged. -->
+<div class="qa-boxes" aria-label="Three quick answers">
+  <article class="qa-box">
+    <span class="qa-box-num" aria-hidden="true">1</span>
+    <p class="qa-box-q">What happens if my LTV is just over a band limit?</p>
+    <p class="qa-box-a">You fall into the next band up, and the deals and rates of that band apply to the whole mortgage.</p>
+  </article>
+  <article class="qa-box">
+    <span class="qa-box-num" aria-hidden="true">2</span>
+    <p class="qa-box-q">How do I work out LTV if I want to borrow more?</p>
+    <p class="qa-box-a">Add the extra borrowing to the balance, then divide by the value and multiply by 100.</p>
+  </article>
+  <article class="qa-box">
+    <span class="qa-box-num" aria-hidden="true">3</span>
+    <p class="qa-box-q">Does LTV affect my monthly payments?</p>
+    <p class="qa-box-a">Not directly.</p>
+  </article>
+</div>
 
 <p><strong>Frequently asked questions</strong></p>
 

@@ -163,6 +163,40 @@ if (typeof document !== "undefined") {
       return isNaN(value) ? fallback : value;
     }
 
+    var salarySlider = document.getElementById("salary-slider");
+    var commitmentsSlider = document.getElementById("commitments-slider");
+    var valueSlider = document.getElementById("property-value-slider");
+    var balanceSlider = document.getElementById("balance-slider");
+    var salaryInput = document.getElementById("salary");
+    var commitmentsInput = document.getElementById("commitments");
+    var valueInput = document.getElementById("property-value");
+    var balanceInput = document.getElementById("balance");
+
+    /* Range sliders under the Salary / Commitments / Property value /
+       Balance inputs. The number input stays the source of truth: moving
+       a slider writes into the number input and re-runs the calculation;
+       typing in the number input moves the slider to match (clamped to
+       the slider range). */
+    function syncSlidersFromInputs(input) {
+      if (salarySlider) salarySlider.value = String(Math.min(Math.max(input.salary, Number(salarySlider.min)), Number(salarySlider.max)));
+      if (commitmentsSlider) commitmentsSlider.value = String(Math.min(Math.max(input.commitments, Number(commitmentsSlider.min)), Number(commitmentsSlider.max)));
+      if (valueSlider) valueSlider.value = String(Math.min(Math.max(input.value, Number(valueSlider.min)), Number(valueSlider.max)));
+      if (balanceSlider) balanceSlider.value = String(Math.min(Math.max(input.balance, Number(balanceSlider.min)), Number(balanceSlider.max)));
+    }
+
+    function bindSlider(slider, inputEl) {
+      if (!slider || !inputEl) return;
+      slider.addEventListener("input", function () {
+        inputEl.value = slider.value;
+        update();
+      });
+    }
+
+    bindSlider(salarySlider, salaryInput);
+    bindSlider(commitmentsSlider, commitmentsInput);
+    bindSlider(valueSlider, valueInput);
+    bindSlider(balanceSlider, balanceInput);
+
     function limitBox(label, limit, extra, isBinding, note) {
       var cls = isBinding ? "result-box highlight" : "result-box";
       var tag = isBinding ? '<div class="label"><strong>Lowest — this is your real limit</strong></div>' : "";
@@ -187,6 +221,8 @@ if (typeof document !== "undefined") {
         monthsLeft: readNumber("months-left", 0),
         ercPercent: readNumber("erc-percent", 0)
       };
+
+      syncSlidersFromInputs(input);
 
       if (input.salary <= 0 || input.value <= 0 || input.balance < 0 || input.termYears <= 0) {
         results.innerHTML = "<p>Enter your salary, property value and remaining term to see your result.</p>";

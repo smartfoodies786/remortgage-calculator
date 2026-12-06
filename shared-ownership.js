@@ -144,6 +144,36 @@ if (typeof document !== "undefined") {
       return isNaN(value) ? fallback : value;
     }
 
+    /* Range sliders under the Property value / Share now / Mortgage
+       balance inputs — the hub's pattern (script.js). The number input
+       stays the source of truth: moving a slider writes into the number
+       input and re-runs the calculation; typing in the number input moves
+       the slider to match (clamped to the slider range). */
+    var valueSlider = document.getElementById("property-value-slider");
+    var shareSlider = document.getElementById("share-now-slider");
+    var balanceSlider = document.getElementById("mortgage-balance-slider");
+    var valueInput = document.getElementById("property-value");
+    var shareInput = document.getElementById("share-now");
+    var balanceInput = document.getElementById("mortgage-balance");
+
+    function syncSlidersFromInputs(input) {
+      if (valueSlider) valueSlider.value = String(Math.min(Math.max(input.value, Number(valueSlider.min)), Number(valueSlider.max)));
+      if (shareSlider) shareSlider.value = String(Math.min(Math.max(input.shareNow, Number(shareSlider.min)), Number(shareSlider.max)));
+      if (balanceSlider) balanceSlider.value = String(Math.min(Math.max(input.balance, Number(balanceSlider.min)), Number(balanceSlider.max)));
+    }
+
+    function bindSlider(slider, inputEl) {
+      if (!slider || !inputEl) return;
+      slider.addEventListener("input", function () {
+        inputEl.value = slider.value;
+        update();
+      });
+    }
+
+    bindSlider(valueSlider, valueInput);
+    bindSlider(shareSlider, shareInput);
+    bindSlider(balanceSlider, balanceInput);
+
     function update() {
       var input = {
         value: readNumber("property-value", 0),
@@ -156,6 +186,8 @@ if (typeof document !== "undefined") {
         newShare: readNumber("share-new", 0),
         rentRate: readNumber("rent-rate", 2.75)
       };
+
+      syncSlidersFromInputs(input);
 
       if (input.value <= 0 || input.termYears <= 0 || input.balance < 0 ||
           input.shareNow < 0 || input.shareNow > 100) {
@@ -175,7 +207,7 @@ if (typeof document !== "undefined") {
           "<table>" +
           "<tr><th></th><th>At " + input.shareNow + "% now</th><th>At " + input.newShare + "% after staircasing</th></tr>" +
           "<tr><td>Share owned</td><td>" + formatGBP(r.shareValueNow) + "</td><td>" + formatGBP(shareValue(input.value, input.newShare)) + "</td></tr>" +
-          "<tr><td>Extra share bought</td><td>—</td><td>" + input.newShare - input.shareNow + "% — " + formatGBP(r.extraShareCost) + "</td></tr>" +
+          "<tr><td>Extra share bought</td><td>—</td><td>" + (input.newShare - input.shareNow) + "% — " + formatGBP(r.extraShareCost) + "</td></tr>" +
           "<tr><td>Mortgage</td><td>" + formatGBP(input.balance) + "</td><td>" + formatGBP(r.newMortgageBalance) + "</td></tr>" +
           "<tr><td>Monthly mortgage payment</td><td>" + formatGBP(r.mortgageNow) + "</td><td>" + formatGBP(r.mortgageNew) + "</td></tr>" +
           "<tr><td>Monthly rent on the unsold share</td><td>" + formatGBP(r.rentNow) + "</td><td>" + formatGBP(r.rentNew) + "</td></tr>" +
@@ -204,8 +236,9 @@ if (typeof document !== "undefined") {
         barGroup("What your total is made of", [
           { label: "Mortgage", value: r.mortgageNow, cls: "viz-bar--a", text: formatGBP(r.mortgageNow) },
           { label: "Rent on the unsold share", value: r.rentNow, cls: "viz-bar--b", text: formatGBP(r.rentNow) },
-          { label: "Service charge + ground rent", value: input.serviceCharge + input.groundRent, cls: "viz-bar--c", text: formatGBP(input.serviceCharge + input.groundRent) }
-        ], "Total monthly cost of " + formatGBP(r.totalNow) + ": mortgage " + formatGBP(r.mortgageNow) + ", rent " + formatGBP(r.rentNow) + ", service charge and ground rent " + formatGBP(input.serviceCharge + input.groundRent)) +
+          { label: "Service charge", value: input.serviceCharge, cls: "viz-bar--c", text: formatGBP(input.serviceCharge) },
+          { label: "Ground rent", value: input.groundRent, cls: "viz-bar--d", text: formatGBP(input.groundRent) }
+        ], "Total monthly cost of " + formatGBP(r.totalNow) + ": mortgage " + formatGBP(r.mortgageNow) + ", rent " + formatGBP(r.rentNow) + ", service charge " + formatGBP(input.serviceCharge) + ", ground rent " + formatGBP(input.groundRent)) +
         '<p class="result-line">Mortgage ' + formatGBP(r.mortgageNow) +
         " + rent " + formatGBP(r.rentNow) +
         " + service charge " + formatGBP(input.serviceCharge) +

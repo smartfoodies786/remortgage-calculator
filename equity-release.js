@@ -137,6 +137,37 @@ if (typeof document !== "undefined") {
     var form = document.getElementById("equity-form");
     var results = document.getElementById("results");
 
+    var valueSlider = document.getElementById("property-value-slider");
+    var balanceSlider = document.getElementById("mortgage-balance-slider");
+    var salarySlider = document.getElementById("annual-salary-slider");
+    var valueInput = document.getElementById("property-value");
+    var balanceInput = document.getElementById("mortgage-balance");
+    var salaryInput = document.getElementById("annual-salary");
+
+    /* Range sliders under the Property value / Mortgage balance / Salary
+       inputs. The number input stays the source of truth: moving a slider
+       writes into the number input and re-runs the calculation; typing in
+       the number input moves the slider to match (clamped to the slider
+       range). Same pattern as the hub (script.js). */
+    function syncSlidersFromInputs(input) {
+      if (valueSlider) valueSlider.value = String(Math.min(Math.max(input.value, Number(valueSlider.min)), Number(valueSlider.max)));
+      if (balanceSlider) balanceSlider.value = String(Math.min(Math.max(input.balance, Number(balanceSlider.min)), Number(balanceSlider.max)));
+      if (salarySlider) salarySlider.value = String(Math.min(Math.max(input.salary, Number(salarySlider.min)), Number(salarySlider.max)));
+    }
+
+    function bindSlider(slider, inputEl) {
+      if (!slider || !inputEl) return;
+      slider.addEventListener("input", function () {
+        inputEl.value = slider.value;
+        update();
+      });
+    }
+
+    bindSlider(valueSlider, valueInput);
+    bindSlider(balanceSlider, balanceInput);
+    bindSlider(salarySlider, salaryInput);
+
+
     function readNumber(id, fallback) {
       var value = parseFloat(document.getElementById(id).value);
       return isNaN(value) ? fallback : value;
@@ -160,6 +191,8 @@ if (typeof document !== "undefined") {
         termYears: readNumber("term-years", 0),
         purpose: document.getElementById("purpose").value
       };
+
+      syncSlidersFromInputs(input);
 
       if (input.value <= 0 || input.balance < 0 || input.salary <= 0 || input.termYears <= 0) {
         results.innerHTML = "<p>Enter your home's value, mortgage balance, salary and remaining term to see your result.</p>";

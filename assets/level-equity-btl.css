@@ -1,0 +1,10 @@
+/* Level-up styles for the equity + buy-to-let pages (6 Dec 2026).
+   No new rules were needed: everything these pages use already lives in
+   style.css and is reused as-is —
+     .alt-row / .alt-row--flip / .alt-text / .alt-media  (lines 542-556)
+     .qa-boxes / .qa-box / .qa-box-num / .qa-box-q / .qa-box-a (529-535)
+     input[type="range"] range-slider rules (section A, line 963)
+     .viz-bars / .viz-bar--a / .viz-bar--b / .viz-bar--c (857-872)
+   This file exists only so the two pages have a place for page-specific
+   rules without touching style.css (other agents own other pages).
+   It is intentionally empty of declarations. */

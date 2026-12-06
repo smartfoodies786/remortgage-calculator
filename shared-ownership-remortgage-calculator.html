@@ -12,7 +12,9 @@
 <meta property="og:description" content="Shared ownership remortgage calculator: work out the total monthly cost — mortgage, rent, service charge and ground rent — and what staircasing costs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://remortgage-calculator.vercel.app/shared-ownership-remortgage-calculator.html">
-<meta property="og:image" content="https://remortgage-calculator.vercel.app/assets/hero-home.jpg">
+<meta property="og:image" content="https://remortgage-calculator.vercel.app/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://remortgage-calculator.vercel.app/assets/og-image.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -103,6 +105,7 @@
 }
 </script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/level-shared-guide.css">
 </head>
 <body>
 
@@ -138,16 +141,19 @@
       <div class="field">
         <label for="property-value">Current property value (£)</label>
         <input type="number" id="property-value" min="0" step="1000" value="300000" required>
+        <input type="range" id="property-value-slider" min="10000" max="1000000" step="1000" value="300000" aria-label="Current property value slider">
         <span class="hint">The full market value of the home now, not just your share.</span>
       </div>
       <div class="field">
         <label for="share-now">Share you own now (%)</label>
         <input type="number" id="share-now" min="0" max="100" step="1" value="50" required>
+        <input type="range" id="share-now-slider" min="0" max="100" step="1" value="50" aria-label="Share you own now slider">
         <span class="hint">The share you own today — usually 10% to 75% at first purchase.</span>
       </div>
       <div class="field">
         <label for="mortgage-balance">Outstanding mortgage balance (£)</label>
         <input type="number" id="mortgage-balance" min="0" step="1000" value="142500" required>
+        <input type="range" id="mortgage-balance-slider" min="0" max="1000000" step="1000" value="142500" aria-label="Outstanding mortgage balance slider">
         <span class="hint">From your latest mortgage statement.</span>
       </div>
       <div class="field">
@@ -249,15 +255,20 @@
 
 <h3>What is staircasing?</h3>
 
-<p>Staircasing means buying extra shares in your shared ownership home after you move in, each priced at the current market value at the time. You usually buy in steps of 10% or more, though some leases allow 5% steps, and homes bought since April 2021 also allow buying 1% a year for the first 15 years. Each extra share cuts your rent, because you pay rent only on the share you do not own, and at 100% the rent stops.</p>
-
-<p>The small steps matter. Buying 1% a year is priced on the House Price Index rather than a full survey, and there is no landlord admin fee on those steps. A standard step of 10% or more needs a valuation, and the admin fee is roughly £150–£500. Each step is a separate purchase at the market value on that day, so plan the steps rather than assuming the price stays where it is. At 100% the rent stops, but the service charge usually continues — you still own a leasehold home, and the building still needs insuring and maintaining.</p>
-
-
-<figure class="figure-chart">
+<div class="alt-row">
+<figure class="figure-chart alt-media">
 <svg viewBox="0 0 760 340" role="img" aria-label="Stacked bars of total monthly cost at 25, 50 and 75 percent shares: 1,077.15 pounds, 1,321.79 pounds and 1,566.44 pounds, each split into mortgage, rent, service charge and ground rent." xmlns="http://www.w3.org/2000/svg"><line x1="70" y1="270.0" x2="740" y2="270.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="274.0" text-anchor="end" font-size="12" fill="#6b7280">£0</text><line x1="70" y1="216.2" x2="740" y2="216.2" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="220.2" text-anchor="end" font-size="12" fill="#6b7280">£392</text><line x1="70" y1="162.5" x2="740" y2="162.5" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="166.5" text-anchor="end" font-size="12" fill="#6b7280">£783</text><line x1="70" y1="108.8" x2="740" y2="108.8" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="112.8" text-anchor="end" font-size="12" fill="#6b7280">£1,175</text><line x1="70" y1="55.0" x2="740" y2="55.0" stroke="#e5e7eb" stroke-width="1"/><text x="62" y="59.0" text-anchor="end" font-size="12" fill="#6b7280">£1,566</text><rect x="126.7" y="212.8" width="110" height="57.2" fill="#14532d"/><text x="181.7" y="246.4" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Mortgage £416.52</text><rect x="126.7" y="142.1" width="110" height="70.8" fill="#3a8a5c"/><text x="181.7" y="182.4" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Rent £515.63</text><rect x="126.7" y="125.6" width="110" height="16.5" fill="#8fbf9f"/><rect x="126.7" y="122.2" width="110" height="3.4" fill="#d1d5db"/><text x="181.7" y="114.2" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£1,077.15</text><text x="181.7" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">25% share</text><rect x="350.0" y="155.7" width="110" height="114.3" fill="#14532d"/><text x="405.0" y="217.8" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Mortgage £833.04</text><rect x="350.0" y="108.5" width="110" height="47.2" fill="#3a8a5c"/><text x="405.0" y="137.1" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Rent £343.75</text><rect x="350.0" y="92.0" width="110" height="16.5" fill="#8fbf9f"/><rect x="350.0" y="88.6" width="110" height="3.4" fill="#d1d5db"/><text x="405.0" y="80.6" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£1,321.79</text><text x="405.0" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">50% share</text><rect x="573.3" y="98.5" width="110" height="171.5" fill="#14532d"/><text x="628.3" y="189.2" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Mortgage £1,249.56</text><rect x="573.3" y="74.9" width="110" height="23.6" fill="#3a8a5c"/><text x="628.3" y="91.7" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Rent £171.88</text><rect x="573.3" y="58.4" width="110" height="16.5" fill="#8fbf9f"/><rect x="573.3" y="55.0" width="110" height="3.4" fill="#d1d5db"/><text x="628.3" y="47.0" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">£1,566.44</text><text x="628.3" y="292" text-anchor="middle" font-size="13" font-weight="bold" fill="#111827">75% share</text><rect x="70" y="318" width="14" height="14" fill="#14532d" rx="2"/><text x="90" y="330" font-size="13" fill="#111827">Mortgage</text><rect x="224" y="318" width="14" height="14" fill="#3a8a5c" rx="2"/><text x="244" y="330" font-size="13" fill="#111827">Rent</text><rect x="326" y="318" width="14" height="14" fill="#8fbf9f" rx="2"/><text x="346" y="330" font-size="13" fill="#111827">Service</text><rect x="467" y="318" width="14" height="14" fill="#d1d5db" rx="2"/><text x="487" y="330" font-size="13" fill="#111827">Ground rent</text><line x1="70" y1="270" x2="740" y2="270" stroke="#9ca3af" stroke-width="1"/></svg>
 <figcaption>Chart: the share ladder on a £300,000 home at 5.00% over 25 years — total £1,077.15 at 25%, £1,321.79 at 50% and £1,566.44 at 75% — drawn from the worked example on this page. At 25%, rent is the bigger payment; at 75%, the mortgage is.</figcaption>
 </figure>
+<div class="alt-text">
+<p>Staircasing means buying extra shares in your shared ownership home after you move in, each priced at the current market value at the time. You usually buy in steps of 10% or more, though some leases allow 5% steps, and homes bought since April 2021 also allow buying 1% a year for the first 15 years. Each extra share cuts your rent, because you pay rent only on the share you do not own, and at 100% the rent stops.</p>
+
+<p>The small steps matter. Buying 1% a year is priced on the House Price Index rather than a full survey, and there is no landlord admin fee on those steps. A standard step of 10% or more needs a valuation, and the admin fee is roughly £150–£500. Each step is a separate purchase at the market value on that day, so plan the steps rather than assuming the price stays where it is. At 100% the rent stops, but the service charge usually continues — you still own a leasehold home, and the building still needs insuring and maintaining.</p>
+</div>
+</div>
+
+
+
 
 <h3>What rent do I pay on the share I do not own?</h3>
 

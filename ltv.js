@@ -108,6 +108,31 @@ if (typeof document !== "undefined") {
       return isNaN(value) ? fallback : value;
     }
 
+    var valueSlider = document.getElementById("property-value-slider");
+    var balanceSlider = document.getElementById("mortgage-balance-slider");
+    var valueInput = document.getElementById("property-value");
+    var balanceInput = document.getElementById("mortgage-balance");
+
+    /* Range sliders under the Property value / Mortgage balance inputs.
+       The number input stays the source of truth: moving a slider writes
+       into the number input and re-runs the calculation; typing in the
+       number input moves the slider to match (clamped to the slider range). */
+    function syncSlidersFromInputs(input) {
+      if (valueSlider) valueSlider.value = String(Math.min(Math.max(input.value, Number(valueSlider.min)), Number(valueSlider.max)));
+      if (balanceSlider) balanceSlider.value = String(Math.min(Math.max(input.balance, Number(balanceSlider.min)), Number(balanceSlider.max)));
+    }
+
+    function bindSlider(slider, inputEl) {
+      if (!slider || !inputEl) return;
+      slider.addEventListener("input", function () {
+        inputEl.value = slider.value;
+        update();
+      });
+    }
+
+    bindSlider(valueSlider, valueInput);
+    bindSlider(balanceSlider, balanceInput);
+
     function update() {
       var input = {
         value: readNumber("property-value", 0),
@@ -116,6 +141,8 @@ if (typeof document !== "undefined") {
         targetLTV: readNumber("target-ltv", 75),
         lowerValue: readNumber("lower-value", 0)
       };
+
+      syncSlidersFromInputs(input);
 
       if (input.value <= 0 || input.balance < 0 || input.additional < 0) {
         results.innerHTML = "<p>Enter your home's value and your mortgage balance to see your result.</p>";

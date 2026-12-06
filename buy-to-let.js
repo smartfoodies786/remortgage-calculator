@@ -147,6 +147,41 @@ if (typeof document !== "undefined") {
     var form = document.getElementById("btl-form");
     var results = document.getElementById("results");
 
+    var loanSlider = document.getElementById("loan-slider");
+    var currentRateSlider = document.getElementById("current-rate-slider");
+    var newRateSlider = document.getElementById("new-rate-slider");
+    var rentSlider = document.getElementById("monthly-rent-slider");
+    var loanInput = document.getElementById("loan");
+    var currentRateInput = document.getElementById("current-rate");
+    var newRateInput = document.getElementById("new-rate");
+    var rentInput = document.getElementById("monthly-rent");
+
+    /* Range sliders under the Loan / Current rate / New rate / Rent inputs.
+       The number input stays the source of truth: moving a slider writes
+       into the number input and re-runs the calculation; typing in the
+       number input moves the slider to match (clamped to the slider range).
+       Same pattern as the hub (script.js). */
+    function syncSlidersFromInputs(input) {
+      if (loanSlider) loanSlider.value = String(Math.min(Math.max(input.loan, Number(loanSlider.min)), Number(loanSlider.max)));
+      if (currentRateSlider) currentRateSlider.value = String(Math.min(Math.max(input.currentRate, Number(currentRateSlider.min)), Number(currentRateSlider.max)));
+      if (newRateSlider) newRateSlider.value = String(Math.min(Math.max(input.newRate, Number(newRateSlider.min)), Number(newRateSlider.max)));
+      if (rentSlider) rentSlider.value = String(Math.min(Math.max(input.monthlyRent, Number(rentSlider.min)), Number(rentSlider.max)));
+    }
+
+    function bindSlider(slider, inputEl) {
+      if (!slider || !inputEl) return;
+      slider.addEventListener("input", function () {
+        inputEl.value = slider.value;
+        update();
+      });
+    }
+
+    bindSlider(loanSlider, loanInput);
+    bindSlider(currentRateSlider, currentRateInput);
+    bindSlider(newRateSlider, newRateInput);
+    bindSlider(rentSlider, rentInput);
+
+
     function readNumber(id, fallback) {
       var value = parseFloat(document.getElementById(id).value);
       return isNaN(value) ? fallback : value;
@@ -173,6 +208,8 @@ if (typeof document !== "undefined") {
         ercType: document.getElementById("erc-type").value,
         arrangementFee: readNumber("arrangement-fee", 0)
       };
+
+      syncSlidersFromInputs(input);
 
       if (input.loan <= 0 || input.termYears <= 0) {
         results.innerHTML = "<p>Enter your outstanding loan, remaining term and monthly rent to see your result.</p>";
@@ -212,6 +249,10 @@ if (typeof document !== "undefined") {
           { label: "At 145% cover", value: r.maxLoan145, cls: "viz-bar--a", text: formatGBP(r.maxLoan145) },
           { label: "At 125% cover", value: r.maxLoan125, cls: "viz-bar--b", text: formatGBP(r.maxLoan125) }
         ], "Most you could borrow: " + formatGBP(r.maxLoan145) + " at 145% cover, " + formatGBP(r.maxLoan125) + " at 125% cover") +
+        barGroup("Rent cover", [
+          { label: "Cover at the new pay rate", value: r.coverPayRate === null ? 0 : r.coverPayRate, cls: "viz-bar--a", text: r.coverPayRate === null ? "—" : r.coverPayRate.toFixed(2) + "%" },
+          { label: "Cover at the stress rate", value: r.coverStressRate === null ? 0 : r.coverStressRate, cls: "viz-bar--b", text: r.coverStressRate === null ? "—" : r.coverStressRate.toFixed(2) + "%" }
+        ], "Rent cover: " + (r.coverPayRate === null ? "—" : r.coverPayRate.toFixed(2) + "%") + " at the pay rate, " + (r.coverStressRate === null ? "—" : r.coverStressRate.toFixed(2) + "%") + " at the stress rate") +
         '<p class="result-line"><strong>Rent cover at the new pay rate (' + input.newRate.toFixed(2) + "%):</strong> " + coverText(r.coverPayRate) + ".</p>" +
         '<p class="result-line"><strong>Rent cover at the stress rate (' + input.stressRate.toFixed(2) + "%):</strong> " + coverText(r.coverStressRate) +
         " (interest-only payment at the stress rate: " + formatGBP(r.stressPayment) + " a month).</p>" +

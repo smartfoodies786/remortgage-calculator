@@ -1,0 +1,12 @@
+/* Level-up styles for ltv-calculator-remortgage.html and
+   remortgage-calculator-how-much-can-i-borrow.html (Dec 2026).
+   Shared style.css already provides .alt-row, .qa-boxes, .viz-bars and
+   the input[type="range"] rules, so this file holds only the one thing
+   the new sliders need that style.css does not: a visible keyboard
+   focus ring on the range inputs. Linked AFTER style.css. */
+
+/* Visible focus ring for the new range sliders (keyboard users). */
+.field input[type="range"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
