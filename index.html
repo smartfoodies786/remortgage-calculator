@@ -141,13 +141,6 @@
         <a class="hero-cta hero-cta--outline" href="how-does-remortgaging-work.html">See how it works</a>
       </div>
     </div>
-  </div>
-  <!-- Savvy flies on the hero only (Dec 2026) — the site-wide floating
-       pill is gone; this button opens the same help panel (savvy.js). -->
-  <button class="savvy-fab" id="savvyFab" type="button" aria-expanded="false" aria-controls="savvyPanel" aria-label="Need help? Ask Savvy">
-    <img src="assets/savvy-mascot.webp" alt="" width="48" height="48">
-    <span class="savvy-fab-label">Need help?</span>
-  </button>
   <section class="quick-estimate" aria-label="Quick estimate">
     <div class="wrap">
       <div class="mini-calc" id="miniCalc">
@@ -166,6 +159,13 @@
       </div>
     </div>
   </section>
+  </div>
+  <!-- Savvy flies on the hero only (Dec 2026) — the site-wide floating
+       pill is gone; this button opens the same help panel (savvy.js). -->
+  <button class="savvy-fab" id="savvyFab" type="button" aria-expanded="false" aria-controls="savvyPanel" aria-label="Need help? Ask Savvy">
+    <img src="assets/savvy-mascot.webp" alt="" width="48" height="48">
+    <span class="savvy-fab-label">Need help?</span>
+  </button>
 </section>
 
 <div class="feature-strip" aria-label="Calculator features">
@@ -189,7 +189,7 @@
 
 <div class="trust-bar">
   <div class="wrap">
-    <div class="trust-item"><strong>Bank of England Bank Rate</strong>4.00% (Dec 2026)</div>
+    <div class="trust-item"><strong>Bank of England Bank Rate</strong><span class="trust-rate">4.00% (Dec 2026)</span></div>
     <div class="trust-item"><strong>No sign-up needed</strong></div>
     <div class="trust-item"><strong>Nothing you enter is sent anywhere</strong>&mdash; the calculation runs in your browser</div>
     <div class="trust-item"><strong>Fees and ERC included</strong></div>
@@ -440,6 +440,12 @@
 
 <p class="lead">This remortgage calculator works out how much you could save by switching your mortgage to a new deal on the same home. It is for homeowners in the UK whose fixed deal is coming to an end, or who are already on their lender's standard variable rate. Put in your own figures and it gives you an estimate — not advice, and not a mortgage offer.</p>
 
+<div class="alt-row">
+<figure class="infographic alt-media">
+<img src="assets/remortgage-vs-product-transfer.webp" alt="Remortgage vs product transfer: moving to a new lender against staying with your current lender" loading="lazy" width="1920" height="1280">
+<figcaption>Infographic: the two routes — staying with your current lender (product transfer: quick, usually no valuation or legal work) against moving to a new lender (full remortgage: application, valuation and legal work, access to the whole market).</figcaption>
+</figure>
+<div class="alt-text">
 <h2>Remortgaging calculator</h2>
 
 <div class="direct-answer">
@@ -447,6 +453,8 @@
 </div>
 
 <p>Remortgaging means replacing your current mortgage with a new deal on the same home — you are not moving house and you are not taking out a second mortgage. If you stay with your current lender and simply switch to a new rate, that is called a product transfer: it is usually quick, and there is normally no valuation or legal work. If you move to a different lender, that is a full remortgage: it needs a full application, a valuation and legal work, but it opens up the whole market of deals.</p>
+</div>
+</div>
 
 <p>Most people use a remortgaging calculator when their fixed or tracker deal is about to end. Doing nothing at that point usually moves you onto your lender's standard variable rate (SVR), which is often higher than the fixed deals on offer and which lenders often move after a change in the Bank of England base rate. Some people also remortgage to borrow more — for home improvements, for example — or to shorten or lengthen their term. If income alone is not enough for the extra borrowing, some lenders offer a guarantor mortgage, where a family member guarantees the loan. Free, impartial guidance on remortgaging is available from <a href="https://www.moneyhelper.org.uk/" target="_blank" rel="noopener">MoneyHelper</a>, the government-backed money guidance service.</p>
 
@@ -457,10 +465,7 @@
 <div class="faq-answer"><p>Start looking three to six months before your current deal ends. Most lenders let you secure a new deal up to six months ahead, so you can lock in a rate before your old deal ends. That gives you time to compare deals, check your early repayment charge and get a Decision in Principle without rushing. Waiting until the last month risks time on your lender's standard variable rate.</p></div>
 </details>
 
-<figure class="infographic">
-<img src="assets/remortgage-vs-product-transfer.webp" alt="Remortgage vs product transfer: moving to a new lender against staying with your current lender" loading="lazy" width="1920" height="1280">
-<figcaption>Infographic: the two routes — staying with your current lender (product transfer: quick, usually no valuation or legal work) against moving to a new lender (full remortgage: application, valuation and legal work, access to the whole market).</figcaption>
-</figure>
+
 
 <figure class="figure-chart">
 <svg viewBox="0 0 760 340" role="img" aria-label="Line chart of the Bank of England Bank Rate from January 2020 to November 2026: 0.75% in January 2020, 0.10% from March 2020, rising to a 5.25% peak in August 2023, falling to 4.00% at 30 November 2026." xmlns="http://www.w3.org/2000/svg">
@@ -483,6 +488,12 @@
 <section class="section section--white">
 <div class="wrap">
 
+<div class="alt-row alt-row--flip">
+<figure class="infographic alt-media">
+<img src="assets/hub-saving-breakdown.webp" alt="Your saving at a glance: monthly saving £285.30, break-even 4 months, net saving over the deal £8,903.89, fees £999" loading="lazy" width="1920" height="1280">
+<figcaption>Infographic: your saving at a glance from the worked example on this page — monthly saving £285.30, break-even 4 months, net saving over the deal £8,903.89, fees £999 (£200,000 mortgage, 20 years, 7.00% to 4.50%).</figcaption>
+</figure>
+<div class="alt-text">
 <h2>Calculate remortgage</h2>
 
 <div class="direct-answer">
@@ -490,6 +501,8 @@
 </div>
 
 <p>To calculate a remortgage saving, start with the figures from your latest mortgage statement: the outstanding balance, the years left on the term, and your current rate — or your lender's standard variable rate (SVR) if your deal has already ended. Then add the rate of the deal you are considering, the length of that deal, and the costs: the early repayment charge (ERC), which is often 1–5% of the balance if you leave a fixed deal early and £0 once the deal has ended; the arrangement fee, typically £0–£2,000; and the legal and valuation fees, usually around £300 each, though both are often free on remortgage deals. Your loan-to-value (LTV) — what you owe divided by what your home is worth — also matters, because lenders offer their best rates at lower LTVs. Use an up-to-date estimate of your home's value: recent sold prices of similar homes nearby, as recorded by the Land Registry, are a fair guide. Lenders also look at your outgoings, dependants and credit-card balances when they decide what to lend — this calculator works out the saving on the figures you enter, not affordability.</p>
+</div>
+</div>
 
 <p>The calculation itself uses the standard repayment-mortgage formula. Each monthly payment covers the interest charged that month plus part of the balance, so the balance falls a little every month and reaches zero by the end of the term. The monthly payment depends on three things only: the balance, the annual rate and the years left. Change any one of them and the payment changes — which is why the calculator keeps the same balance and the same remaining term on both sides of the comparison.</p>
 
@@ -500,10 +513,7 @@
 <div class="faq-answer"><p>Most lenders will lend around four to four and a half times a single income, or three and a half to four times a joint income, more for some high earners. Income is only one of three limits: your budget must pass an affordability test, and the loan is usually capped at about 90% of your home's value. The lowest of the three limits is the amount you can borrow.</p></div>
 </details>
 
-<figure class="infographic">
-<img src="assets/hub-saving-breakdown.webp" alt="Your saving at a glance: monthly saving £285.30, break-even 4 months, net saving over the deal £8,903.89, fees £999" loading="lazy" width="1920" height="1280">
-<figcaption>Infographic: your saving at a glance from the worked example on this page — monthly saving £285.30, break-even 4 months, net saving over the deal £8,903.89, fees £999 (£200,000 mortgage, 20 years, 7.00% to 4.50%).</figcaption>
-</figure>
+
 
 <h3>Remortgage calculators</h3>
 
@@ -530,14 +540,17 @@
 <div class="faq-answer"><p>Use the calculator that matches your question. This page works out the saving from switching deals, including fees and the break-even point. If you want to release equity, use an equity release calculator; for rentals, use a buy-to-let calculator; and for loan-to-value, use an LTV calculator. A saving calculator cannot tell you how much equity you can release, and an equity calculator cannot tell you whether switching is worth it.</p></div>
 </details>
 
-<figure class="figure-chart">
+<div class="alt-row">
+<figure class="figure-chart alt-media">
 <svg viewBox="0 0 760 340" role="img" aria-label="Line chart of cumulative saving against the 999 pound switching cost: saving of 285.30 pounds a month crosses the cost at month 4, reaching 3,423.60 pounds by month 12." xmlns="http://www.w3.org/2000/svg"><line x1="55" y1="295.0" x2="740" y2="295.0" stroke="#e5e7eb" stroke-width="1"/><text x="47" y="299.0" text-anchor="end" font-size="12" fill="#6b7280">£0</text><line x1="55" y1="219.1" x2="740" y2="219.1" stroke="#e5e7eb" stroke-width="1"/><text x="47" y="223.1" text-anchor="end" font-size="12" fill="#6b7280">£1,000</text><line x1="55" y1="143.1" x2="740" y2="143.1" stroke="#e5e7eb" stroke-width="1"/><text x="47" y="147.1" text-anchor="end" font-size="12" fill="#6b7280">£2,000</text><line x1="55" y1="67.2" x2="740" y2="67.2" stroke="#e5e7eb" stroke-width="1"/><text x="47" y="71.2" text-anchor="end" font-size="12" fill="#6b7280">£3,000</text><polygon points="55.0,295 55.0,295.0 112.1,273.3 169.2,251.7 226.2,230.0 283.3,208.3 340.4,186.7 397.5,165.0 454.6,143.3 511.7,121.7 568.8,100.0 625.8,78.3 682.9,56.7 740.0,35.0 740.0,295" fill="#14532d" opacity="0.10"/><line x1="55" y1="219.1" x2="740" y2="219.1" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/><text x="736" y="211.1" text-anchor="end" font-size="13" fill="#6b7280">Switching cost £999</text><polyline points="55.0,295.0 112.1,273.3 169.2,251.7 226.2,230.0 283.3,208.3 340.4,186.7 397.5,165.0 454.6,143.3 511.7,121.7 568.8,100.0 625.8,78.3 682.9,56.7 740.0,35.0" fill="none" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><text x="55.0" y="317" text-anchor="middle" font-size="12" fill="#6b7280">Month 0</text><text x="169.2" y="317" text-anchor="middle" font-size="12" fill="#6b7280">Month 2</text><text x="283.3" y="317" text-anchor="middle" font-size="12" fill="#6b7280">Month 4</text><text x="397.5" y="317" text-anchor="middle" font-size="12" fill="#6b7280">Month 6</text><text x="511.7" y="317" text-anchor="middle" font-size="12" fill="#6b7280">Month 8</text><text x="625.8" y="317" text-anchor="middle" font-size="12" fill="#6b7280">Month 10</text><text x="740.0" y="317" text-anchor="middle" font-size="12" fill="#6b7280">Month 12</text><circle cx="283.3" cy="208.3" r="5" fill="#14532d"/><text x="295.3" y="198.3" font-size="13" font-weight="bold" fill="#14532d">Break-even: month 4 (£1,141.20)</text><text x="740.0" y="25.0" text-anchor="end" font-size="13" font-weight="bold" fill="#111827">£3,423.60 by month 12</text></svg>
 <figcaption>Chart: the £285.30 monthly saving added up month by month, crossing the £999 switching cost at month 4 — drawn from the worked example on this page.</figcaption>
 </figure>
-
+<div class="alt-text">
 <h3>Remortgage calculator compare</h3>
 
 <p>To compare remortgage deals properly, compare them on true cost: the monthly payments over the deal, plus the fees, plus what you still owe at the end of the deal. Two deals with the same rate can cost different amounts once the fee is counted, and a deal with a lower monthly payment can cost more overall if it runs for longer or leaves a larger balance. One warning from the numbers: if the new deal runs over a longer term, part of the lower payment is the longer term, and that adds interest over the life of the mortgage. Keep the remaining term the same on both sides when you compare, unless you are deliberately extending the term and understand the extra interest that brings.</p>
+</div>
+</div>
 
 <p><strong>What most calculators leave out.</strong> Most remortgage calculators leave the fees out of the saving — the arrangement fee, the valuation fee, the legal fee, the broker fee and the early repayment charge. This calculator counts them: the arrangement fee, the legal and valuation fees and the early repayment charge are all in the switching costs in your result, and the net saving is worked out on true cost — payments, plus fees, plus the balance still owed. If your broker charges a fee, add it to the legal and valuation fees box so it is counted too. Use the "How is the arrangement fee paid?" choice in the calculator to see what adding the fee to the loan costs instead of paying it upfront.</p>
 
@@ -563,6 +576,33 @@
 <div class="faq-answer"><p>No. A lower monthly payment can cost more overall if the deal runs longer, has a large fee, or leaves a bigger balance owed at the end. Always compare deals on true cost: the payments over the deal, plus the fees, plus what you still owe. Two deals at the same rate can cost different amounts once fees are counted, so the cheapest payment is not always the cheapest deal.</p></div>
 </details>
 
+</div>
+</section>
+
+<!-- Three quick answers (6 Dec 2026, nabil): 3 of the page's inline
+     questions as 3 small static boxes in one section — no carousel, no
+     moving cards. Question text + first sentence of each question's own
+     on-page answer, verbatim; no new wording. Questions are <p>, not
+     headings, so heading counts are unchanged. -->
+<section class="section section--white">
+<div class="wrap">
+<div class="qa-boxes" aria-label="Three quick answers">
+  <article class="qa-box">
+    <span class="qa-box-num" aria-hidden="true">1</span>
+    <p class="qa-box-q">Is a lower monthly payment always a better deal?</p>
+    <p class="qa-box-a">No. A lower monthly payment can cost more overall if the deal runs longer, has a large fee, or leaves a bigger balance owed at the end.</p>
+  </article>
+  <article class="qa-box">
+    <span class="qa-box-num" aria-hidden="true">2</span>
+    <p class="qa-box-q">Is it worth remortgaging?</p>
+    <p class="qa-box-a">It is worth remortgaging when the monthly saving covers the switching costs before the deal ends.</p>
+  </article>
+  <article class="qa-box">
+    <span class="qa-box-num" aria-hidden="true">3</span>
+    <p class="qa-box-q">Do I need a solicitor to remortgage?</p>
+    <p class="qa-box-a">Yes, if you move to a new lender — a solicitor or licensed conveyancer handles the legal work, repays your old lender and registers the new mortgage.</p>
+  </article>
+</div>
 </div>
 </section>
 
