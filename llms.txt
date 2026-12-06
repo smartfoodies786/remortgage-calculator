@@ -1,0 +1,15 @@
+# Remortgage Calculator UK
+
+> Independent UK remortgage calculator. Work out how much you could save by remortgaging, including fees and the early repayment charge. All figures are estimates only, not financial advice.
+
+## Pages
+
+- [Remortgage calculator](https://remortgage-calculator.vercel.app/): Work out how much you could save by remortgaging: compare your current monthly payment with a new deal, including fees and the break-even point.
+- [Remortgage to release equity calculator](https://remortgage-calculator.vercel.app/remortgage-to-release-equity-calculator.html): Work out how much equity you could release by remortgaging your own home, with the loan-to-value, income and affordability limits side by side.
+- [Buy to Let Remortgage Calculator](https://remortgage-calculator.vercel.app/buy-to-let-remortgage-calculator.html): Work out the payment jump when your buy-to-let fix ends, with rent cover at the pay rate and the stress rate, and the most your rent can borrow.
+- [LTV calculator remortgage](https://remortgage-calculator.vercel.app/ltv-calculator-remortgage.html): Work out your loan-to-value for a remortgage from your current balance and home value, with your LTV band, equity and a target-LTV test.
+- [Remortgage Calculator: How Much Can I Borrow](https://remortgage-calculator.vercel.app/remortgage-calculator-how-much-can-i-borrow.html): Remortgage calculator: how much can I borrow? The income, affordability and loan-to-value limits side by side, lowest highlighted.
+- [Shared ownership remortgage calculator](https://remortgage-calculator.vercel.app/shared-ownership-remortgage-calculator.html): Shared ownership remortgage calculator: work out the total monthly cost — mortgage, rent, service charge and ground rent — and what staircasing costs.
+- [How does remortgaging work](https://remortgage-calculator.vercel.app/how-does-remortgaging-work.html): How remortgaging works in the UK: the two routes, the seven steps, how long it takes, what it costs and when to start — with a worked example of the saving.
+- [What is a remortgage](https://remortgage-calculator.vercel.app/what-is-a-remortgage.html): What is a remortgage? The definition, why people remortgage, and how it differs from a product transfer — with a worked saving example.
+- [About this site](https://remortgage-calculator.vercel.app/about.html): About Remortgage Calculator UK — an independent site with free remortgage calculators. Not a lender or a broker; figures are estimates only.
