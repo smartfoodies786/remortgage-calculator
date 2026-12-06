@@ -368,8 +368,8 @@ if (typeof document !== "undefined") {
         '<div class="result-grid">' +
         '<div class="result-box"><div class="label">Current monthly payment</div><div class="value">' + formatGBP(r.currentMonthly) + "</div></div>" +
         '<div class="result-box"><div class="label">New monthly payment</div><div class="value">' + formatGBP(r.newMonthly) + "</div></div>" +
-        '<div class="result-box highlight"><div class="label">Monthly saving</div><div class="value">' + formatGBP(r.monthlySaving) + "</div></div>" +
-        '<div class="result-box highlight"><div class="label">Net saving over the ' + input.dealYears + '-year deal</div><div class="value">' + formatGBP(r.netSaving) + "</div></div>" +
+        '<div class="result-box highlight result-tile result-tile--green"><div class="label">Monthly saving</div><div class="value">' + formatGBP(r.monthlySaving) + "</div></div>" +
+        '<div class="result-box highlight result-tile result-tile--dark"><div class="label">Net saving over the ' + input.dealYears + '-year deal</div><div class="value">' + formatGBP(r.netSaving) + "</div></div>" +
         "</div>" +
         barGroup("Monthly payment", [
           { label: "Current monthly payment", value: r.currentMonthly, cls: "viz-bar--a", text: formatGBP(r.currentMonthly) },

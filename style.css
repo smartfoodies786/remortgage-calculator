@@ -1033,3 +1033,216 @@ input[type="range"] {
    column wider than the screen. */
 .hub .calculator #amortization,
 .hub .calculator #balance-chart { grid-column: 1 / -1; min-width: 0; }
+
+/* ---- Bolder hero redesign (6 Dec 2026) — from the 3 re-sent Pinterest
+   images only (Premium Mortgage Estimate Widget / Online Mortgage
+   Calculator / Calculator Matters). The last pass looked the same as
+   before, so this one is VISIBLY different at first glance: light ivory
+   hero, giant two-tone stacked H1, widget-style calculator with a dark
+   header strip, two big result tiles, pie + area charts side by side,
+   and a Smart tip box. No wording, headings, figures or maths changed;
+   the H1 text is still exactly "Remortgage calculator". No webfonts,
+   no frameworks, no chart libraries. ---- */
+
+/* A. Light hero — the dark photo hero is gone on the hub only (the photo
+   stays in the markup and on the other pages); the giant two-tone
+   headline needs a light ground to read. */
+.hub .hero { background: var(--ivory); border: 1px solid var(--hairline); }
+.hub .hero-bg, .hub .hero-overlay { display: none; }
+.hub .hero-content { padding: 72px 36px; }
+.hub .hero-eyebrow { color: #96752f; }
+.hub .hero-sub { color: #453f33; }
+.hub .hero-cta { border-color: var(--green); }
+.hub .hero-cta--outline { border-color: var(--green); color: var(--green); }
+.hub .hero-cta--outline:hover, .hub .hero-cta--outline:focus { background: var(--green); border-color: var(--green); color: #ffffff; }
+/* Mini calculator on a light hero: lighter shadow + hairline edge so it
+   still reads as a floating card. */
+.hub .mini-calc { border: 1px solid #e3dcc9; border-top: 3px solid var(--gold); box-shadow: 0 16px 40px rgba(20, 40, 30, 0.18), 0 4px 12px rgba(20, 40, 30, 0.10); }
+.hub .mini-calc:hover { box-shadow: 0 20px 48px rgba(20, 40, 30, 0.22), 0 6px 16px rgba(20, 40, 30, 0.12); }
+
+/* A. Giant two-tone H1: "Remortgage" deep green, "calculator" gold,
+   stacked, uppercase, heavy system sans — the poster headline from
+   images 1 and 3. The HTML text is unchanged ("Remortgage calculator"). */
+.hub .hero-content h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(3.25rem, 6.5vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 0 0 20px;
+}
+.hub .hero-content h1 .h1-word { display: block; }
+.hub .hero-content h1 .h1-word--gold { color: var(--gold); }
+.hub .hero-content h1::after { width: 96px; height: 3px; margin-top: 22px; }
+
+/* B. Widget header strip: the "CALCULATOR" badge becomes a full-bleed
+   dark-green bar across the top of the panel, like image 3's dark bar. */
+.hub .calculator::before {
+  display: block;
+  justify-self: stretch;
+  background: var(--green-deep);
+  color: #ffffff;
+  padding: 14px 32px;
+  margin: -32px -32px 28px;
+  border-radius: 6px 6px 0 0;
+  letter-spacing: 0.28em;
+}
+
+/* C. Two big result tiles: monthly saving = green tile, net saving =
+   dark tile with gold value — the pair from image 2. Same figures,
+   same order, bigger type. */
+.hub .calculator .results .result-box.highlight.result-tile { padding: 22px; }
+.hub .calculator .results .result-box.highlight.result-tile .value { font-size: 40px; }
+.hub .calculator .results .result-box.highlight.result-tile--green { background: #1e7a4c; border: 1px solid #1e7a4c; border-top: 1px solid #1e7a4c; }
+.hub .calculator .results .result-box.highlight.result-tile--green .label { color: rgba(255, 255, 255, 0.85); }
+.hub .calculator .results .result-box.highlight.result-tile--green .value { color: #ffffff; }
+.hub .calculator .results .result-box.highlight.result-tile--dark { background: var(--green-deep); border: 1px solid var(--gold); border-top: 1px solid var(--gold); }
+.hub .calculator .results .result-box.highlight.result-tile--dark .label { color: rgba(255, 255, 255, 0.68); }
+.hub .calculator .results .result-box.highlight.result-tile--dark .value { color: var(--gold-light); }
+
+/* D. Charts side by side: pie + balance area chart in two cards
+   (images 2 and 3), stacking on narrow screens. */
+.hub .calculator .chart-pair { grid-column: 1 / -1; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 32px 0; }
+.chart-card { background: #ffffff; border: 1px solid var(--hairline); border-radius: 6px; padding: 20px; min-width: 0; }
+.chart-pair .figure-chart { margin: 0; }
+.chart-card #balance-chart { margin: 0; }
+.chart-card #balance-chart > strong { margin-bottom: 12px; }
+
+/* E. Smart tip box (image 3): dark box, gold bulb, verbatim wording
+   from the page's own overpayment FAQ answer. */
+.smart-tip { display: flex; gap: 16px; align-items: flex-start; background: var(--green-deep); color: #ffffff; border-radius: 6px; padding: 24px; margin: 32px 0; box-shadow: 0 2px 12px rgba(20, 40, 30, 0.12); }
+.smart-tip svg { flex: none; width: 32px; height: 32px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+.smart-tip-label { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-light); margin: 0 0 6px; }
+.smart-tip-text { color: rgba(255, 255, 255, 0.92); margin: 0; }
+
+@media (max-width: 820px) {
+  .hub .calculator .chart-pair { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .hub .hero-content { padding: 48px 20px; }
+  .hub .hero-content h1 { font-size: 44px; }
+  .hub .calculator::before { padding: 12px 18px; margin: -24px -18px 20px; }
+  .hub .calculator .results .result-box.highlight.result-tile .value { font-size: 32px; }
+  .smart-tip { padding: 20px; }
+}
+
+/* ---- Adapted infographics (6 Dec 2026) — from the 5 re-sent Pinterest
+   images (Fixed vs Adjustable / Defence Habitat / Dream Home / Mortgage
+   Tracker / Amortization Calculator), changed to fit our content and
+   our verified figures only. Premium first: generous whitespace,
+   restrained gold (highlights only), quiet backgrounds, no clutter,
+   no gradients, no glow. ---- */
+
+/* 6. Very light Dream Home background (watermark): the 3D house image
+   behind the page, washed out to about 5% so the page still reads
+   ivory and every line of text keeps full contrast. The light hero
+   keeps its own ground; this sits behind the sections only. */
+body.hub {
+  background-color: var(--ivory);
+  background-image: linear-gradient(rgba(250, 249, 246, 0.95), rgba(250, 249, 246, 0.95)), url("assets/house-island.webp");
+  background-size: cover;
+  background-position: center 30%;
+  background-attachment: fixed;
+}
+.hub .section--white {
+  background-color: #ffffff;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url("assets/house-island.webp");
+  background-size: cover;
+  background-position: center 30%;
+  background-attachment: fixed;
+}
+.hub .section--ivory {
+  background-color: var(--ivory);
+  background-image: linear-gradient(rgba(250, 249, 246, 0.95), rgba(250, 249, 246, 0.95)), url("assets/house-island.webp");
+  background-size: cover;
+  background-position: center 30%;
+  background-attachment: fixed;
+}
+@media (max-width: 640px) {
+  body.hub, .hub .section--white, .hub .section--ivory { background-attachment: scroll; }
+}
+
+/* 1. Stay vs switch (from image 1's two folders): the worked example's
+   own figures as two quiet cards — stay in white, switch in deep
+   green with a slim gold top rule. No fixed-vs-adjustable (US). */
+.stay-switch { margin: 48px 0 8px; }
+.stay-switch-title { font-family: Georgia, "Times New Roman", serif; font-size: 26px; line-height: 1.25; color: var(--green); margin: 0 0 6px; }
+.stay-switch-sub { color: var(--muted); margin: 0 0 24px; }
+.stay-switch-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.stay-switch-card { border: 1px solid var(--hairline); border-radius: 6px; background: #ffffff; padding: 28px; }
+.stay-switch-card--switch { background: var(--green); border-color: var(--green); color: #ffffff; border-top: 3px solid var(--gold); }
+.stay-switch-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #96752f; margin: 0 0 8px; }
+.stay-switch-card--switch .stay-switch-eyebrow { color: var(--gold-light); }
+.stay-switch-name { font-family: Georgia, "Times New Roman", serif; font-size: 22px; line-height: 1.3; margin: 0 0 4px; }
+.stay-switch-card--switch .stay-switch-name { color: #ffffff; }
+.stay-switch-note { font-size: 14px; color: var(--muted); margin: 0 0 20px; }
+.stay-switch-card--switch .stay-switch-note { color: rgba(255, 255, 255, 0.75); }
+.stay-switch-rows { margin: 0; }
+.stay-switch-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--hairline); font-size: 15px; }
+.stay-switch-card--switch .stay-switch-row { border-top-color: rgba(255, 255, 255, 0.16); }
+.stay-switch-row .stay-switch-value { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stay-switch-row--total { padding-top: 14px; }
+.stay-switch-row--total .stay-switch-value { font-size: 18px; }
+.stay-switch-save { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 15px; }
+.stay-switch-save strong { color: var(--gold-light); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .stay-switch-cards { grid-template-columns: 1fr; }
+  .stay-switch-card { padding: 24px 20px; }
+}
+
+/* 4. Your numbers at a glance (from image 4's phone overview card):
+   the worked example's verified figures as a quiet white card — one
+   dark-green balance block, hairline rows, one thin progress bar.
+   Not a phone mockup. */
+.glance { margin: 40px 0; background: #ffffff; border: 1px solid var(--hairline); border-radius: 6px; padding: 28px; }
+.glance-title { font-family: Georgia, "Times New Roman", serif; font-size: 26px; line-height: 1.25; color: var(--green); margin: 0 0 6px; }
+.glance-sub { color: var(--muted); margin: 0 0 20px; }
+.glance-balance { background: var(--green); color: #ffffff; border-radius: 6px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.glance-balance-label { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.75); }
+.glance-balance-value { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.glance-rows { margin: 8px 0 0; }
+.glance-row { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--hairline); font-size: 15px; }
+.glance-row:last-child { border-bottom: 0; }
+.glance-row .glance-value { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.glance-row--saving .glance-value { color: #1e7a4c; }
+.glance-row--net .glance-value { color: #96752f; }
+.glance-progress { margin: 20px 0 0; }
+.glance-progress-label { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.glance-progress-label strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.glance-track { height: 8px; background: #efe9d8; border-radius: 4px; overflow: hidden; }
+.glance-bar { height: 100%; width: 6.5%; background: var(--gold); border-radius: 4px; }
+@media (max-width: 640px) {
+  .glance { padding: 24px 20px; }
+  .glance-balance-value { font-size: 28px; }
+}
+
+/* 3. Dream Home 3D house (from image 3): the generated house-on-grass
+   image as a quiet section accent — no headline, price, checklist
+   or BUY NOW from the reference. Caption in HTML text only. */
+.house-figure { margin: 40px 0; }
+.house-figure img { width: 100%; height: auto; display: block; border-radius: 6px; box-shadow: 0 2px 12px rgba(20, 40, 30, 0.12); }
+.house-figure figcaption { color: var(--muted); margin-top: 12px; font-size: 15px; }
+
+/* 5. Amortization card (from image 5): three quiet icon features above
+   the live schedule — the schedule itself is untouched (JS-rendered). */
+.hub .calculator .amort-head { grid-column: 1 / -1; min-width: 0; background: #ffffff; border: 1px solid var(--hairline); border-bottom: none; border-radius: 6px 6px 0 0; padding: 24px 24px 4px; margin: 32px 0 0; }
+.hub .calculator .amort-head:has(+ #amortization:empty) { display: none; }
+.amort-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.amort-feature { display: flex; gap: 12px; align-items: flex-start; }
+.amort-feature svg { flex: none; width: 28px; height: 28px; stroke: var(--gold); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-top: 2px; }
+.amort-feature strong { display: block; font-size: 15px; color: var(--green); }
+.amort-feature span { display: block; font-size: 14px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+#amortization { background: #ffffff; border: 1px solid var(--hairline); border-top: none; border-radius: 0 0 6px 6px; padding: 0 24px 24px; margin: 0 0 32px; }
+@media (max-width: 640px) {
+  .amort-features { grid-template-columns: 1fr; gap: 16px; }
+  .hub .calculator .amort-head { padding: 20px 20px 4px; }
+  #amortization { padding: 0 12px 20px; }
+}
+
+/* 2. Semi-circle radial (from image 2's green arc): four segments around
+   the central claim — same four items, same wording, our green/gold.
+   Dark label only on the gold segment, for contrast. */
+.wyg-label--dark { fill: var(--green); }

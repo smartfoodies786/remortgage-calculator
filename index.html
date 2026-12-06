@@ -136,7 +136,7 @@
   <div class="hero-content">
     <div class="hero-text">
       <p class="hero-eyebrow">Independent &middot; UK &middot; 2026</p>
-      <h1>Remortgage calculator</h1>
+      <h1><span class="h1-word h1-word--green">Remortgage</span> <span class="h1-word h1-word--gold">calculator</span></h1>
       <p class="hero-sub">Work out how much you could save by remortgaging: compare your current monthly payment with a new deal, including fees and the break-even point.</p>
       <div class="hero-actions">
         <a class="hero-cta" href="#calculator">Calculate your saving</a>
@@ -271,9 +271,34 @@
 
   <div id="worked-out" aria-live="polite"></div>
 
+  <!-- Adapted infographic 5 (6 Dec 2026) — from image 5's three icon
+       features; the schedule table below is the live one, unchanged. -->
+  <div class="amort-head">
+    <div class="amort-features">
+      <div class="amort-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9h9"/></svg>
+        <div><strong>Payment breakdown</strong><span>Every payment split into interest and capital.</span></div>
+      </div>
+      <div class="amort-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+        <div><strong>Build equity over time</strong><span>More of each payment repays the balance.</span></div>
+      </div>
+      <div class="amort-feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>
+        <div><strong>Track your loan</strong><span>See the balance still owed after every payment.</span></div>
+      </div>
+    </div>
+  </div>
+
   <div id="amortization" aria-live="polite"></div>
 
-  <div id="balance-chart" aria-live="polite"></div>
+  <div class="chart-pair">
+<figure class="figure-chart chart-card">
+<svg viewBox="0 0 620 300" role="img" aria-label="Pie chart of the 30,367.17 pounds of payments over the 2-year deal on the new deal: 17,451.71 pounds interest, 57.47 percent, and 12,915.46 pounds capital repaid, 42.53 percent." xmlns="http://www.w3.org/2000/svg"><path d="M 140 150 L 140 40 A 110 110 0 1 1 90.3 248.1 Z" fill="#16382b" stroke="#faf9f6" stroke-width="2"/><path d="M 140 150 L 90.3 248.1 A 110 110 0 0 1 140 40 Z" fill="#b08d3c" stroke="#faf9f6" stroke-width="2"/><text x="140" y="156" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">£30,367.17</text><rect x="300" y="92" width="16" height="16" fill="#16382b"/><text x="324" y="105" font-size="15" fill="#111827">Interest — £17,451.71 (57.47%)</text><rect x="300" y="132" width="16" height="16" fill="#b08d3c"/><text x="324" y="145" font-size="15" fill="#111827">Capital repaid — £12,915.46 (42.53%)</text><text x="300" y="185" font-size="13" fill="#4b5563">Balance £200,000 → £187,084.54 still owed.</text></svg>
+<figcaption>Pie chart: where the £30,367.17 of payments over the 2-year deal goes on the new deal — £17,451.71 interest (57.47%) and £12,915.46 capital repaid (42.53%). Figures from the worked example on this page (£200,000 balance, 4.50% over 20 years).</figcaption>
+</figure>
+    <div class="chart-card"><div id="balance-chart" aria-live="polite"></div></div>
+  </div>
 
   <div class="working">
     <strong>Why the lender's offer may differ from this calculator</strong>
@@ -289,6 +314,48 @@
     <p class="formula">Monthly payment = balance × r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1), where r = annual rate ÷ 12 and n = years × 12. For the current rate: r = 0.07 ÷ 12, n = 240. For the new rate: r = 0.045 ÷ 12, n = 240.</p>
   </div>
 </section>
+
+<!-- Adapted infographic 1 (6 Dec 2026) — from image 1's two folders,
+     changed to stay vs switch with the worked example's own figures. -->
+<div class="stay-switch">
+  <p class="stay-switch-title">Stay or switch — the same figures, side by side</p>
+  <p class="stay-switch-sub">The worked example on this page: a £200,000 balance, 20 years left, £999 of fees, over a 2-year deal.</p>
+  <div class="stay-switch-cards">
+    <div class="stay-switch-card stay-switch-card--stay">
+      <p class="stay-switch-eyebrow">If you stay</p>
+      <p class="stay-switch-name">Stay on your current deal</p>
+      <p class="stay-switch-note">Same balance, same term — at 7.00%.</p>
+      <div class="stay-switch-rows">
+        <div class="stay-switch-row"><span>Monthly payment</span><span class="stay-switch-value">£1,550.60</span></div>
+        <div class="stay-switch-row"><span>Payments over the 2-year deal</span><span class="stay-switch-value">£37,214.35</span></div>
+        <div class="stay-switch-row"><span>Still owed at the end of the deal</span><span class="stay-switch-value">£190,140.25</span></div>
+        <div class="stay-switch-row"><span>Switching costs</span><span class="stay-switch-value">£0.00</span></div>
+        <div class="stay-switch-row stay-switch-row--total"><span>Total cost</span><span class="stay-switch-value">£227,354.60</span></div>
+      </div>
+    </div>
+    <div class="stay-switch-card stay-switch-card--switch">
+      <p class="stay-switch-eyebrow">If you switch</p>
+      <p class="stay-switch-name">Switch to the new deal</p>
+      <p class="stay-switch-note">Same balance, same term — at 4.50%.</p>
+      <div class="stay-switch-rows">
+        <div class="stay-switch-row"><span>Monthly payment</span><span class="stay-switch-value">£1,265.30</span></div>
+        <div class="stay-switch-row"><span>Payments over the 2-year deal</span><span class="stay-switch-value">£30,367.17</span></div>
+        <div class="stay-switch-row"><span>Still owed at the end of the deal</span><span class="stay-switch-value">£187,084.54</span></div>
+        <div class="stay-switch-row"><span>Switching costs</span><span class="stay-switch-value">£999.00</span></div>
+        <div class="stay-switch-row stay-switch-row--total"><span>Total cost</span><span class="stay-switch-value">£218,450.71</span></div>
+      </div>
+      <p class="stay-switch-save">Net saving over the deal: <strong>£8,903.89</strong></p>
+    </div>
+  </div>
+</div>
+
+<div class="smart-tip">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.2 1.1 2.2h5c0-1 .4-1.6 1.1-2.2A6 6 0 0 0 12 2.5z"/></svg>
+  <div class="smart-tip-body">
+    <p class="smart-tip-label">Smart tip</p>
+    <p class="smart-tip-text">Most lenders let you overpay up to 10% of the balance each year without an early repayment charge — on a £200,000 balance that is £20,000 a year.</p>
+  </div>
+</div>
 
 <div class="disclaimer">
   <strong>Please read this before you act on any figure on this page.</strong>
@@ -306,26 +373,63 @@
   </ul>
 </div>
 
+<!-- Adapted infographic 4 (6 Dec 2026) — from image 4's phone overview
+     card, rebuilt as a plain web card with the worked example's figures. -->
+<div class="glance">
+  <p class="glance-title">Your numbers at a glance</p>
+  <p class="glance-sub">The worked example on this page — £200,000 over 20 years, 7.00% now, 4.50% on the new deal, £999 of fees.</p>
+  <div class="glance-balance">
+    <span class="glance-balance-label">Outstanding balance</span>
+    <span class="glance-balance-value">£200,000</span>
+  </div>
+  <div class="glance-rows">
+    <div class="glance-row"><span>Current monthly payment</span><span class="glance-value">£1,550.60</span></div>
+    <div class="glance-row"><span>New monthly payment</span><span class="glance-value">£1,265.30</span></div>
+    <div class="glance-row glance-row--saving"><span>Monthly saving</span><span class="glance-value">£285.30</span></div>
+    <div class="glance-row"><span>Break-even</span><span class="glance-value">4 months</span></div>
+    <div class="glance-row glance-row--net"><span>Net saving over the deal</span><span class="glance-value">£8,903.89</span></div>
+  </div>
+  <div class="glance-progress">
+    <p class="glance-progress-label"><strong>£12,915.46</strong> of the balance repaid over the deal — 6.46% of the £200,000.</p>
+    <div class="glance-track"><div class="glance-bar"></div></div>
+  </div>
+</div>
+
+<!-- Adapted infographic 3 (6 Dec 2026) — from image 3's 3D house on
+     grass; the image is ours, generated, with no text in it. -->
+<figure class="house-figure">
+  <img src="assets/house-island.webp" alt="A small brick house with warm lit windows on a grass island at dusk" loading="lazy" width="1200" height="800">
+  <figcaption>A £200,000 mortgage over 20 years: £1,550.60 a month now, £1,265.30 on the new deal — a £285.30 monthly saving.</figcaption>
+</figure>
+
 </div>
 </section>
 
 <figure class="what-you-get">
-  <svg class="what-you-get-diagram" viewBox="0 0 520 500" role="img" aria-label="What the calculator gives you">
-    <path d="M 260 250 L 260 10 A 240 240 0 0 1 467.8 250 Z" fill="#16382b" />
-    <path d="M 260 250 L 467.8 250 A 240 240 0 0 1 260 490 Z" fill="#1f4d38" />
-    <path d="M 260 250 L 260 490 A 240 240 0 0 1 52.2 250 Z" fill="#2c6548" />
-    <path d="M 260 250 L 52.2 250 A 240 240 0 0 1 260 10 Z" fill="#b08d3c" />
-    <circle cx="260" cy="250" r="118" fill="#faf9f6" />
-    <text x="260" y="240" text-anchor="middle" class="wyg-center-title">Work out</text>
-    <text x="260" y="268" text-anchor="middle" class="wyg-center-title">your saving</text>
-    <text x="364" y="98" text-anchor="middle" class="wyg-label">Monthly</text>
-    <text x="364" y="122" text-anchor="middle" class="wyg-label">saving</text>
-    <text x="396" y="330" text-anchor="middle" class="wyg-label">Break-even</text>
-    <text x="396" y="354" text-anchor="middle" class="wyg-label">date</text>
-    <text x="150" y="364" text-anchor="middle" class="wyg-label">Net saving</text>
-    <text x="150" y="388" text-anchor="middle" class="wyg-label">over the deal</text>
-    <text x="130" y="132" text-anchor="middle" class="wyg-label">Fees + ERC</text>
-    <text x="130" y="156" text-anchor="middle" class="wyg-label">included</text>
+  <svg class="what-you-get-diagram" viewBox="0 0 520 380" role="img" aria-label="What the calculator gives you">
+    <path d="M 30 250 A 230 230 0 0 1 97.4 87.4 L 175.2 165.2 A 120 120 0 0 0 140 250 Z" fill="#16382b" />
+    <path d="M 97.4 87.4 A 230 230 0 0 1 260 20 L 260 130 A 120 120 0 0 0 175.2 165.2 Z" fill="#1f4d38" />
+    <path d="M 260 20 A 230 230 0 0 1 422.6 87.4 L 344.8 165.2 A 120 120 0 0 0 260 130 Z" fill="#2c6548" />
+    <path d="M 422.6 87.4 A 230 230 0 0 1 490 250 L 380 250 A 120 120 0 0 0 344.8 165.2 Z" fill="#b08d3c" />
+    <text x="89.1" y="186" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">£</text>
+    <text x="104.8" y="206" text-anchor="middle" class="wyg-label">Monthly</text>
+    <text x="104.8" y="226" text-anchor="middle" class="wyg-label">saving</text>
+    <rect x="172" y="46" width="19" height="17" rx="2" fill="none" stroke="#ffffff" stroke-width="1.8" />
+    <line x1="172" y1="52" x2="191" y2="52" stroke="#ffffff" stroke-width="1.8" />
+    <line x1="177.5" y1="40" x2="177.5" y2="46" stroke="#ffffff" stroke-width="1.8" />
+    <line x1="185.5" y1="40" x2="185.5" y2="46" stroke="#ffffff" stroke-width="1.8" />
+    <text x="195.7" y="98" text-anchor="middle" class="wyg-label">Break-even</text>
+    <text x="195.7" y="118" text-anchor="middle" class="wyg-label">date</text>
+    <rect x="318" y="52" width="6" height="12" fill="#ffffff" />
+    <rect x="327" y="46" width="6" height="18" fill="#ffffff" />
+    <rect x="336" y="40" width="6" height="24" fill="#ffffff" />
+    <text x="324.3" y="98" text-anchor="middle" class="wyg-label">Net saving</text>
+    <text x="324.3" y="118" text-anchor="middle" class="wyg-label">over the deal</text>
+    <path d="M 423 170 l 6 6 l 12 -13" fill="none" stroke="#16382b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="415.2" y="206" text-anchor="middle" class="wyg-label wyg-label--dark">Fees + ERC</text>
+    <text x="415.2" y="226" text-anchor="middle" class="wyg-label wyg-label--dark">included</text>
+    <text x="260" y="308" text-anchor="middle" class="wyg-center-title">Work out</text>
+    <text x="260" y="336" text-anchor="middle" class="wyg-center-title">your saving</text>
   </svg>
   <figcaption>Monthly saving, break-even date, net saving over the deal, fees and ERC included, and the free checklist.</figcaption>
 </figure>
@@ -416,10 +520,7 @@
 </table>
 </div>
 
-<figure class="figure-chart">
-<svg viewBox="0 0 620 300" role="img" aria-label="Pie chart of the 30,367.17 pounds of payments over the 2-year deal on the new deal: 17,451.71 pounds interest, 57.47 percent, and 12,915.46 pounds capital repaid, 42.53 percent." xmlns="http://www.w3.org/2000/svg"><path d="M 140 150 L 140 40 A 110 110 0 1 1 90.3 248.1 Z" fill="#16382b" stroke="#faf9f6" stroke-width="2"/><path d="M 140 150 L 90.3 248.1 A 110 110 0 0 1 140 40 Z" fill="#b08d3c" stroke="#faf9f6" stroke-width="2"/><text x="140" y="156" text-anchor="middle" font-size="17" font-weight="bold" fill="#ffffff">£30,367.17</text><rect x="300" y="92" width="16" height="16" fill="#16382b"/><text x="324" y="105" font-size="15" fill="#111827">Interest — £17,451.71 (57.47%)</text><rect x="300" y="132" width="16" height="16" fill="#b08d3c"/><text x="324" y="145" font-size="15" fill="#111827">Capital repaid — £12,915.46 (42.53%)</text><text x="300" y="185" font-size="13" fill="#4b5563">Balance £200,000 → £187,084.54 still owed.</text></svg>
-<figcaption>Pie chart: where the £30,367.17 of payments over the 2-year deal goes on the new deal — £17,451.71 interest (57.47%) and £12,915.46 capital repaid (42.53%). Figures from the worked example on this page (£200,000 balance, 4.50% over 20 years).</figcaption>
-</figure>
+
 
 <p>The net saving is £8,903.89 — the total cost of staying minus the total cost of switching. The monthly saving is £285.30, so the £999 of fees is covered after 4 months. Notice that the balance still owed is also lower after switching (£187,084.54 against £190,140.25): at the lower rate, more of each payment goes towards the balance, and that extra capital repaid is part of the saving.</p>
 
