@@ -21,7 +21,7 @@ a { color: #14532d; }
 .site-header .wrap,
 main.wrap,
 .site-footer .wrap {
-  max-width: 860px;
+  max-width: 1160px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -230,7 +230,7 @@ p { margin: 0 0 14px; }
   background: #1e3a2f;
   color: #cbd5d1;
   font-size: 14px;
-  padding: 20px 0 28px;
+  padding: 12px 0;
 }
 
 .site-footer p { margin: 4px 0; }
@@ -334,9 +334,9 @@ h1, h2, h3, h4, .site-name, .result-box .value, .hero-content h1 {
   font-family: Georgia, "Times New Roman", serif;
 }
 h1 { font-size: 36px; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
-h2 { font-size: 26px; font-weight: 400; border-top: 1px solid var(--hairline); margin: 48px 0 12px; padding-top: 28px; }
-h3 { font-size: 20px; font-weight: 400; }
-h4 { font-size: 18px; font-weight: 400; }
+h2 { font-size: 30px; font-weight: 700; color: var(--green-deep); border-top: 1px solid var(--hairline); margin: 48px 0 12px; padding-top: 28px; }
+h3 { font-size: 23px; font-weight: 700; }
+h4 { font-size: 19px; font-weight: 700; }
 
 /* Page frame: white sheet on ivory, hairline edge, one soft shadow */
 main.wrap { border: 1px solid var(--hairline); border-top: none; box-shadow: 0 1px 4px rgba(20, 40, 30, 0.05); padding-top: 40px; padding-bottom: 56px; }
@@ -402,7 +402,7 @@ main.wrap { border: 1px solid var(--hairline); border-top: none; box-shadow: 0 1
 .infographic img { border-radius: 6px; }
 
 /* Footer: thin gold rule on top, quieter text, letterspaced links */
-.site-footer { background: var(--green-deep); border-top: 2px solid var(--gold); padding: 28px 0 36px; }
+.site-footer { background: var(--green-deep); border-top: 2px solid var(--gold); padding: 12px 0; }
 .site-footer p { color: #a9b8ac; }
 .footer-nav { border-top: 1px solid rgba(255, 255, 255, 0.14); }
 .footer-nav a { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #c9d6cb; }
@@ -626,9 +626,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 /* Calculator: inputs left, dark-green results panel right (hub only).
    The first hub section and the article sections share the same
    1160px column, so the lower sections read the same size as the
-   calculator above them (6 Dec 2026, nabil). The 1160px width (not
-   1080px) leaves room for the pictogram beside the calculator without
-   squeezing the tool. */
+   calculator above them (6 Dec 2026, nabil). The calculator now uses
+   the full 1160px column — the pictogram aside was removed 6 Dec 2026
+   because it squeezed the tool and broke its symmetry. */
 .hub main > section:first-child .wrap { max-width: 1160px; }
 .hub .calculator { display: grid; grid-template-columns: 1.05fr 0.95fr; column-gap: 36px; }
 .hub .calculator::before,
@@ -659,28 +659,17 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .hub .calculator .results .working th { color: rgba(255, 255, 255, 0.65); }
 .hub .calculator .results .working strong { color: #ffffff; }
 
-/* Pictogram beside the calculator (6 Dec 2026, nabil): one small
-   inline-SVG visual built only from the worked example's own figures —
-   current vs new monthly payment and the saving. No new numbers.
-   The calculator narrows to make room; the pictogram card itself is
-   sticky (top: 100px, below the sticky header) so it travels beside
-   the tool while scrolling, and stacks below it under 1020px. */
-.calc-layout { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 24px; margin: 32px 0 12px; }
-.hub .calc-layout .calculator { margin: 0; min-width: 0; }
-.calc-side { min-width: 0; }
-.calc-pictogram { position: sticky; top: 100px; margin: 0; background: #faf9f6; border: 1px solid #aec2d4; border-radius: 8px; padding: 20px 18px 16px; }
-.calc-pictogram svg { width: 100%; height: auto; display: block; }
-.calc-pictogram svg .pict-value { font-family: Georgia, "Times New Roman", serif; }
-.calc-pictogram figcaption { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 12px; }
-@media (max-width: 1020px) {
-  .calc-layout { grid-template-columns: 1fr; }
-  .calc-pictogram { position: static; }
-}
+/* Pictogram beside the calculator REMOVED (6 Dec 2026, nabil): the
+   240px aside squeezed the tool, clipped the results column and left
+   the right column empty below it, breaking the calculator's symmetry.
+   Its three figures already appear in the results panel and the
+   stay/switch cards, so nothing is lost. The calculator now uses the
+   full 1160px section width. */
 
 /* FAQ accordion (hub inline Q&As) — <details> open by default, so every
    answer stays visible; visitors can collapse. Gold +/− toggle. */
 .hub .faq-item { border-bottom: 1px solid #d9d5cb; margin: 18px 0; }
-.hub .faq-item summary { cursor: pointer; list-style: none; padding: 18px 42px 18px 0; position: relative; font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem; line-height: 1.3; color: var(--green); }
+.hub .faq-item summary { cursor: pointer; list-style: none; padding: 18px 42px 18px 0; position: relative; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; font-weight: 700; line-height: 1.3; color: var(--green); }
 .hub .faq-item summary::-webkit-details-marker { display: none; }
 .hub .faq-item summary::after { content: "+"; position: absolute; right: 5px; top: 14px; font: 1.5rem Arial, sans-serif; color: var(--gold); }
 .hub .faq-item[open] summary::after { content: "\2212"; }
@@ -688,19 +677,21 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .hub .faq-answer p { margin-bottom: 8px; }
 .hub .faq-answer p:last-child { margin-bottom: 0; }
 
-/* Footer: 3-column grid with vertical link lists (hub only). Shorter
-   and finished (6 Dec 2026, nabil): logo + bold brand name, bold
-   column labels, tighter padding and gaps. */
-.hub .site-footer { padding: 20px 0 24px; }
-.hub .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 36px; padding-bottom: 0; }
-.hub .footer-brand p { color: #a9b8ac; font-size: 14px; }
-.hub .footer-brand strong { color: #ffffff; }
-.hub .footer-logo { vertical-align: -9px; margin-right: 8px; }
-.hub .footer-label { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ffffff; margin: 0 0 2px; }
-.hub .footer-nav, .hub .footer-sources { display: grid; gap: 8px; align-content: start; border-top: none; margin-top: 0; padding-top: 0; }
-.hub .footer-nav a, .hub .footer-sources a { font-size: 13px; margin-right: 0; white-space: normal; letter-spacing: 0.02em; text-transform: none; color: rgba(255, 255, 255, 0.68); }
-.hub .footer-nav a:hover, .hub .footer-sources a:hover { color: #ffffff; }
-.hub .site-footer .reviewed { border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 14px; }
+/* Footer: compact 3-column grid on ALL pages (6 Dec 2026, nabil: smaller,
+   no dead space on the sides). The wrap matches the 1160px content width,
+   so the three columns spread across the page like the sections above.
+   Nav links flow in two columns to keep the footer short; logo + bold
+   brand name, bold column labels, tight padding and gaps. */
+.footer-grid { display: grid; grid-template-columns: 1.3fr 1.5fr 1fr; gap: 28px; padding-bottom: 0; }
+.footer-brand p { color: #a9b8ac; font-size: 13px; line-height: 1.5; margin: 2px 0; }
+.footer-brand strong { color: #ffffff; }
+.footer-logo { width: 26px; height: 26px; vertical-align: -7px; margin-right: 8px; }
+.footer-label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #ffffff; margin: 0 0 2px; grid-column: 1 / -1; }
+.footer-nav, .footer-sources { display: grid; gap: 4px; align-content: start; border-top: none; margin-top: 0; padding-top: 0; }
+.footer-nav { grid-template-columns: 1fr 1fr; column-gap: 16px; }
+.footer-nav a, .footer-sources a { font-size: 12.5px; line-height: 1.45; margin-right: 0; white-space: normal; letter-spacing: 0.02em; text-transform: none; color: rgba(255, 255, 255, 0.68); }
+.footer-nav a:hover, .footer-sources a:hover { color: #ffffff; }
+.site-footer .reviewed { border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 8px; margin: 10px 0 0; color: #8fa392; }
 
 /* Section air: 52px was tight for a landing page; 72px breathes. */
 .hub .section { padding: 72px 0; }
@@ -714,7 +705,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
   .hub .calculator { grid-template-columns: 1fr; }
   .hub .calculator form, .hub .calculator .results { grid-column: 1; }
   .hub .calculator .results { margin-top: 0; }
-  .hub .footer-grid { grid-template-columns: 1fr; gap: 35px; }
+  .footer-grid { grid-template-columns: 1fr; gap: 18px; }
+  .footer-nav { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -799,8 +791,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 /* 1. Type scale — explicit line-heights, tightened heading spacing */
 h1 { margin: 0 0 16px; }
 h2 { line-height: 1.25; margin: 48px 0 16px; }
-h3 { line-height: 1.3; margin: 28px 0 8px; }
-h4 { line-height: 1.35; margin: 22px 0 8px; }
+h3 { line-height: 1.3; margin: 32px 0 10px; }
+h4 { line-height: 1.35; margin: 26px 0 8px; }
 p { margin: 0 0 16px; }
 .lead { line-height: 1.6; }
 .site-name { font-size: 24px; }
@@ -881,8 +873,9 @@ a:focus-visible, .btn:focus-visible, .hero-cta:focus-visible, .header-cta:focus-
 
 @media (max-width: 640px) {
   /* Type scale on phones */
-  h2 { font-size: 23px; }
-  h3 { font-size: 19px; }
+  h2 { font-size: 25px; }
+  h3 { font-size: 21px; }
+  h4 { font-size: 18px; }
   .hub .site-name, .site-name { font-size: 20px; }
   /* Spacing scale on phones */
   .hub .section { padding: 40px 0; }
@@ -1481,4 +1474,18 @@ body.hub {
   .hub .site-nav a { display: block; color: #e6efe9; font-size: 16px; text-transform: none; letter-spacing: 0; padding: 13px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); margin-right: 0; }
   .hub .site-nav a:last-child { border-bottom: none; }
   .hub .site-nav a:hover { color: #ffffff; border-bottom-color: rgba(255, 255, 255, 0.12); }
+}
+
+/* Nav links as pill buttons (6 Dec 2026, nabil: plain-text links looked
+   like written text — make them buttons; "What is a remortgage?" removed
+   from the header nav only, it stays in the footer nav). Outline pills on
+   the dark header so the white "Calculate your saving" CTA stays the
+   primary button; hover turns the pill green (#a8c8b0). */
+.hub .site-nav a { display: inline-block; font-size: 14px; line-height: 1.2; color: #e6efe9; background: transparent; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; padding: 8px 12px; margin-right: 0; text-decoration: none; white-space: nowrap; }
+.hub .site-nav a:hover, .hub .site-nav a:focus-visible { color: #a8c8b0; border-color: #a8c8b0; background: rgba(168, 200, 176, 0.12); text-decoration: none; }
+@media (max-width: 640px) {
+  /* Mobile menu: stacked pill buttons instead of plain list rows. */
+  .hub .site-nav a { display: block; text-align: center; font-size: 15px; padding: 11px 16px; margin-bottom: 8px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; }
+  .hub .site-nav a:last-child { margin-bottom: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
+  .hub .site-nav a:hover { border-bottom-color: #a8c8b0; }
 }
