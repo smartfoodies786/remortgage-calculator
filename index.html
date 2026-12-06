@@ -119,10 +119,10 @@
         <a href="remortgage-to-release-equity-calculator.html">Release equity</a>
         <a href="buy-to-let-remortgage-calculator.html">Buy to let</a>
         <a href="ltv-calculator-remortgage.html">LTV</a>
-        <a href="remortgage-calculator-how-much-can-i-borrow.html">How much can I borrow</a>
+        <a href="remortgage-calculator-how-much-can-i-borrow.html">How much can I borrow?</a>
         <a href="shared-ownership-remortgage-calculator.html">Shared ownership</a>
         <a href="how-does-remortgaging-work.html">How it works</a>
-        <a href="what-is-a-remortgage.html">What is a remortgage</a>
+        <a href="what-is-a-remortgage.html">What is a remortgage?</a>
       </nav>
       <a class="header-cta" href="#calculator">Calculate your saving</a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
@@ -208,6 +208,7 @@
 
 <p><strong>Run today's numbers.</strong> If your deal is ending and you have been putting off checking what your payment would be at today's rates, put in your balance and your current rate below — it takes a minute, and knowing the number beats guessing at it.</p>
 
+<div class="calc-layout">
 <section class="calculator" id="calculator" aria-label="Remortgage calculator">
   <p class="calc-title">Work out your saving</p>
   <p class="calc-note">All figures are estimates. Nothing you enter is sent anywhere — the calculation runs in your browser.</p>
@@ -322,6 +323,28 @@
     <p class="formula">Monthly payment = balance × r(1 + r)<sup>n</sup> ÷ ((1 + r)<sup>n</sup> − 1), where r = annual rate ÷ 12 and n = years × 12. For the current rate: r = 0.07 ÷ 12, n = 240. For the new rate: r = 0.045 ÷ 12, n = 240.</p>
   </div>
 </section>
+<aside class="calc-side" aria-label="Your saving at a glance">
+<figure class="calc-pictogram">
+<svg viewBox="0 0 240 250" role="img" aria-label="Pictogram: your monthly payment now, 1,550.60 pounds, against 1,265.30 pounds on the new deal — a saving of 285.30 pounds a month." xmlns="http://www.w3.org/2000/svg">
+<path d="M120 14 L62 56 H178 Z" fill="#16382b"/>
+<rect x="74" y="56" width="92" height="58" fill="#dceaf5" stroke="#16382b" stroke-width="3"/>
+<rect x="108" y="84" width="24" height="30" fill="#16382b"/>
+<circle cx="172" cy="30" r="17" fill="#b08d3c"/>
+<text x="172" y="37" text-anchor="middle" font-size="19" font-weight="bold" fill="#ffffff">£</text>
+<text x="20" y="146" font-size="13" fill="#4b5563">Now</text>
+<text class="pict-value" x="220" y="146" text-anchor="end" font-size="14" font-weight="bold" fill="#16382b">£1,550.60</text>
+<rect x="20" y="152" width="200" height="16" rx="3" fill="#9db8a4"/>
+<text x="20" y="192" font-size="13" fill="#4b5563">New deal</text>
+<text class="pict-value" x="220" y="192" text-anchor="end" font-size="14" font-weight="bold" fill="#16382b">£1,265.30</text>
+<rect x="20" y="198" width="163" height="16" rx="3" fill="#16382b"/>
+<line x1="20" y1="230" x2="220" y2="230" stroke="#b08d3c" stroke-width="2"/>
+<text x="20" y="248" font-size="13" fill="#4b5563">Saving each month</text>
+<text class="pict-value" x="220" y="248" text-anchor="end" font-size="16" font-weight="bold" fill="#16382b">£285.30</text>
+</svg>
+<figcaption>Current monthly payment and new monthly payment — figures from the worked example on this page.</figcaption>
+</figure>
+</aside>
+</div>
 
 <!-- Adapted infographic 1 (6 Dec 2026) — from image 1's two folders,
      changed to stay vs switch with the worked example's own figures. -->
@@ -441,10 +464,16 @@
 <p class="lead">This remortgage calculator works out how much you could save by switching your mortgage to a new deal on the same home. It is for homeowners in the UK whose fixed deal is coming to an end, or who are already on their lender's standard variable rate. Put in your own figures and it gives you an estimate — not advice, and not a mortgage offer.</p>
 
 <div class="alt-row">
-<figure class="infographic alt-media">
+<div class="alt-media alt-media-stack">
+<figure class="infographic">
 <img src="assets/remortgage-vs-product-transfer.webp" alt="Remortgage vs product transfer: moving to a new lender against staying with your current lender" loading="lazy" width="1920" height="1280">
 <figcaption>Infographic: the two routes — staying with your current lender (product transfer: quick, usually no valuation or legal work) against moving to a new lender (full remortgage: application, valuation and legal work, access to the whole market).</figcaption>
 </figure>
+<figure class="infographic">
+<img src="assets/remortgaging-seven-steps.webp" alt="Remortgaging in 7 steps: check deal end date, compare deals, Decision in Principle, apply, valuation, legal work, completion; usually 4 to 8 weeks" loading="lazy" width="1920" height="1280">
+<figcaption>Infographic: the seven steps — check deal end date, compare deals, Decision in Principle, apply, valuation, legal work, completion; usually 4 to 8 weeks.</figcaption>
+</figure>
+</div>
 <div class="alt-text">
 <h2>Remortgaging calculator</h2>
 
@@ -453,10 +482,11 @@
 </div>
 
 <p>Remortgaging means replacing your current mortgage with a new deal on the same home — you are not moving house and you are not taking out a second mortgage. If you stay with your current lender and simply switch to a new rate, that is called a product transfer: it is usually quick, and there is normally no valuation or legal work. If you move to a different lender, that is a full remortgage: it needs a full application, a valuation and legal work, but it opens up the whole market of deals.</p>
+
+<p>Most people use a remortgaging calculator when their fixed or tracker deal is about to end. Doing nothing at that point usually moves you onto your lender's standard variable rate (SVR), which is often higher than the fixed deals on offer and which lenders often move after a change in the Bank of England base rate. Some people also remortgage to borrow more — for home improvements, for example — or to shorten or lengthen their term. If income alone is not enough for the extra borrowing, some lenders offer a guarantor mortgage, where a family member guarantees the loan. Free, impartial guidance on remortgaging is available from <a href="https://www.moneyhelper.org.uk/" target="_blank" rel="noopener">MoneyHelper</a>, the government-backed money guidance service.</p>
 </div>
 </div>
 
-<p>Most people use a remortgaging calculator when their fixed or tracker deal is about to end. Doing nothing at that point usually moves you onto your lender's standard variable rate (SVR), which is often higher than the fixed deals on offer and which lenders often move after a change in the Bank of England base rate. Some people also remortgage to borrow more — for home improvements, for example — or to shorten or lengthen their term. If income alone is not enough for the extra borrowing, some lenders offer a guarantor mortgage, where a family member guarantees the loan. Free, impartial guidance on remortgaging is available from <a href="https://www.moneyhelper.org.uk/" target="_blank" rel="noopener">MoneyHelper</a>, the government-backed money guidance service.</p>
 
 <p>This remortgaging calculator works by comparing two monthly payments: what you pay now, and what you would pay on the new deal, worked out from the same balance and the same remaining term. It then subtracts the switching costs — the early repayment charge, the arrangement fee and the legal and valuation fees — and tells you the monthly saving, how many months it takes for the saving to cover those costs, and the net saving over the length of the new deal.</p>
 
@@ -664,11 +694,12 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <p>Remortgage Calculator UK — estimates only, not financial advice.</p>
+        <p><img src="assets/logo.svg" width="30" height="30" alt="" class="footer-logo"> <strong>Remortgage Calculator UK</strong> — estimates only, not financial advice.</p>
         <p>Compare your current deal with a new one, with the costs included.</p>
         <p>Figures are calculated in your browser from the numbers you enter. Nothing is stored or sent anywhere.</p>
       </div>
       <nav class="footer-nav" aria-label="All calculators and guides">
+    <p class="footer-label">Calculators and guides</p>
     <a href="index.html">Remortgage calculator</a>
     <a href="remortgage-to-release-equity-calculator.html">Release equity</a>
     <a href="buy-to-let-remortgage-calculator.html">Buy to let remortgage</a>
@@ -680,6 +711,7 @@
     <a href="about.html">About this site</a>
   </nav>
   <nav class="footer-sources" aria-label="Official sources">
+    <p class="footer-label">Official sources</p>
     <a href="https://www.fca.org.uk/" target="_blank" rel="noopener">Financial Conduct Authority</a>
     <a href="https://www.moneyhelper.org.uk/" target="_blank" rel="noopener">MoneyHelper</a>
     <a href="https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate" target="_blank" rel="noopener">Bank of England</a>
