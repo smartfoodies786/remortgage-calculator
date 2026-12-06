@@ -114,7 +114,7 @@
 <header class="site-header">
   <div class="wrap">
     <div class="header-top">
-      <a class="site-name" href="index.html"><span class="brand-mark">R</span>Remortgage Calculator UK</a>
+      <a class="site-name" href="index.html"><img src="assets/logo.svg" width="34" height="34" alt="">Remortgage Calculator UK</a>
       <a class="header-cta" href="#calculator">Calculate your saving</a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
@@ -169,6 +169,25 @@
   </div>
 </div>
 
+<div class="feature-strip" aria-label="Calculator features">
+  <div class="feature-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
+    <span>Accurate results</span>
+  </div>
+  <div class="feature-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3M8 17h6"/></svg>
+    <span>Break-even date</span>
+  </div>
+  <div class="feature-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 11h10M8.5 15h7"/></svg>
+    <span>Fees + ERC included</span>
+  </div>
+  <div class="feature-item">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6M9 12h6M9 15.5h6M9 19h4"/></svg>
+    <span>Free checklist (PDF)</span>
+  </div>
+</div>
+
 <main>
 
 
@@ -190,6 +209,7 @@
       <div class="field">
         <label for="balance">Outstanding mortgage balance (£)</label>
         <input type="number" id="balance" min="0" step="1000" value="200000" required>
+        <input type="range" id="balance-slider" min="10000" max="1000000" step="1000" value="200000" aria-label="Outstanding mortgage balance slider">
         <span class="hint">From your latest mortgage statement.</span>
       </div>
       <div class="field">
@@ -200,11 +220,13 @@
       <div class="field">
         <label for="current-rate">Current interest rate (% a year)</label>
         <input type="number" id="current-rate" min="0" max="30" step="0.01" value="7.00" required>
+        <input type="range" id="current-rate-slider" min="0" max="15" step="0.05" value="7.00" aria-label="Current interest rate slider">
         <span class="hint">Your current rate, or your lender's standard variable rate if your deal has ended.</span>
       </div>
       <div class="field">
         <label for="new-rate">New deal rate (% a year)</label>
         <input type="number" id="new-rate" min="0" max="30" step="0.01" value="4.50" required>
+        <input type="range" id="new-rate-slider" min="0" max="15" step="0.05" value="4.50" aria-label="New deal rate slider">
         <span class="hint">The rate of the deal you are considering.</span>
       </div>
       <div class="field">
@@ -249,6 +271,10 @@
 
   <div id="worked-out" aria-live="polite"></div>
 
+  <div id="amortization" aria-live="polite"></div>
+
+  <div id="balance-chart" aria-live="polite"></div>
+
   <div class="working">
     <strong>Why the lender's offer may differ from this calculator</strong>
     <p>A calculator works out the saving from the figures you enter. A lender's offer can differ, because the lender also looks at things this calculator does not ask for:</p>
@@ -273,10 +299,36 @@
   <p class="download-title">Free remortgage checklist</p>
   <p class="download-text">The 7 steps, the documents to gather and the typical fee ranges — everything from this site, in one page you can print.</p>
   <a class="btn download-btn" href="assets/remortgage-checklist.pdf">Download the free checklist (PDF)</a>
+  <ul class="download-ticks">
+    <li>Accurate results</li>
+    <li>Break-even date</li>
+    <li>Fees + ERC included</li>
+  </ul>
 </div>
 
 </div>
 </section>
+
+<figure class="what-you-get">
+  <svg class="what-you-get-diagram" viewBox="0 0 520 500" role="img" aria-label="What the calculator gives you">
+    <path d="M 260 250 L 260 10 A 240 240 0 0 1 467.8 250 Z" fill="#16382b" />
+    <path d="M 260 250 L 467.8 250 A 240 240 0 0 1 260 490 Z" fill="#1f4d38" />
+    <path d="M 260 250 L 260 490 A 240 240 0 0 1 52.2 250 Z" fill="#2c6548" />
+    <path d="M 260 250 L 52.2 250 A 240 240 0 0 1 260 10 Z" fill="#b08d3c" />
+    <circle cx="260" cy="250" r="118" fill="#faf9f6" />
+    <text x="260" y="240" text-anchor="middle" class="wyg-center-title">Work out</text>
+    <text x="260" y="268" text-anchor="middle" class="wyg-center-title">your saving</text>
+    <text x="364" y="98" text-anchor="middle" class="wyg-label">Monthly</text>
+    <text x="364" y="122" text-anchor="middle" class="wyg-label">saving</text>
+    <text x="396" y="330" text-anchor="middle" class="wyg-label">Break-even</text>
+    <text x="396" y="354" text-anchor="middle" class="wyg-label">date</text>
+    <text x="150" y="364" text-anchor="middle" class="wyg-label">Net saving</text>
+    <text x="150" y="388" text-anchor="middle" class="wyg-label">over the deal</text>
+    <text x="130" y="132" text-anchor="middle" class="wyg-label">Fees + ERC</text>
+    <text x="130" y="156" text-anchor="middle" class="wyg-label">included</text>
+  </svg>
+  <figcaption>Monthly saving, break-even date, net saving over the deal, fees and ERC included, and the free checklist.</figcaption>
+</figure>
 
 <section class="section section--ivory">
 <div class="wrap">
@@ -492,7 +544,7 @@
     <a href="https://www.gov.uk/stamp-duty-land-tax" target="_blank" rel="noopener">GOV.UK</a>
       </nav>
     </div>
-    <p class="reviewed">Last reviewed 6 December 2026.</p>
+    <p class="reviewed">By Nova Green &middot; Last reviewed 6 December 2026.</p>
   </div>
 </footer>
 

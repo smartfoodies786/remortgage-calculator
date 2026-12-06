@@ -868,3 +868,168 @@ a:focus-visible, .btn:focus-visible, .hero-cta:focus-visible, .header-cta:focus-
   .savvy-panel { left: 0; right: 0; bottom: 0; width: 100%; max-height: 70vh; border-radius: 12px 12px 0 0; border-left: 0; border-right: 0; border-bottom: 0; }
   .savvy-backdrop { z-index: 199; }
 }
+
+/* ---- Pinterest replication pass (6 Dec 2026) — landing-page patterns only.
+   No wording, headings, figures or maths changed; all new sections use the
+   site's own verified content and the deep green / gold / ivory brand. ---- */
+
+/* F. Hub display headline: tighter tracking + gold rule under the H1.
+   H1 text untouched; mobile size stays 32px (see the media query below). */
+.hub .hero-content h1 { letter-spacing: -0.02em; }
+.hub .hero-content h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 2px;
+  background: var(--gold);
+  margin-top: 18px;
+}
+
+/* A. Range sliders synced to the Balance / Current rate / New rate inputs. */
+input[type="range"] {
+  width: 100%;
+  margin: 10px 0 2px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+/* D. Feature row with icons, between the trust bar and the calculator. */
+.feature-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  justify-content: center;
+  align-items: center;
+  background: var(--ivory);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+}
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.feature-item svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  stroke: var(--gold);
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* E. Download results (CSV) button inside the results panel. */
+.csv-row { margin: 20px 0 0; }
+.csv-row .btn { cursor: pointer; font-family: inherit; }
+
+/* B. Amortization schedule — first 12 payments + final payment + totals. */
+#amortization { margin: 32px 0; }
+#amortization > strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 400;
+  display: block;
+  margin-bottom: 8px;
+}
+.amort-note { color: var(--muted); margin: 0 0 16px; }
+.amort-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.amort-table th, .amort-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.amort-table th {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  color: var(--green);
+}
+.amort-table tfoot td { font-weight: 700; border-bottom: 0; }
+
+/* C. Payment-over-time area chart — balance still owed, year by year. */
+#balance-chart { margin: 32px 0; }
+#balance-chart > strong {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  line-height: 1.25;
+  font-weight: 400;
+  display: block;
+  margin-bottom: 8px;
+}
+.area-chart { width: 100%; height: auto; display: block; }
+.area-chart .chart-axis { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+
+/* Download band: gold-tick checklist feel. */
+.download-ticks {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.download-ticks li {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 15px;
+  padding-left: 26px;
+  position: relative;
+}
+.download-ticks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.download-ticks li::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 6px;
+  width: 5px;
+  height: 8px;
+  border: solid #16382b;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Semi-circle feature diagram (what the calculator gives you). */
+.what-you-get { margin: 48px auto; max-width: 520px; text-align: center; }
+.what-you-get-diagram { width: 100%; height: auto; display: block; }
+.wyg-center-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  fill: var(--green);
+}
+.wyg-label {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #ffffff;
+}
+.what-you-get figcaption { color: var(--muted); margin-top: 16px; }
+
+@media (max-width: 640px) {
+  .hub .hero-content h1 { font-size: 32px; }
+  .feature-strip { gap: 10px 20px; padding: 14px 16px; justify-content: flex-start; }
+  .feature-item { font-size: 14px; white-space: normal; }
+  .amort-table { font-size: 13px; display: block; overflow-x: auto; }
+  .amort-table th, .amort-table td { padding: 8px 6px; }
+  .wyg-center-title { font-size: 20px; }
+  .wyg-label { font-size: 14px; }
+}
+
+/* The calculator is a grid: the new sections must span both columns and
+   be allowed to shrink, exactly like #worked-out already does — otherwise
+   they auto-place side by side on desktop and force the single mobile
+   column wider than the screen. */
+.hub .calculator #amortization,
+.hub .calculator #balance-chart { grid-column: 1 / -1; min-width: 0; }

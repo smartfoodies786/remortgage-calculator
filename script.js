@@ -21,6 +21,32 @@ function balanceAfter(principal, annualRatePercent, monthlyPay, months) {
   return Math.max(0, balance);
 }
 
+/* Monthly payment schedule on the new deal: every month's interest and
+   capital, from the same formula as the main calculator. Returns the
+   first 12 payments plus the final payment for display, the balance
+   still owed at the end of each year for the chart, and the totals. */
+function paymentSchedule(principal, annualRate, years, monthlyPay) {
+  var r = annualRate / 100 / 12;
+  var n = years * 12;
+  var left = principal;
+  var rows = [];
+  var yearly = [];
+  var totalInterest = 0;
+  var totalPaid = 0;
+  for (var i = 1; i <= n; i++) {
+    var interest = left * r;
+    var principalPart = monthlyPay - interest;
+    var payment = monthlyPay;
+    if (principalPart > left) { principalPart = left; payment = left + interest; }
+    left -= principalPart;
+    totalInterest += interest;
+    totalPaid += payment;
+    if (i <= 12 || i === n) rows.push({ payment: i, amount: payment, principal: principalPart, interest: interest, stillOwed: Math.max(left, 0) });
+    if (i % 12 === 0) yearly.push({ year: i / 12, owed: Math.max(left, 0) });
+  }
+  return { rows: rows, yearly: yearly, totalInterest: totalInterest, totalPaid: totalPaid };
+}
+
 function calculateAll(input) {
   var balance = input.balance;
   var currentRate = input.currentRate;
@@ -129,6 +155,122 @@ if (typeof document !== "undefined") {
       return isNaN(value) ? fallback : value;
     }
 
+    var balanceSlider = document.getElementById("balance-slider");
+    var currentRateSlider = document.getElementById("current-rate-slider");
+    var newRateSlider = document.getElementById("new-rate-slider");
+    var balanceInput = document.getElementById("balance");
+    var currentRateInput = document.getElementById("current-rate");
+    var newRateInput = document.getElementById("new-rate");
+
+    /* Range sliders under the Balance / Current rate / New rate inputs.
+       The number input stays the source of truth: moving a slider writes
+       into the number input and re-runs the calculation; typing in the
+       number input moves the slider to match (clamped to the slider range). */
+    function syncSlidersFromInputs(input) {
+      if (balanceSlider) balanceSlider.value = String(Math.min(Math.max(input.balance, Number(balanceSlider.min)), Number(balanceSlider.max)));
+      if (currentRateSlider) currentRateSlider.value = String(Math.min(Math.max(input.currentRate, Number(currentRateSlider.min)), Number(currentRateSlider.max)));
+      if (newRateSlider) newRateSlider.value = String(Math.min(Math.max(input.newRate, Number(newRateSlider.min)), Number(newRateSlider.max)));
+    }
+
+    function bindSlider(slider, inputEl) {
+      if (!slider || !inputEl) return;
+      slider.addEventListener("input", function () {
+        inputEl.value = slider.value;
+        update();
+      });
+    }
+
+    bindSlider(balanceSlider, balanceInput);
+    bindSlider(currentRateSlider, currentRateInput);
+    bindSlider(newRateSlider, newRateInput);
+
+
+    function renderAmortization(input, r) {
+      var el = document.getElementById("amortization");
+      if (!el) return;
+      var s = paymentSchedule(r.newPrincipal, input.newRate, input.termYears, r.newMonthly);
+      var html = "<strong>Payments on the new deal</strong>"
+        + '<p class="amort-note">The first 12 payments on the new deal, the final payment and the totals.</p>'
+        + '<table class="amort-table"><thead><tr><th>Payment</th><th>Payment</th><th>Principal</th><th>Interest</th><th>Still owed</th></tr></thead><tbody>';
+      s.rows.forEach(function (row) {
+        html += "<tr><td>" + row.payment + "</td><td>" + formatGBP(row.amount) + "</td><td>" + formatGBP(row.principal) + "</td><td>" + formatGBP(row.interest) + "</td><td>" + formatGBP(row.stillOwed) + "</td></tr>";
+      });
+      html += "</tbody><tfoot><tr><td>Totals</td><td>" + formatGBP(s.totalPaid) + "</td><td>" + formatGBP(r.newPrincipal) + "</td><td>" + formatGBP(s.totalInterest) + "</td><td>" + formatGBP(0) + "</td></tr></tfoot></table>";
+      el.innerHTML = html;
+    }
+
+    function renderBalanceChart(input, r) {
+      var el = document.getElementById("balance-chart");
+      if (!el) return;
+      var s = paymentSchedule(r.newPrincipal, input.newRate, input.termYears, r.newMonthly);
+      var term = input.termYears;
+      var W = 720, H = 260, PL = 70, PR = 16, PT = 22, PB = 32;
+      var maxY = r.newPrincipal;
+      function x(year) { return PL + (year / term) * (W - PL - PR); }
+      function yv(v) { return PT + (1 - v / maxY) * (H - PT - PB); }
+      var pts = x(0).toFixed(1) + "," + yv(r.newPrincipal).toFixed(1);
+      s.yearly.forEach(function (p) { pts += " " + x(p.year).toFixed(1) + "," + yv(p.owed).toFixed(1); });
+      pts += " " + x(term).toFixed(1) + "," + (H - PB).toFixed(1) + " " + x(0).toFixed(1) + "," + (H - PB).toFixed(1);
+      var linePts = x(0).toFixed(1) + "," + yv(r.newPrincipal).toFixed(1);
+      s.yearly.forEach(function (p) { linePts += " " + x(p.year).toFixed(1) + "," + yv(p.owed).toFixed(1); });
+      var step = term <= 12 ? 1 : (term <= 20 ? 2 : 5);
+      var ticks = "";
+      s.yearly.forEach(function (p) {
+        ticks += '<line x1="' + x(p.year).toFixed(1) + '" y1="' + (H - PB) + '" x2="' + x(p.year).toFixed(1) + '" y2="' + (H - PB + 5) + '" stroke="#b08d3c" stroke-width="1"/>';
+        if (p.year % step === 0 || p.year === term) {
+          /* The final-year label is anchored to its right edge so "Year 20"
+             is not cut off by the edge of the chart. */
+          var anchor = p.year === term ? ' text-anchor="end"' : '';
+          ticks += '<text x="' + x(p.year).toFixed(1) + '" y="' + (H - 12) + '" class="chart-axis"' + anchor + '>Year ' + p.year + "</text>";
+        }
+      });
+      el.innerHTML = "<strong>Balance still owed on the new deal</strong>"
+        + '<svg class="area-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Balance still owed on the new deal, falling year by year">'
+        + '<polygon points="' + pts + '" fill="#16382b" fill-opacity="0.12"/>'
+        + '<polyline points="' + linePts + '" fill="none" stroke="#16382b" stroke-width="2.5"/>'
+        + '<line x1="' + PL + '" y1="' + (H - PB) + '" x2="' + (W - PR) + '" y2="' + (H - PB) + '" stroke="#b08d3c" stroke-width="1"/>'
+        + '<text x="' + (PL - 8) + '" y="' + (PT - 8) + '" text-anchor="end" class="chart-axis">£' + r.newPrincipal.toLocaleString("en-GB") + "</text>"
+        + '<text x="' + (PL - 8) + '" y="' + (H - PB + 4) + '" text-anchor="end" class="chart-axis">£0</text>'
+        + ticks
+        + "</svg>";
+    }
+
+    /* Download the live results as a CSV file, generated in the browser.
+       No data is sent anywhere. */
+    function downloadResultsCSV(input, r, breakEvenText) {
+      var costs = r.feeAddedToLoan ? r.upfrontCosts : r.totalCosts;
+      var rows = [
+        ["Remortgage calculator results", ""],
+        ["Outstanding mortgage balance (£)", input.balance.toFixed(2)],
+        ["Current interest rate (% a year)", input.currentRate.toFixed(2)],
+        ["New deal rate (% a year)", input.newRate.toFixed(2)],
+        ["Remaining term (years)", String(input.termYears)],
+        ["Deal length (years)", String(input.dealYears)],
+        ["Early repayment charge (£)", r.erc.toFixed(2)],
+        ["Arrangement fee (£)", input.arrangementFee.toFixed(2)],
+        ["Legal and valuation fees (£)", input.otherFees.toFixed(2)],
+        ["Monthly payment now (£)", r.currentMonthly.toFixed(2)],
+        ["Monthly payment on the new deal (£)", r.newMonthly.toFixed(2)],
+        ["Monthly saving (£)", r.monthlySaving.toFixed(2)],
+        ["Switching costs (£)", costs.toFixed(2)],
+        ["Break-even (months)", r.breakEvenMonths === null ? "No break-even point" : String(r.breakEvenMonths)],
+        ["Break-even", breakEvenText],
+        ["Net saving over the deal (£)", r.netSaving.toFixed(2)]
+      ];
+      var csv = rows.map(function (row) {
+        return row.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
+      }).join("\n");
+      var blob = new Blob([csv], { type: "text/csv" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "remortgage-calculator-results.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
     function update() {
       var input = {
         balance: readNumber("balance", 0),
@@ -143,9 +285,15 @@ if (typeof document !== "undefined") {
         feeAddedToLoan: document.getElementById("fee-added").value === "loan"
       };
 
+      syncSlidersFromInputs(input);
+
       if (input.balance <= 0 || input.termYears <= 0 || input.dealYears <= 0) {
         results.innerHTML = "<p>Enter your outstanding balance, remaining term and deal length to see your result.</p>";
         if (workedOut) workedOut.innerHTML = "";
+        var amortEmpty = document.getElementById("amortization");
+        if (amortEmpty) amortEmpty.innerHTML = "";
+        var chartEmpty = document.getElementById("balance-chart");
+        if (chartEmpty) chartEmpty.innerHTML = "";
         return;
       }
 
@@ -233,7 +381,8 @@ if (typeof document !== "undefined") {
         ], "Total cost over the deal: if you stay " + formatGBP(r.costStay) + ", if you switch " + formatGBP(r.costSwitch)) +
         '<p class="result-line">' + costsLine + "</p>" +
         '<p class="result-line">' + breakEvenText + "</p>" +
-        feeComparison;
+        feeComparison +
+        '<p class="csv-row"><button type="button" class="btn download-btn" id="download-csv">Download results (CSV)</button></p>';
 
       /* "How this was worked out" renders in its own full-width row below
          the two-column grid (#worked-out), not inside the results column —
@@ -252,6 +401,11 @@ if (typeof document !== "undefined") {
         "The simple figure (monthly saving × " + r.dealMonths + " months − costs) is " + formatGBP(r.simpleSaving) +
         "; it is lower because it leaves out the extra capital you repay at the lower rate, which shows up in the smaller balance still owed.</p>" +
         "</div>";
+
+      renderAmortization(input, r);
+      renderBalanceChart(input, r);
+      var csvBtn = document.getElementById("download-csv");
+      if (csvBtn) csvBtn.addEventListener("click", function () { downloadResultsCSV(input, r, breakEvenText); });
 
     }
 
@@ -328,5 +482,5 @@ if (typeof document !== "undefined") {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { monthlyPayment: monthlyPayment, balanceAfter: balanceAfter, calculateAll: calculateAll, addMonthsClamped: addMonthsClamped, formatDateLong: formatDateLong, barGroup: barGroup };
+  module.exports = { monthlyPayment: monthlyPayment, balanceAfter: balanceAfter, calculateAll: calculateAll, addMonthsClamped: addMonthsClamped, formatDateLong: formatDateLong, barGroup: barGroup, paymentSchedule: paymentSchedule };
 }
