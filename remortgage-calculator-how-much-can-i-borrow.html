@@ -135,7 +135,7 @@
 
 
 <section class="calculator" id="calculator" aria-label="Remortgage calculator: how much can I borrow">
-  <p class="calc-title" style="font-size: 24px; font-weight: 700; margin: 0 0 4px; color: #111827;">Work out how much you can borrow</p>
+  <p class="calc-title">Work out how much you can borrow</p>
   <p class="calc-note">All figures are estimates. Nothing you enter is sent anywhere — the calculation runs in your browser.</p>
 
   <form id="borrow-form">
@@ -437,5 +437,40 @@
 </footer>
 
 <script src="how-much-borrow.js"></script>
+<!-- Savvy mascot guide (Dec 2026) — static helper only. No chat, no tracking, nothing is sent anywhere. -->
+<div class="savvy-widget">
+  <button class="savvy-fab" id="savvyFab" type="button" aria-expanded="false" aria-controls="savvyPanel">
+    <img src="assets/savvy-mascot.webp" alt="" width="48" height="48">
+    <span class="savvy-fab-label">Need help?</span>
+  </button>
+  <div class="savvy-backdrop" id="savvyBackdrop" hidden></div>
+  <div class="savvy-panel" id="savvyPanel" role="dialog" aria-label="Savvy explains it simply" hidden>
+    <div class="savvy-panel-head">
+      <img src="assets/savvy-mascot.webp" alt="" width="48" height="48">
+      <div class="savvy-panel-titles">
+        <p class="savvy-panel-title">Savvy explains it simply</p>
+        <p class="savvy-panel-sub">A static guide — not a person, no chat, nothing is sent anywhere.</p>
+      </div>
+      <button class="savvy-close" id="savvyClose" type="button" aria-label="Close the help panel">&times;</button>
+    </div>
+    <dl class="savvy-terms">
+      <div><dt>Outstanding balance</dt><dd>The amount you still owe on your mortgage — take it from your latest mortgage statement.</dd></div>
+      <div><dt>Current rate</dt><dd>Your current rate, or your lender’s standard variable rate if your deal has ended.</dd></div>
+      <div><dt>New rate</dt><dd>The rate of the deal you are considering.</dd></div>
+      <div><dt>Remaining term</dt><dd>How many years are left on your mortgage.</dd></div>
+      <div><dt>Deal length</dt><dd>Usually 2 or 5 years. The net saving is worked out over this length.</dd></div>
+      <div><dt>Early repayment charge (ERC)</dt><dd>Usually 1–5% of the balance if you leave a fixed deal early; £0 if your fixed deal has ended. It applies on the day your new mortgage completes, not the day you apply.</dd></div>
+      <div><dt>Arrangement fee</dt><dd>Often £0–£2,000. Some deals add it to the loan instead — and adding the fee to the loan means you pay interest on it too.</dd></div>
+      <div><dt>Legal and valuation fees</dt><dd>Often free on remortgage deals; otherwise around £300 valuation and £300–£500 legal.</dd></div>
+      <div><dt>LTV</dt><dd>Loan to value is the share of your home’s value that you still owe on your mortgage, shown as a percentage. The rest is your equity.</dd></div>
+      <div><dt>SVR</dt><dd>Your lender’s standard variable rate when your fixed or tracker deal ends. It is often higher than the fixed deals on offer, so your monthly payment can rise sharply.</dd></div>
+      <div><dt>Break-even</dt><dd>If the break-even is 4 months on a 2-year deal, you have 20 months of saving after the costs are paid back. If the break-even is longer than the deal itself, the switch does not pay on these figures, even if the monthly payment looks lower.</dd></div>
+      <div><dt>Net saving</dt><dd>The total cost of staying, minus the total cost of switching, counting the payments, the fees and the balance still owed at the end of the deal.</dd></div>
+    </dl>
+    <a class="savvy-cta btn" href="#calculator">Start the calculator</a>
+    <p class="savvy-note">Figures are estimates only, not financial advice.</p>
+  </div>
+</div>
+<script src="savvy.js"></script>
 </body>
 </html>
