@@ -114,19 +114,19 @@
 <header class="site-header">
   <div class="wrap">
     <div class="header-top">
-      <a class="site-name" href="index.html"><img src="assets/logo.svg" width="34" height="34" alt="">Remortgage Calculator UK</a>
+      <a class="site-name" href="index.html"><img src="assets/logo.svg" width="34" height="34" alt=""><span>Remortgage Calculator UK</span></a>
+      <nav class="site-nav" id="siteNav" aria-label="Calculators and guides">
+        <a href="remortgage-to-release-equity-calculator.html">Release equity</a>
+        <a href="buy-to-let-remortgage-calculator.html">Buy to let</a>
+        <a href="ltv-calculator-remortgage.html">LTV</a>
+        <a href="remortgage-calculator-how-much-can-i-borrow.html">How much can I borrow</a>
+        <a href="shared-ownership-remortgage-calculator.html">Shared ownership</a>
+        <a href="how-does-remortgaging-work.html">How it works</a>
+        <a href="what-is-a-remortgage.html">What is a remortgage</a>
+      </nav>
       <a class="header-cta" href="#calculator">Calculate your saving</a>
       <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">Menu</button>
     </div>
-    <nav class="site-nav" id="siteNav" aria-label="Calculators and guides">
-      <a href="remortgage-to-release-equity-calculator.html">Release equity</a>
-      <a href="buy-to-let-remortgage-calculator.html">Buy to let</a>
-      <a href="ltv-calculator-remortgage.html">LTV</a>
-      <a href="remortgage-calculator-how-much-can-i-borrow.html">How much can I borrow</a>
-      <a href="shared-ownership-remortgage-calculator.html">Shared ownership</a>
-      <a href="how-does-remortgaging-work.html">How it works</a>
-      <a href="what-is-a-remortgage.html">What is a remortgage</a>
-    </nav>
   </div>
 </header>
 
@@ -141,12 +141,34 @@
         <a class="hero-cta hero-cta--outline" href="how-does-remortgaging-work.html">See how it works</a>
       </div>
     </div>
-    <figure class="hero-house">
-      <img src="assets/house-island.webp" alt="A small brick house with warm lit windows on a grass island at dusk" width="1200" height="800" fetchpriority="high">
-      <span class="hero-badge">Work out your saving</span>
-    </figure>
   </div>
-  <div class="feature-strip" aria-label="Calculator features">
+  <!-- Savvy flies on the hero only (Dec 2026) — the site-wide floating
+       pill is gone; this button opens the same help panel (savvy.js). -->
+  <button class="savvy-fab" id="savvyFab" type="button" aria-expanded="false" aria-controls="savvyPanel" aria-label="Need help? Ask Savvy">
+    <img src="assets/savvy-mascot.webp" alt="" width="48" height="48">
+    <span class="savvy-fab-label">Need help?</span>
+  </button>
+  <section class="quick-estimate" aria-label="Quick estimate">
+    <div class="wrap">
+      <div class="mini-calc" id="miniCalc">
+        <p class="mini-calc-label">Quick estimate</p>
+        <div class="mini-fields">
+          <label class="mini-field mini-field--wide"><span>Balance (£)</span><input type="number" id="mini-balance" min="0" step="1000" value="200000"></label>
+          <label class="mini-field"><span>Current rate (%)</span><input type="number" id="mini-current-rate" min="0" max="30" step="0.01" value="7.00"></label>
+          <label class="mini-field"><span>New rate (%)</span><input type="number" id="mini-new-rate" min="0" max="30" step="0.01" value="4.50"></label>
+        </div>
+        <a class="mini-result" href="#calculator">
+          <span class="mini-result-label">Estimated monthly saving</span>
+          <span class="mini-result-value" id="miniResultValue">£285.30</span>
+          <span class="mini-result-hint">See the full calculation</span>
+        </a>
+        <a class="mini-btn" href="#calculator">Calculate my saving</a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<div class="feature-strip" aria-label="Calculator features">
     <div class="feature-item">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>
       <span>Accurate results</span>
@@ -164,26 +186,6 @@
       <span>Free checklist (PDF)</span>
     </div>
   </div>
-</section>
-
-<section class="quick-estimate" aria-label="Quick estimate">
-  <div class="wrap">
-    <div class="mini-calc" id="miniCalc">
-      <p class="mini-calc-label">Quick estimate</p>
-      <div class="mini-fields">
-        <label class="mini-field mini-field--wide"><span>Balance (£)</span><input type="number" id="mini-balance" min="0" step="1000" value="200000"></label>
-        <label class="mini-field"><span>Current rate (%)</span><input type="number" id="mini-current-rate" min="0" max="30" step="0.01" value="7.00"></label>
-        <label class="mini-field"><span>New rate (%)</span><input type="number" id="mini-new-rate" min="0" max="30" step="0.01" value="4.50"></label>
-      </div>
-      <a class="mini-result" href="#calculator">
-        <span class="mini-result-label">Estimated monthly saving</span>
-        <span class="mini-result-value" id="miniResultValue">£285.30</span>
-        <span class="mini-result-hint">See the full calculation</span>
-      </a>
-      <a class="mini-btn" href="#calculator">Calculate my saving</a>
-    </div>
-  </div>
-</section>
 
 <div class="trust-bar">
   <div class="wrap">
@@ -651,10 +653,6 @@
 <script src="script.js"></script>
 <!-- Savvy mascot guide (Dec 2026) — static helper only. No chat, no tracking, nothing is sent anywhere. -->
 <div class="savvy-widget">
-  <button class="savvy-fab" id="savvyFab" type="button" aria-expanded="false" aria-controls="savvyPanel">
-    <img src="assets/savvy-mascot.webp" alt="" width="48" height="48">
-    <span class="savvy-fab-label">Need help?</span>
-  </button>
   <div class="savvy-backdrop" id="savvyBackdrop" hidden></div>
   <div class="savvy-panel" id="savvyPanel" role="dialog" aria-label="Savvy explains it simply" hidden>
     <div class="savvy-panel-head">
