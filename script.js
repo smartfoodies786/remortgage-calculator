@@ -122,6 +122,7 @@ if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", function () {
     var form = document.getElementById("remortgage-form");
     var results = document.getElementById("results");
+    var workedOut = document.getElementById("worked-out");
 
     function readNumber(id, fallback) {
       var value = parseFloat(document.getElementById(id).value);
@@ -144,6 +145,7 @@ if (typeof document !== "undefined") {
 
       if (input.balance <= 0 || input.termYears <= 0 || input.dealYears <= 0) {
         results.innerHTML = "<p>Enter your outstanding balance, remaining term and deal length to see your result.</p>";
+        if (workedOut) workedOut.innerHTML = "";
         return;
       }
 
@@ -231,7 +233,13 @@ if (typeof document !== "undefined") {
         ], "Total cost over the deal: if you stay " + formatGBP(r.costStay) + ", if you switch " + formatGBP(r.costSwitch)) +
         '<p class="result-line">' + costsLine + "</p>" +
         '<p class="result-line">' + breakEvenText + "</p>" +
-        feeComparison +
+        feeComparison;
+
+      /* "How this was worked out" renders in its own full-width row below
+         the two-column grid (#worked-out), not inside the results column —
+         otherwise the tall table leaves the inputs column with a large
+         empty area underneath. The table HTML itself is unchanged. */
+      if (workedOut) workedOut.innerHTML =
         '<div class="working"><strong>How this was worked out</strong>' +
         "<table>" +
         "<tr><th></th><th>If you stay</th><th>If you switch</th></tr>" +

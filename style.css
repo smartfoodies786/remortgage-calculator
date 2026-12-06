@@ -580,6 +580,11 @@ html { scroll-behavior: smooth; scroll-padding-top: 92px; }
 .hub .calculator form { grid-column: 1; min-width: 0; }
 .hub .calculator .results { grid-column: 2; align-self: start; min-width: 0; }
 .hub .calculator .working { grid-column: 1 / -1; }
+/* "How this was worked out" lives in its own full-width row below the
+   two-column grid (not inside the results column), so the inputs column
+   is never left with a large empty area. Hidden while empty. */
+.hub .calculator #worked-out { grid-column: 1 / -1; min-width: 0; }
+#worked-out:empty { display: none; }
 
 /* Results as a dark green panel (hub only): white serif numerals, gold highlight. */
 .hub .calculator .results:not(:empty) { background: var(--green); border: 1px solid var(--green); color: #ffffff; margin-top: 0; }
